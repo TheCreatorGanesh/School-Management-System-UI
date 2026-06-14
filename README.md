@@ -16,9 +16,9 @@ The codebase is organized cleanly to separate state transition logic, user inter
 
 ```bash
 ├── .env.example                # Example environment variable declarations
-├── .gitignore                  # Standard developer git exclusions
+├── .gitignore                  # Standard developer git exclusions (now ignoring lockfiles)
 ├── .postcssrc.json             # PostCSS utility configuration for Tailwind CSS v4
-├── angular.json                # Angular CLI configuration and multi-workspace definitions
+├── angular.json                # Angular multi-workspace definitions (analytics disabled)
 ├── eslint.config.js            # Unified typescript & angular styling linter rule set
 ├── metadata.json               # Frame security, permissions, and app naming variables
 ├── package.json                # Project dependencies, build systems, and script managers
@@ -27,7 +27,7 @@ The codebase is organized cleanly to separate state transition logic, user inter
 └── src/                        # Primary frontend source directory
     ├── globals.d.ts            # Global ambient type overrides for runtime configurations
     ├── index.html              # Core application frame header and root tag placeholder
-    ├── main.ts                 # Clean bootsrapping script (triggers Zoneless Angular)
+    ├── main.ts                 # Clean bootstrapping script (triggers Zoneless Angular)
     ├── styles.css              # Main global stylesheets with Google Fonts imports
     │
     └── app/                    # Primary application source logic
@@ -41,13 +41,84 @@ The codebase is organized cleanly to separate state transition logic, user inter
         │   └── app-constants.ts # Central configuration constants (Header Titles, subtitles)
         │
         ├── components/         # Interactive User Interfaces
-        │   ├── dashboard-view.ts   # Core controller logic, workspace filters, spotlight searching
-        │   ├── dashboard-view.html # Semantic visual layouts, Kanban templates, time-travel timelines
+        │   ├── dashboard-view.ts   # Core controller logic, workspace filters, spotlight searching, new wizard and API trace monitors
+        │   ├── dashboard-view.html # Semantic visual layouts, Kanban templates, time-travel timelines, multi-step progress wizard
         │   └── dashboard-view.css  # Component-level styling overrides
         │
         └── services/           # Sourced Data Management
-            └── admin-state.ts  # Redux-equivalent event reducer, live logs generators
+            └── admin-state.ts  # Redux-equivalent event reducer, API simulation loops, live logs generators
 ```
+
+---
+
+## 📝 School Enrollment & Admissions Wizard (Swagger Compliant)
+
+To support registration workflows directly through the administrator desk, the platform includes a wizard aligned with a **Swagger-specified CQRS API design**. It interacts with three key endpoints:
+
+### 1. `POST /api/admissions/start`
+*   **Action**: Opens a student applicant dossier inside the event store.
+*   **Request Envelope**:
+    ```json
+    {
+      "kidFullName": "Siddharth Patel",
+      "dateOfBirth": "2021-04-12",
+      "grade": "Kindergarten",
+      "academicYear": "2026-2027"
+    }
+    ```
+*   **Response Envelope** (201 Created):
+    ```json
+    {
+      "admissionId": "S-104",
+      "kidFullName": "Siddharth Patel",
+      "status": "APPLICATION_STARTED",
+      "startedAt": "2026-06-14T08:00:00.000Z"
+    }
+    ```
+*   **Invariants Checked**: Age and registration deadlines are validated immediately upon dossier initialization. If invalid, the system automatically appends a `BusinessInvariantsEvaluated` event capturing criteria violations.
+
+### 2. `POST /api/admissions/{id}/guardian`
+*   **Action**: Registers parent, legal guardian, or billing guarantor contact details.
+*   **Request Envelope**:
+    ```json
+    {
+      "fullName": "Ramesh Patel",
+      "relationship": "Father",
+      "phoneNumber": "+1 (555) 304-9843",
+      "email": "ramesh.patel@email.com",
+      "isPrimary": true
+    }
+    ```
+*   **Response Envelope** (200 OK):
+    ```json
+    {
+      "admissionId": "S-104",
+      "guardianFullName": "Ramesh Patel",
+      "isPrimary": true,
+      "message": "Guarantor contact associations built successfully for DossierID S-104."
+    }
+    ```
+
+### 3. `POST /api/admissions/{id}/submit`
+*   **Action**: Formally files the completed dossier. Replicates raw stream data into read model projections and moves the candidate into the `DOCUMENTS_UPLOADED` queue for administrative evaluation.
+*   **Request Envelope**: `{}` (Empty JSON body)
+*   **Response Envelope** (200 OK):
+    ```json
+    {
+      "admissionId": "S-104",
+      "status": "DOCUMENTS_UPLOADED",
+      "submittedAt": "2026-06-14T08:05:00.000Z",
+      "message": "Application dossier S-104 successfully finalized and pushed into Admissions review queue."
+    }
+    ```
+
+---
+
+## ⚡ Real-Time API Trace Console
+
+To assist developers in auditing command pipelines, a **Swagger API Trace Console** is built alongside the wizard. 
+*   **Instant Verification**: Displays exact request payload JSON structures sent to `/api/admissions/...` and corresponding structured server responses.
+*   **Interactive Design**: Fully scrollable, styled with clean syntax blocks using `JetBrains Mono` display grids, custom JSON-copy properties, and reactive log-timestamp tags. 
 
 ---
 
