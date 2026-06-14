@@ -1013,4 +1013,174 @@ export class AdminState {
       message: `Application dossier ${admissionId} successfully finalized and pushed into Admissions review queue.`
     };
   }
+
+  replicateAdmissionStart(id: string, req: { kidFullName: string; dateOfBirth: string; grade: string; academicYear: string }) {
+    const birthYear = new Date(req.dateOfBirth).getFullYear();
+    const currentYear = new Date().getFullYear();
+    let computedAge = currentYear - birthYear;
+    if (computedAge < 0) computedAge = 5;
+
+    const invariantsValid = computedAge >= 5;
+    const violationDetails = invariantsValid 
+      ? undefined 
+      : `Age Limit Invariant (Policy KNG-784): Candidate is ${computedAge} yrs old. Requirement is age >= 5 for Kindergarten entry.`;
+
+    const initialEvent: StreamEvent = {
+      aggregateSequenceNumber: 1,
+      event: 'StudentApplicationStarted',
+      date: new Date().toISOString(),
+      actor: 'Public Registration Portal (WebAPI)',
+      description: `Public user initiated CQRS transaction command 'StartAdmissionCommand' for ${req.kidFullName}.`,
+      payload: { 
+        name: req.kidFullName, 
+        dob: req.dateOfBirth, 
+        age: computedAge, 
+        targetGrade: req.grade,
+        academicYear: req.academicYear
+      }
+    };
+
+    const evaluatedEvent: StreamEvent = {
+      aggregateSequenceNumber: 2,
+      event: 'BusinessInvariantsEvaluated',
+      date: new Date().toISOString(),
+      actor: 'System Engine (Validator)',
+      description: invariantsValid 
+        ? 'Automated sanity check returned valid criteria.' 
+        : `Age limit verification failed on initial check: age ${computedAge} under policy requirement threshold.`,
+      payload: { invariantsValid, violationDetails }
+    };
+
+    this.eventStreams.update(old => ({
+      ...old,
+      [id]: [initialEvent, evaluatedEvent]
+    }));
+
+    const newStudent: Student = {
+      id,
+      name: req.kidFullName,
+      age: computedAge,
+      dob: req.dateOfBirth,
+      targetGrade: req.grade,
+      gpaPoints: 75,
+      assignedStaff: 'Sarah Jenkins',
+      documents: [
+       { name: 'Birth Certificate', status: 'PENDING' },
+       { name: 'Proof of Residency', status: 'PENDING' }
+      ],
+      invariantsValid,
+      violationDetails,
+      status: 'APPLICATION_STARTED',
+      aggregateVersion: 2,
+      hasBypass: false
+    };
+
+    this.students.update(old => [...old, newStudent]);
+
+    this.addManualBroadcast(
+      `CQRS Hook: API Route POST /api/admissions/start triggered. Student ID ${id} created.`,
+      'INFO',
+      'API_ENDPOINT',
+      'ASP.NET WebAPI Gateway'
+    );
+
+    this.selectStudent(id);
+  }
+
+  replicateAddGuardian(admissionId: string, req: { fullName: string; relationship: string; phoneNumber: string; email: string; isPrimary: boolean }) {
+    const student = this.students().find(s => s.id === admissionId);
+    if (!student) return;
+
+    const stream = this.eventStreams()[admissionId] || [];
+    const nextVer = stream.length + 1;
+
+    const guardianEvent: StreamEvent = {
+      aggregateSequenceNumber: nextVer,
+      event: 'GuardianContactRegistered',
+      date: new Date().toISOString(),
+      actor: 'Public Registration Portal (WebAPI)',
+      description: `Added guarantor contact: ${req.fullName} (${req.relationship}) matching Admission ID ${admissionId}.`,
+      payload: req
+    };
+
+    this.eventStreams.update(allStreams => ({
+      ...allStreams,
+      [admissionId]: [...(allStreams[admissionId] || []), guardianEvent]
+    }));
+
+    this.students.update(all => all.map(s => {
+      if (s.id === admissionId) {
+        return { ...s, aggregateVersion: nextVer };
+      }
+      return s;
+    }));
+
+    const parentId = `P-${500 + this.parents().length + 1}`;
+    const newParent: Parent = {
+      id: parentId,
+      name: req.fullName,
+      children: [admissionId],
+      contact: req.phoneNumber,
+      email: req.email
+    };
+
+    this.parents.update(old => [...old, newParent]);
+
+    this.addManualBroadcast(
+      `API Gateway: /api/admissions/${admissionId}/guardian registered parent guarantor ${req.fullName}.`,
+      'SUCCESS',
+      'API_ENDPOINT',
+      'POST /api/admissions/id/guardian'
+    );
+  }
+
+  replicateSubmitAdmission(admissionId: string) {
+    const student = this.students().find(s => s.id === admissionId);
+    if (!student) return;
+
+    const stream = this.eventStreams()[admissionId] || [];
+    const nextVer = stream.length + 1;
+
+    const submitEvent: StreamEvent = {
+      aggregateSequenceNumber: nextVer,
+      event: 'StudentAdmissionSubmitted',
+      date: new Date().toISOString(),
+      actor: 'Public Registration Portal (WebAPI)',
+      description: `Formal request submitted to registration board for enrollment sequence.`,
+      payload: { submissionStatus: 'DOCUMENTS_UPLOADED' }
+    };
+
+    const statusVer = nextVer + 1;
+    const statusEvent: StreamEvent = {
+      aggregateSequenceNumber: statusVer,
+      event: 'AdmissionCommandPushed',
+      date: new Date().toISOString(),
+      actor: 'System Event Handler',
+      description: `Formally transitioned applicant state to DOCUMENTS_UPLOADED due to file submittal.`,
+      payload: { statusTriggered: 'DOCUMENTS_UPLOADED' }
+    };
+
+    this.eventStreams.update(allStreams => ({
+      ...allStreams,
+      [admissionId]: [...(allStreams[admissionId] || []), submitEvent, statusEvent]
+    }));
+
+    this.students.update(all => all.map(s => {
+      if (s.id === admissionId) {
+        return { 
+          ...s, 
+          status: 'DOCUMENTS_UPLOADED', 
+          aggregateVersion: statusVer 
+        };
+      }
+      return s;
+    }));
+
+    this.addManualBroadcast(
+      `CQRS Hook: Formally submitted admission application S-Id ${admissionId} for school board audit.`,
+      'SUCCESS',
+      'API_ENDPOINT',
+      'POST /api/admissions/id/submit'
+    );
+  }
 }
