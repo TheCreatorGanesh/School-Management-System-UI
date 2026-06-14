@@ -53,10 +53,10 @@ The codebase is organized cleanly to separate state transition logic, user inter
 
 ## 📝 School Enrollment & Admissions Wizard (Swagger Compliant)
 
-To support registration workflows directly through the administrator desk, the platform includes a wizard aligned with a **Swagger-specified CQRS API design**. It interacts with three key endpoints:
+To support secure registration workflows, the platform includes a wizard aligned with a **Swagger-specified CQRS API design**. It interacts directly with production-ready endpoints hosted on the **Node Express Backend Server (`server.ts`)**:
 
 ### 1. `POST /api/admissions/start`
-*   **Action**: Opens a student applicant dossier inside the event store.
+*   **Action**: Opens a student applicant dossier inside the server's in-memory registration tables and triggers immediate business event flows.
 *   **Request Envelope**:
     ```json
     {
@@ -69,7 +69,7 @@ To support registration workflows directly through the administrator desk, the p
 *   **Response Envelope** (201 Created):
     ```json
     {
-      "admissionId": "S-104",
+      "admissionId": "S-106",
       "kidFullName": "Siddharth Patel",
       "status": "APPLICATION_STARTED",
       "startedAt": "2026-06-14T08:00:00.000Z"
@@ -92,10 +92,10 @@ To support registration workflows directly through the administrator desk, the p
 *   **Response Envelope** (200 OK):
     ```json
     {
-      "admissionId": "S-104",
+      "admissionId": "S-106",
       "guardianFullName": "Ramesh Patel",
       "isPrimary": true,
-      "message": "Guarantor contact associations built successfully for DossierID S-104."
+      "message": "Guarantor contact associations built successfully for DossierID S-106."
     }
     ```
 
@@ -105,10 +105,10 @@ To support registration workflows directly through the administrator desk, the p
 *   **Response Envelope** (200 OK):
     ```json
     {
-      "admissionId": "S-104",
+      "admissionId": "S-106",
       "status": "DOCUMENTS_UPLOADED",
       "submittedAt": "2026-06-14T08:05:00.000Z",
-      "message": "Application dossier S-104 successfully finalized and pushed into Admissions review queue."
+      "message": "Application dossier S-106 successfully finalized and pushed into Admissions review queue."
     }
     ```
 

@@ -10,19 +10,122 @@ import {join} from 'node:path';
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
+app.use(express.json());
+
 const angularApp = new AngularNodeAppEngine();
 
-/**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
- */
+// In-memory admissions database for server session to process real HTTP requests
+const serverAdmissions = new Map<string, {
+  id: string;
+  kidFullName: string;
+  dateOfBirth: string;
+  grade: string;
+  academicYear: string;
+  status: string;
+  guardians: {
+    fullName: string;
+    relationship: string;
+    phoneNumber: string;
+    email: string;
+    isPrimary: boolean;
+  }[];
+  startedAt: string;
+  submittedAt?: string;
+}>();
+
+let nextAdmissionIndex = 106; // seeded past initial ones (S-101 to S-105)
+
+// 1. POST /api/admissions/start
+app.post('/api/admissions/start', (req, res) => {
+  try {
+    const { kidFullName, dateOfBirth, grade, academicYear } = req.body;
+    
+    if (!kidFullName || !dateOfBirth || !grade || !academicYear) {
+      return res.status(400).json({ error: 'Missing required dossier fields' });
+    }
+
+    const admissionId = `S-${nextAdmissionIndex++}`;
+    const dossier = {
+      id: admissionId,
+      kidFullName,
+      dateOfBirth,
+      grade,
+      academicYear,
+      status: 'APPLICATION_STARTED',
+      guardians: [],
+      startedAt: new Date().toISOString()
+    };
+    
+    serverAdmissions.set(admissionId, dossier);
+
+    return res.status(201).json({
+      admissionId,
+      kidFullName,
+      status: 'APPLICATION_STARTED',
+      startedAt: dossier.startedAt
+    });
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : String(error);
+    return res.status(500).json({ error: msg });
+  }
+});
+
+// 2. POST /api/admissions/:id/guardian
+app.post('/api/admissions/:id/guardian', (req, res) => {
+  try {
+    const { id } = req.params;
+    const { fullName, relationship, phoneNumber, email, isPrimary } = req.body;
+
+    const dossier = serverAdmissions.get(id);
+    if (!dossier) {
+      return res.status(404).json({ error: `Dossier with ID ${id} not found.` });
+    }
+
+    if (!fullName || !relationship || !phoneNumber || !email) {
+      return res.status(400).json({ error: 'Missing required guardian contact fields.' });
+    }
+
+    const guardian = { fullName, relationship, phoneNumber, email, isPrimary: !!isPrimary };
+    dossier.guardians.push(guardian);
+
+    return res.status(200).json({
+      admissionId: id,
+      guardianFullName: fullName,
+      isPrimary: !!isPrimary,
+      message: `Guarantor contact associations built successfully for DossierID ${id}.`
+    });
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : String(error);
+    return res.status(500).json({ error: msg });
+  }
+});
+
+// 3. POST /api/admissions/:id/submit
+app.post('/api/admissions/:id/submit', (req, res) => {
+  try {
+    const { id } = req.params;
+    const dossier = serverAdmissions.get(id);
+    if (!dossier) {
+      return res.status(404).json({ error: `Dossier with ID ${id} not found.` });
+    }
+
+    dossier.status = 'DOCUMENTS_UPLOADED';
+    dossier.submittedAt = new Date().toISOString();
+
+    return res.status(200).json({
+      admissionId: id,
+      status: 'DOCUMENTS_UPLOADED',
+      submittedAt: dossier.submittedAt,
+      message: `Application dossier ${id} successfully finalized and pushed into Admissions review queue.`
+    });
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : String(error);
+    return res.status(500).json({ error: msg });
+  }
+});
+
+
+// serve secondary or main routes
 
 /**
  * Serve static files from /browser

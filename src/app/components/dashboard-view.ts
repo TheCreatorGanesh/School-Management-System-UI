@@ -48,6 +48,53 @@ export class DashboardView {
     isPrimary: boolean;
   }[]>([]);
 
+  // Validation touched states
+  wizardStep1Touched = signal<boolean>(false);
+  guardianFieldsTouched = signal<boolean>(false);
+  overrideReasonTouched = signal<boolean>(false);
+  quickCandidateTouched = signal<boolean>(false);
+
+  // Validation indicators (computed)
+  isKidFullNameInvalid = computed(() => {
+    const v = this.wizardKidFullName().trim();
+    return this.wizardStep1Touched() && (v.length < 2 || v.length > 100);
+  });
+
+  isDateOfBirthInvalid = computed(() => {
+    const v = this.wizardDateOfBirth().trim();
+    return this.wizardStep1Touched() && !v;
+  });
+
+  isAcademicYearInvalid = computed(() => {
+    const v = this.wizardAcademicYear().trim();
+    return this.wizardStep1Touched() && !v.match(/^\d{4}-\d{4}$/);
+  });
+
+  isGuardianNameInvalid = computed(() => {
+    const v = this.wizardGuardianName().trim();
+    return this.guardianFieldsTouched() && (v.length < 2 || v.length > 100);
+  });
+
+  isGuardianPhoneInvalid = computed(() => {
+    const v = this.wizardGuardianPhone().trim();
+    return this.guardianFieldsTouched() && !v;
+  });
+
+  isGuardianEmailInvalid = computed(() => {
+    const v = this.wizardGuardianEmail().trim();
+    return this.guardianFieldsTouched() && (!v || !v.includes('@') || !v.includes('.'));
+  });
+
+  isQuickCandidateNameInvalid = computed(() => {
+    const v = this.candidateName().trim();
+    return this.quickCandidateTouched() && !v;
+  });
+
+  isOverrideReasonInvalid = computed(() => {
+    const v = this.overrideReason().trim();
+    return this.overrideReasonTouched() && v.length < 5;
+  });
+
   // Developer API Logs Console trace entries
   apiLogs = signal<{ timestamp: string; method: string; url: string; payload: string; response: string }[]>([]);
 
@@ -188,6 +235,7 @@ export class DashboardView {
 
   // Quick candidate registration dispatcher
   onCreateQuickCandidate() {
+    this.quickCandidateTouched.set(true);
     const name = this.candidateName().trim();
     if (!name) return;
 
@@ -202,6 +250,7 @@ export class DashboardView {
     this.candidateName.set('');
     this.candidateAge.set(5);
     this.candidateDob.set('2021-04-12');
+    this.quickCandidateTouched.set(false);
   }
 
   // --- CQRS ADMISSIONS WIZARD METHODS ---
@@ -217,7 +266,8 @@ export class DashboardView {
     this.apiLogs.update(logs => [log, ...logs]);
   }
 
-  onStartAdmissionWizard() {
+  async onStartAdmissionWizard() {
+    this.wizardStep1Touched.set(true);
     const fullName = this.wizardKidFullName().trim();
     if (!fullName || fullName.length < 2) {
       alert('Validation Error: Kid Full Name must be between 2 and 100 characters.');
@@ -240,8 +290,18 @@ export class DashboardView {
     };
 
     try {
-      const response = this.state.startAdmissionSimulation(request);
+      const res = await fetch('/api/admissions/start', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(request)
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status} returned from start admission.`);
+      }
+      const response = await res.json();
       this.addApiLog('POST', '/api/admissions/start', request, response);
+      
+      this.state.replicateAdmissionStart(response.admissionId, request);
       this.wizardAdmissionId.set(response.admissionId);
       this.wizardStep.set(2);
     } catch (err: unknown) {
@@ -250,7 +310,8 @@ export class DashboardView {
     }
   }
 
-  onAddGuardianWizard() {
+  async onAddGuardianWizard() {
+    this.guardianFieldsTouched.set(true);
     const id = this.wizardAdmissionId();
     if (!id) {
       alert('Transaction Error: Missing valid active admission ID context.');
@@ -268,7 +329,7 @@ export class DashboardView {
       return;
     }
     const email = this.wizardGuardianEmail().trim();
-    if (!email || !email.includes('@')) {
+    if (!email || !email.includes('@') || !email.includes('.')) {
       alert('Validation Error: A valid email address is required.');
       return;
     }
@@ -282,11 +343,20 @@ export class DashboardView {
     };
 
     try {
-      const response = this.state.addGuardianSimulation(id, request);
+      const res = await fetch(`/api/admissions/${id}/guardian`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(request)
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status} returned from adding guarantor.`);
+      }
+      const response = await res.json();
       this.addApiLog('POST', `/api/admissions/${id}/guardian`, request, response);
+      
+      this.state.replicateAddGuardian(id, request);
       this.addedGuardians.update(cur => [...cur, { ...request, id: 'G-' + (cur.length + 1) }]);
       
-      // Clean form inputs for subsequent additions
       this.wizardGuardianName.set('');
       this.wizardGuardianPhone.set('');
       this.wizardGuardianEmail.set('');
@@ -304,7 +374,7 @@ export class DashboardView {
     this.wizardStep.set(3);
   }
 
-  onSubmitAdmissionWizard() {
+  async onSubmitAdmissionWizard() {
     const id = this.wizardAdmissionId();
     if (!id) {
       alert('Transaction Error: Missing valid active admission ID context.');
@@ -312,8 +382,17 @@ export class DashboardView {
     }
 
     try {
-      const response = this.state.submitAdmissionSimulation(id);
+      const res = await fetch(`/api/admissions/${id}/submit`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status} returned from submit.`);
+      }
+      const response = await res.json();
       this.addApiLog('POST', `/api/admissions/${id}/submit`, {}, response);
+      
+      this.state.replicateSubmitAdmission(id);
       this.wizardStep.set(4);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
@@ -333,6 +412,10 @@ export class DashboardView {
     this.wizardGuardianIsPrimary.set(true);
     this.wizardAdmissionId.set(null);
     this.addedGuardians.set([]);
+    this.wizardStep1Touched.set(false);
+    this.guardianFieldsTouched.set(false);
+    this.overrideReasonTouched.set(false);
+    this.quickCandidateTouched.set(false);
   }
 
   // Update demographic scores
@@ -345,6 +428,7 @@ export class DashboardView {
 
   // Exception override submissions
   onAuthorizeOverride() {
+    this.overrideReasonTouched.set(true);
     const reason = this.overrideReason().trim();
     if (!reason || reason.length < 5) {
       alert('Strict Operational Policy Protocol Error: Override justifications require a minimum of 5 character descriptions to preserve audit transparency.');
@@ -352,6 +436,7 @@ export class DashboardView {
     }
     this.state.submitExceptionOverride(reason);
     this.overrideReason.set('');
+    this.overrideReasonTouched.set(false);
   }
 
   onDeclineOverride() {
