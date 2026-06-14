@@ -1,0 +1,6 @@
+{
+  "name": "School Admin Console",
+  "description": "High-density enterprise administrative dashboard for school registrars and principals featuring real-time admission pipelines, invariant overrides, and event-sourced time travel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
