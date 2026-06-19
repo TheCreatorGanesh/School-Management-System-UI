@@ -1,20 +1,14 @@
 import { Component, inject, signal, computed, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AdminState, Student, StreamEvent } from '../services/admin-state';
-import { APP_CONFIG } from '../constants/app-constants';
-import { AdmissionsRealm } from './admissions-realm';
-import { FinanceAuditRealm } from './finance-audit-realm';
-import { StaffRegistryRealm } from './staff-registry-realm';
-import { StartAdmissionRealm } from './start-admission-realm';
+import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
+import { AdminState, Student, StreamEvent } from '../../services/admin-state';
+import { APP_CONFIG } from '../../constants/app-constants';
 
 @Component({
   selector: 'app-dashboard-view',
   imports: [
     CommonModule,
-    AdmissionsRealm,
-    FinanceAuditRealm,
-    StaffRegistryRealm,
-    StartAdmissionRealm
+    RouterOutlet
   ],
   templateUrl: './dashboard-view.html',
   styleUrls: ['./dashboard-view.css']
@@ -22,6 +16,7 @@ import { StartAdmissionRealm } from './start-admission-realm';
 export class DashboardView {
   state = inject(AdminState);
   config = APP_CONFIG;
+  router = inject(Router);
 
   // Active Workspace: 'ADMISSIONS' | 'FINANCE_AUDIT' | 'STAFF_REGISTRY' | 'START_ADMISSION'
   activeWorkspace = signal<'ADMISSIONS' | 'FINANCE_AUDIT' | 'STAFF_REGISTRY' | 'START_ADMISSION'>('ADMISSIONS');
@@ -186,6 +181,45 @@ export class DashboardView {
   constructor() {
     // Start temporary form controllers sync
     this.syncTempGpaAndGrade();
+
+    // Synchronize activeWorkspace with active route URL
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationEnd) {
+        this.updateActiveWorkspaceFromUrl(event.urlAfterRedirects || event.url);
+      }
+    });
+
+    // Run initial sync
+    this.updateActiveWorkspaceFromUrl(this.router.url);
+  }
+
+  setWorkspace(workspace: 'ADMISSIONS' | 'FINANCE_AUDIT' | 'STAFF_REGISTRY' | 'START_ADMISSION') {
+    switch (workspace) {
+      case 'ADMISSIONS':
+        this.router.navigateByUrl('/admissions');
+        break;
+      case 'FINANCE_AUDIT':
+        this.router.navigateByUrl('/finance-audit');
+        break;
+      case 'STAFF_REGISTRY':
+        this.router.navigateByUrl('/staff-registry');
+        break;
+      case 'START_ADMISSION':
+        this.router.navigateByUrl('/start-admission');
+        break;
+    }
+  }
+
+  private updateActiveWorkspaceFromUrl(url: string) {
+    if (url.includes('/finance-audit')) {
+      this.activeWorkspace.set('FINANCE_AUDIT');
+    } else if (url.includes('/staff-registry')) {
+      this.activeWorkspace.set('STAFF_REGISTRY');
+    } else if (url.includes('/start-admission')) {
+      this.activeWorkspace.set('START_ADMISSION');
+    } else {
+      this.activeWorkspace.set('ADMISSIONS');
+    }
   }
 
   // Monitor selected student modifications to populate details editor
@@ -467,13 +501,13 @@ export class DashboardView {
     this.state.isSpotlightOpen.set(false);
     if (type === 'student') {
       this.onSelectStudent(id);
-      this.activeWorkspace.set('ADMISSIONS');
+      this.router.navigateByUrl('/admissions');
     } else if (type === 'invoice') {
-      this.activeWorkspace.set('FINANCE_AUDIT');
+      this.router.navigateByUrl('/finance-audit');
     } else if (type === 'staff') {
-      this.activeWorkspace.set('STAFF_REGISTRY');
+      this.router.navigateByUrl('/staff-registry');
     } else if (type === 'parent') {
-      this.activeWorkspace.set('STAFF_REGISTRY');
+      this.router.navigateByUrl('/staff-registry');
     }
   }
 

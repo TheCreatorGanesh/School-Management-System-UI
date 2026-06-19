@@ -124,7 +124,7 @@
           <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest font-mono block mb-3 px-2">Operational Realms</span>
           <nav class="space-y-1">
             <button 
-              (click)="activeWorkspace.set('ADMISSIONS')"
+              (click)="setWorkspace('ADMISSIONS')"
               type="button"
               id="nav_admissions"
               class="w-full h-10 px-3 flex items-center gap-3 rounded-lg text-xs font-medium tracking-tight transition-all text-left cursor-pointer"
@@ -139,7 +139,7 @@
             </button>
 
             <button 
-              (click)="activeWorkspace.set('FINANCE_AUDIT')"
+              (click)="setWorkspace('FINANCE_AUDIT')"
               type="button"
               id="nav_finance"
               class="w-full h-10 px-3 flex items-center gap-3 rounded-lg text-xs font-medium tracking-tight transition-all text-left cursor-pointer"
@@ -154,7 +154,7 @@
             </button>
 
             <button 
-              (click)="activeWorkspace.set('STAFF_REGISTRY')"
+              (click)="setWorkspace('STAFF_REGISTRY')"
               type="button"
               id="nav_registry"
               class="w-full h-10 px-3 flex items-center gap-3 rounded-lg text-xs font-medium tracking-tight transition-all text-left cursor-pointer"
@@ -169,7 +169,7 @@
             </button>
 
             <button 
-              (click)="activeWorkspace.set('START_ADMISSION')"
+              (click)="setWorkspace('START_ADMISSION')"
               type="button"
               id="nav_start_admission"
               class="w-full h-10 px-3 flex items-center gap-3 rounded-lg text-xs font-medium tracking-tight transition-all text-left cursor-pointer"
@@ -239,58 +239,7 @@
 
     <!-- MAIN INTERACTIVE WORKSPACE AREA -->
     <main class="flex-1 bg-slate-950 overflow-y-auto flex flex-col min-w-0">
-      
-      <!-- SUBSECTION: VIEW SWITCHERS -->
-      @switch (activeWorkspace()) {
-        
-        <!-- ADMISSIONS COMMAND CENTER (KANBAN LIFECYCLE) -->
-        @case ('ADMISSIONS') {
-          @defer {
-            <app-admissions-realm [dashboard]="this"></app-admissions-realm>
-          } @placeholder {
-            <div class="p-6 flex-1 flex items-center justify-center text-slate-500 font-mono text-xs">
-              <span class="animate-spin h-3.5 w-3.5 border-2 border-teal-500 border-t-transparent rounded-full mr-2"></span>
-              Loading Admissions Command Center...
-            </div>
-          }
-        }
-
-        <!-- FINANCIALS WORKSPACE AUDIT LEDGER -->
-        @case ('FINANCE_AUDIT') {
-          @defer {
-            <app-finance-audit-realm [dashboard]="this"></app-finance-audit-realm>
-          } @placeholder {
-            <div class="p-6 flex-1 flex items-center justify-center text-slate-500 font-mono text-xs">
-              <span class="animate-spin h-3.5 w-3.5 border-2 border-teal-500 border-t-transparent rounded-full mr-2"></span>
-              Loading Finance Audit Ledger...
-            </div>
-          }
-        }
-
-        <!-- STAFF & PARENT DIRECTORIES -->
-        @case ('STAFF_REGISTRY') {
-          @defer {
-            <app-staff-registry-realm [dashboard]="this"></app-staff-registry-realm>
-          } @placeholder {
-            <div class="p-6 flex-1 flex items-center justify-center text-slate-500 font-mono text-xs">
-              <span class="animate-spin h-3.5 w-3.5 border-2 border-teal-500 border-t-transparent rounded-full mr-2"></span>
-              Loading Staff Registry...
-            </div>
-          }
-        }
-
-        <!-- START ADMISSION WIZARD -->
-        @case ('START_ADMISSION') {
-          @defer {
-            <app-start-admission-realm [dashboard]="this"></app-start-admission-realm>
-          } @placeholder {
-            <div class="p-6 flex-1 flex items-center justify-center text-slate-500 font-mono text-xs">
-              <span class="animate-spin h-3.5 w-3.5 border-2 border-teal-500 border-t-transparent rounded-full mr-2"></span>
-              Loading Admission Wizard...
-            </div>
-          }
-        }
-      }
+      <router-outlet></router-outlet>
     </main>
 
     <!-- RIGHT COLLATERAL INSPECTOR SYSTEM (Dossier & History Audit Stream Timeline) -->
