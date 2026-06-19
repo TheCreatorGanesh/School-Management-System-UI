@@ -2,10 +2,20 @@ import { Component, inject, signal, computed, HostListener } from '@angular/core
 import { CommonModule } from '@angular/common';
 import { AdminState, Student, StreamEvent } from '../services/admin-state';
 import { APP_CONFIG } from '../constants/app-constants';
+import { AdmissionsRealm } from './admissions-realm';
+import { FinanceAuditRealm } from './finance-audit-realm';
+import { StaffRegistryRealm } from './staff-registry-realm';
+import { StartAdmissionRealm } from './start-admission-realm';
 
 @Component({
   selector: 'app-dashboard-view',
-  imports: [CommonModule],
+  imports: [
+    CommonModule,
+    AdmissionsRealm,
+    FinanceAuditRealm,
+    StaffRegistryRealm,
+    StartAdmissionRealm
+  ],
   templateUrl: './dashboard-view.html',
   styleUrls: ['./dashboard-view.css']
 })
