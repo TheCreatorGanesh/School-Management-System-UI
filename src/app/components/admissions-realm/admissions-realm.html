@@ -1,7 +1,7 @@
 <div class="p-6 flex-1 flex flex-col min-h-0 space-y-6">
   
   <!-- HEADER INFORMATION & QUICK REGISTER -->
-  <div class="bg-slate-900 border border-white/5 p-4 rounded-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-sm shrink-0">
+  <div class="bg-slate-900 border border-white/5 p-4 rounded-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-sm shrink-0 font-sans">
     <div class="space-y-1">
       <h2 class="text-base font-bold text-slate-100 flex items-center gap-2">
         <span class="material-icons text-teal-400">view_kanban</span>
@@ -16,21 +16,21 @@
     <div class="flex flex-wrap items-center gap-2 bg-slate-950 p-2.5 rounded-lg border border-white/5">
       <div class="relative">
         <input 
-          (input)="dashboard().candidateName.set($any($event.target).value); dashboard().quickCandidateTouched.set(true)"
-          [value]="dashboard().candidateName()"
-          (blur)="dashboard().quickCandidateTouched.set(true)"
+          (input)="candidateName.set($any($event.target).value); quickCandidateTouched.set(true)"
+          [value]="candidateName()"
+          (blur)="quickCandidateTouched.set(true)"
           type="text" 
           placeholder="Candidate Name *"
           id="candidate_name_input"
           class="bg-slate-900 border border-white/10 px-2 py-1.5 rounded text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-teal-500 w-36 transition-colors"
-          [class.bg-red-950/40]="dashboard().isQuickCandidateNameInvalid()"
-          [class.border-red-500/50]="dashboard().isQuickCandidateNameInvalid()"
+          [class.bg-red-950/40]="isQuickCandidateNameInvalid()"
+          [class.border-red-500/50]="isQuickCandidateNameInvalid()"
         />
       </div>
       
       <input 
-        (input)="dashboard().candidateAge.set(+$any($event.target).value)"
-        [value]="dashboard().candidateAge()"
+        (input)="candidateAge.set(+$any($event.target).value)"
+        [value]="candidateAge()"
         type="number" 
         min="2" 
         max="12"
@@ -40,8 +40,8 @@
       />
 
       <select 
-        (change)="dashboard().candidateGrade.set($any($event.target).value)"
-        [value]="dashboard().candidateGrade()"
+        (change)="candidateGrade.set($any($event.target).value)"
+        [value]="candidateGrade()"
         id="candidate_grade_input"
         class="bg-slate-900 border border-white/10 px-2 py-1.5 rounded text-xs text-slate-200 focus:outline-none focus:border-teal-500"
       >
@@ -52,8 +52,8 @@
       </select>
 
       <button 
-        (click)="dashboard().onCreateQuickCandidate()"
-        [disabled]="!dashboard().candidateName().trim()"
+        (click)="onCreateQuickCandidate()"
+        [disabled]="!candidateName().trim()"
         type="button"
         id="create_candidate_btn"
         class="px-3 py-1.5 bg-teal-500 hover:bg-teal-400 disabled:bg-slate-850 disabled:text-slate-600 disabled:opacity-50 text-slate-950 text-xs font-bold rounded cursor-pointer transition-colors flex items-center gap-1"
@@ -68,119 +68,119 @@
   <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 flex-1 items-stretch min-h-[480px]">
     
     <!-- Loop over Columns -->
-    @for (col of dashboard().kanbanColumns; track col.id) {
+    @for (col of kanbanColumns; track col.id) {
       <div 
-        (dragover)="dashboard().onDragOver($event, col.id)"
-        (dragleave)="dashboard().onDragLeave()"
-        (drop)="dashboard().onDrop($event, col.id)"
+        (dragover)="onDragOver($event, col.id)"
+        (dragleave)="onDragLeave()"
+        (drop)="onDrop($event, col.id)"
         class="bg-slate-900 border border-white/5 rounded-xl p-3.5 flex flex-col transition-all duration-200 min-h-[400px]"
-        [class.border-teal-500/40]="dashboard().draggedOverColumn() === col.id"
-        [class.bg-slate-850]="dashboard().draggedOverColumn() === col.id"
+        [class.border-teal-500/40]="draggedOverColumn() === col.id"
+        [class.bg-slate-850]="draggedOverColumn() === col.id"
       >
         <!-- Column Header -->
-        <div class="flex items-center justify-between pb-3 border-b border-white/5 mb-3 shrink-0">
+        <div class="flex items-center justify-between pb-3 border-b border-white/5 mb-3 shrink-0 font-sans">
           <div class="flex items-center gap-2 text-slate-200">
             <span class="material-icons text-base text-teal-400">{{ col.icon }}</span>
             <h3 class="text-xs font-bold uppercase tracking-wider font-display">{{ col.title }}</h3>
           </div>
           <!-- Stats badge -->
           <span class="font-mono text-[9px] font-bold px-1.5 py-0.5 bg-slate-950 border border-white/5 rounded text-slate-400">
-            {{ dashboard().getColumnCount(col.id) }}
+            {{ getColumnCount(col.id) }}
           </span>
-        </div>
-
-        <!-- Column Card Container -->
-        <div class="flex-1 overflow-y-auto space-y-2.5 min-h-[300px]">
-          @for (stud of dashboard().state.students(); track stud.id) {
-            @if (stud.status === col.id) {
-              
-              <!-- CARD FRAME (HTML5 Draggable) -->
-              <div 
-                draggable="true" 
-                (dragstart)="dashboard().onDragStart($event, stud.id)"
-                (click)="dashboard().onSelectStudent(stud.id)"
-                (keydown.enter)="dashboard().onSelectStudent(stud.id)"
-                tabindex="0"
-                role="button"
-                class="p-3.5 bg-slate-950 border rounded-lg hover:border-slate-400 transition-all cursor-grab active:cursor-grabbing select-none relative group focus:outline-none focus:ring-2 focus:ring-teal-500/50"
-                [class.border-white/5]="dashboard().state.selectedStudentId() !== stud.id && !stud.saving"
-                [class.border-teal-500]="dashboard().state.selectedStudentId() === stud.id && !stud.saving"
-                [class.ring-1]="dashboard().state.selectedStudentId() === stud.id"
-                [class.ring-teal-500/40]="dashboard().state.selectedStudentId() === stud.id"
-                [class.border-amber-500/40]="!stud.invariantsValid && !stud.hasBypass"
-                [class.border-fuchsia-500/30]="stud.hasBypass"
-                [class.bg-slate-900]="dashboard().state.selectedStudentId() === stud.id"
-                [class.opacity-60]="stud.saving"
-              >
-                <!-- OPTIMISTIC STATES SPIN LOADING OVERLAY -->
-                @if (stud.saving) {
-                  <div class="absolute inset-0 bg-slate-950/80 rounded-lg flex items-center justify-center gap-2 z-10">
-                    <span class="animate-spin h-3.5 w-3.5 border-2 border-teal-500 border-t-transparent rounded-full"></span>
-                    <span class="text-[9px] font-mono uppercase tracking-wider text-teal-400 font-bold animate-pulse">Syncing Aggregate...</span>
-                  </div>
-                }
-
-                <!-- Badge indicators -->
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-[9px] font-mono text-slate-500 font-bold uppercase">{{ stud.id }}</span>
-                  <div class="flex items-center gap-1">
-                    <!-- Invariant verification flag -->
-                    @if (!stud.invariantsValid && !stud.hasBypass) {
-                      <span class="flex items-center gap-0.5 text-[8px] font-mono font-bold bg-amber-500/10 text-amber-500 px-1 py-0.5 rounded border border-amber-500/20 uppercase" title="{{ stud.violationDetails }}">
-                        <span class="material-icons text-[10px]">warning</span>
-                        Invariant Failed
-                      </span>
-                    }
-                    <!-- Bypass verification badge -->
-                    @if (stud.hasBypass) {
-                      <span class="flex items-center gap-0.5 text-[8px] font-mono font-bold bg-fuchsia-500/10 text-fuchsia-400 px-1.5 py-0.5 rounded border border-fuchsia-500/20 uppercase">
-                        <span class="material-icons text-[10px]">verified_user</span>
-                        BYPASS-V
-                      </span>
-                    }
-                    <!-- Sequence version key -->
-                    <span class="text-[8px] font-mono bg-slate-900 border border-white/5 py-0.5 px-1.5 rounded text-slate-400">
-                      v{{ stud.aggregateVersion }}
-                    </span>
-                  </div>
-                </div>
-
-                <!-- Candidate name and target -->
-                <p class="text-xs font-bold text-slate-100 group-hover:text-teal-400 transition-colors">
-                  {{ stud.name }}
-                </p>
-                <p class="text-[10.5px] text-slate-400 mt-1 font-sans">
-                  Age: {{ stud.age }} yrs • {{ stud.targetGrade }}
-                </p>
-
-                <!-- Bottom detail stats row -->
-                <div class="mt-2.5 pt-2.5 border-t border-white/5 flex items-center justify-end text-[10px] text-slate-500 font-mono">
-                  <span>{{ stud.assignedStaff }}</span>
-                </div>
-
-                <!-- Simulated quick action hover triggers for high real-estate layouts -->
-                @if (!stud.invariantsValid && !stud.hasBypass) {
-                  <div class="mt-2 text-right">
-                    <button 
-                      (click)="$event.stopPropagation(); dashboard().triggerManualVerification(stud.id)"
-                      type="button"
-                      class="text-[9px] hover:underline text-teal-400 font-mono uppercase bg-slate-900 border border-teal-500/20 px-1.5 py-0.5 rounded cursor-pointer"
-                    >
-                      Manual Docs Match
-                    </button>
-                  </div>
-                }
-              </div>
-            }
-          }
-          @if (dashboard().getColumnCount(col.id) === 0) {
-            <div class="h-16 rounded-lg border border-dashed border-white/5 flex items-center justify-center text-[10px] text-slate-600 font-mono text-center">
-              Drop candidates here
-            </div>
-          }
-        </div>
-      </div>
-    }
-
-  </div>
-</div>
+         </div>
+ 
+         <!-- Column Card Container -->
+         <div class="flex-1 overflow-y-auto space-y-2.5 min-h-[300px] font-sans">
+           @for (stud of state.students(); track stud.id) {
+             @if (stud.status === col.id) {
+               
+               <!-- CARD FRAME (HTML5 Draggable) -->
+               <div 
+                 draggable="true" 
+                 (dragstart)="onDragStart($event, stud.id)"
+                 (click)="dashboard().onSelectStudent(stud.id)"
+                 (keydown.enter)="dashboard().onSelectStudent(stud.id)"
+                 tabindex="0"
+                 role="button"
+                 class="p-3.5 bg-slate-950 border rounded-lg hover:border-slate-400 transition-all cursor-grab active:cursor-grabbing select-none relative group focus:outline-none focus:ring-2 focus:ring-teal-500/50"
+                 [class.border-white/5]="state.selectedStudentId() !== stud.id && !stud.saving"
+                 [class.border-teal-500]="state.selectedStudentId() === stud.id && !stud.saving"
+                 [class.ring-1]="state.selectedStudentId() === stud.id"
+                 [class.ring-teal-500/40]="state.selectedStudentId() === stud.id"
+                 [class.border-amber-500/40]="!stud.invariantsValid && !stud.hasBypass"
+                 [class.border-fuchsia-500/30]="stud.hasBypass"
+                 [class.bg-slate-900]="state.selectedStudentId() === stud.id"
+                 [class.opacity-60]="stud.saving"
+               >
+                 <!-- OPTIMISTIC STATES SPIN LOADING OVERLAY -->
+                 @if (stud.saving) {
+                   <div class="absolute inset-0 bg-slate-950/80 rounded-lg flex items-center justify-center gap-2 z-10">
+                     <span class="animate-spin h-3.5 w-3.5 border-2 border-teal-500 border-t-transparent rounded-full"></span>
+                     <span class="text-[9px] font-mono uppercase tracking-wider text-teal-400 font-bold animate-pulse">Syncing Aggregate...</span>
+                   </div>
+                 }
+ 
+                 <!-- Badge indicators -->
+                 <div class="flex items-center justify-between mb-2">
+                   <span class="text-[9px] font-mono text-slate-500 font-bold uppercase">{{ stud.id }}</span>
+                   <div class="flex items-center gap-1">
+                     <!-- Invariant verification flag -->
+                     @if (!stud.invariantsValid && !stud.hasBypass) {
+                       <span class="flex items-center gap-0.5 text-[8px] font-mono font-bold bg-amber-500/10 text-amber-500 px-1 py-0.5 rounded border border-amber-500/20 uppercase" title="{{ stud.violationDetails }}">
+                         <span class="material-icons text-[10px]">warning</span>
+                         Invariant Failed
+                       </span>
+                     }
+                     <!-- Bypass verification badge -->
+                     @if (stud.hasBypass) {
+                       <span class="flex items-center gap-0.5 text-[8px] font-mono font-bold bg-fuchsia-500/10 text-fuchsia-400 px-1.5 py-0.5 rounded border border-fuchsia-500/20 uppercase">
+                         <span class="material-icons text-[10px]">verified_user</span>
+                         BYPASS-V
+                       </span>
+                     }
+                     <!-- Sequence version key -->
+                     <span class="text-[8px] font-mono bg-slate-900 border border-white/5 py-0.5 px-1.5 rounded text-slate-400">
+                       v{{ stud.aggregateVersion }}
+                     </span>
+                   </div>
+                 </div>
+ 
+                 <!-- Candidate name and target -->
+                 <p class="text-xs font-bold text-slate-100 group-hover:text-teal-400 transition-colors font-display">
+                   {{ stud.name }}
+                 </p>
+                 <p class="text-[10.5px] text-slate-400 mt-1 font-sans">
+                   Age: {{ stud.age }} yrs • {{ stud.targetGrade }}
+                 </p>
+ 
+                 <!-- Bottom detail stats row -->
+                 <div class="mt-2.5 pt-2.5 border-t border-white/5 flex items-center justify-end text-[10px] text-slate-500 font-mono">
+                   <span>{{ stud.assignedStaff }}</span>
+                 </div>
+ 
+                 <!-- Simulated quick action hover triggers for high real-estate layouts -->
+                 @if (!stud.invariantsValid && !stud.hasBypass) {
+                   <div class="mt-2 text-right">
+                     <button 
+                       (click)="$event.stopPropagation(); triggerManualVerification(stud.id)"
+                       type="button"
+                       class="text-[9px] hover:underline text-teal-400 font-mono uppercase bg-slate-900 border border-teal-500/20 px-1.5 py-0.5 rounded cursor-pointer"
+                     >
+                       Manual Docs Match
+                     </button>
+                   </div>
+                 }
+               </div>
+             }
+           }
+           @if (getColumnCount(col.id) === 0) {
+             <div class="h-16 rounded-lg border border-dashed border-white/5 flex items-center justify-center text-[10px] text-slate-600 font-mono text-center">
+               Drop candidates here
+             </div>
+           }
+         </div>
+       </div>
+     }
+ 
+   </div>
+ </div>
