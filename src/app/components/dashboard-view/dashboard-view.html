@@ -101,13 +101,22 @@
 
       <!-- Current Identity Profile -->
       <div class="flex items-center gap-3 border-l border-white/5 pl-4">
-        <div class="w-9 h-9 rounded-full bg-teal-500 flex items-center justify-center font-mono font-bold text-slate-950 shadow">
-          MB
+        <div class="w-9 h-9 rounded-full bg-teal-500/10 border border-teal-500/30 flex items-center justify-center font-mono font-bold text-teal-400 shadow uppercase">
+          {{ (authService.currentUser()?.email || 'AD')[0] }}
         </div>
         <div class="hidden xl:block text-left text-xs">
-          <p class="font-bold text-slate-200">Director M. Brody</p>
-          <p class="text-[10px] tracking-wider text-teal-400 font-mono uppercase">Principal Admin</p>
+          <p class="font-bold text-slate-200 tracking-tight">{{ authService.currentUser()?.displayName || 'Administrator' }}</p>
+          <p class="text-[10px] tracking-wider text-teal-400 font-mono uppercase truncate max-w-[145px]">{{ authService.currentUser()?.email }}</p>
         </div>
+        <button 
+          (click)="onLogout()"
+          type="button"
+          id="logout_header_btn"
+          title="Teardown Auth Session"
+          class="p-2 bg-slate-950 hover:bg-red-500/10 border border-white/5 hover:border-red-500/30 rounded-lg text-slate-400 hover:text-red-400 transition-colors cursor-pointer flex items-center justify-center"
+        >
+          <span class="material-icons text-sm">power_settings_new</span>
+        </button>
       </div>
     </div>
   </header>

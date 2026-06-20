@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
 import { AdminState } from '../../services/admin-state';
 import { APP_CONFIG } from '../../constants/app-constants';
+import { AuthService } from '../../services/auth-service';
 
 @Component({
   selector: 'app-dashboard-view',
@@ -17,6 +18,8 @@ export class DashboardView {
   state = inject(AdminState);
   config = APP_CONFIG;
   router = inject(Router);
+  authService = inject(AuthService);
+
 
   // Active Workspace: 'ADMISSIONS' | 'FINANCE_AUDIT' | 'STAFF_REGISTRY' | 'START_ADMISSION'
   activeWorkspace = signal<'ADMISSIONS' | 'FINANCE_AUDIT' | 'STAFF_REGISTRY' | 'START_ADMISSION'>('ADMISSIONS');
@@ -238,4 +241,11 @@ export class DashboardView {
       minute: '2-digit'
     });
   }
+
+  // Secure operational session teardown
+  async onLogout() {
+    await this.authService.logout();
+    this.router.navigateByUrl('/login');
+  }
 }
+

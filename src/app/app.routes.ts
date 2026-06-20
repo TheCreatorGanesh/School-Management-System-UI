@@ -1,10 +1,17 @@
 import { Routes } from '@angular/router';
 import { DashboardView } from './components/dashboard-view/dashboard-view';
+import { authGuard, noAuthGuard } from './services/auth-guard';
 
 export const routes: Routes = [
   {
+    path: 'login',
+    canActivate: [noAuthGuard],
+    loadComponent: () => import('./components/login-view/login-view').then(m => m.LoginView)
+  },
+  {
     path: '',
     component: DashboardView,
+    canActivate: [authGuard],
     children: [
       { path: '', redirectTo: 'admissions', pathMatch: 'full' },
       {
@@ -27,3 +34,4 @@ export const routes: Routes = [
   },
   { path: '**', redirectTo: '' }
 ];
+
