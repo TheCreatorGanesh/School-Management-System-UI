@@ -54,13 +54,15 @@ export class AuthService {
       this.logSecurity('WARNING', 'Firebase Config Missing', 'No active Firebase API credentials detected. Initializing local Developer Sandbox Auth simulation.');
       
       // Load simulated user from secure sessionStorage if exists to persist refresh
-      const cached = sessionStorage.getItem('app_sim_user');
-      if (cached) {
-        try {
-          this.currentUser.set(JSON.parse(cached));
-          this.logSecurity('INFO', 'Session Restored', 'Simulated admin session restored from browser store.');
-        } catch {
-          sessionStorage.removeItem('app_sim_user');
+      if (typeof sessionStorage !== 'undefined') {
+        const cached = sessionStorage.getItem('app_sim_user');
+        if (cached) {
+          try {
+            this.currentUser.set(JSON.parse(cached));
+            this.logSecurity('INFO', 'Session Restored', 'Simulated admin session restored from browser store.');
+          } catch {
+            sessionStorage.removeItem('app_sim_user');
+          }
         }
       }
       this.isLoading.set(false);
@@ -95,7 +97,9 @@ export class AuthService {
           isSimulated: true
         };
         this.currentUser.set(simUser);
-        sessionStorage.setItem('app_sim_user', JSON.stringify(simUser));
+        if (typeof sessionStorage !== 'undefined') {
+          sessionStorage.setItem('app_sim_user', JSON.stringify(simUser));
+        }
         this.logSecurity('INFO', 'Login Success', 'Simulated Administrator session bound.');
         return;
       } else {
@@ -133,7 +137,9 @@ export class AuthService {
         isSimulated: true
       };
       this.currentUser.set(simUser);
-      sessionStorage.setItem('app_sim_user', JSON.stringify(simUser));
+      if (typeof sessionStorage !== 'undefined') {
+        sessionStorage.setItem('app_sim_user', JSON.stringify(simUser));
+      }
       this.logSecurity('INFO', 'Registration Success', 'Simulated account created successfully.');
       return;
     }
@@ -153,7 +159,9 @@ export class AuthService {
     this.logSecurity('INFO', 'Logout Requested', 'Destroying active session context.');
     if (!hasValidFirebaseConfig) {
       this.currentUser.set(null);
-      sessionStorage.removeItem('app_sim_user');
+      if (typeof sessionStorage !== 'undefined') {
+        sessionStorage.removeItem('app_sim_user');
+      }
       this.logSecurity('INFO', 'Simulated Logout Complete', 'Session storage purged.');
       return;
     }
