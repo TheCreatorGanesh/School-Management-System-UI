@@ -12,6 +12,12 @@ const browserDistFolder = join(import.meta.dirname, '../browser');
 const app = express();
 app.use(express.json());
 
+// Handle Chrome DevTools .well-known requests gracefully to prevent default Express 404 CSP warnings
+app.get('/.well-known/appspecific/com.chrome.devtools.json', (req, res) => {
+  res.setHeader('Content-Security-Policy', "default-src 'self'");
+  res.status(200).json({});
+});
+
 const angularApp = new AngularNodeAppEngine();
 
 // In-memory admissions database for server session to process real HTTP requests
