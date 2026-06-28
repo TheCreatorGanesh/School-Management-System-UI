@@ -1,5 +1,6 @@
 <!-- SideNavBar Shell -->
-<aside class="fixed left-0 top-0 h-screen w-64 z-50 bg-surface border-r border-outline-variant flex flex-col p-md gap-sm hidden md:flex">
+<aside
+  class="fixed left-0 top-0 h-screen w-64 z-50 bg-surface border-r border-outline-variant flex flex-col p-md gap-sm hidden md:flex">
   <div class="mb-xl px-sm">
     <div class="flex items-center gap-md">
       <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-on-primary shadow-sm">
@@ -13,35 +14,48 @@
   </div>
   <nav class="flex-1 flex flex-col gap-xs">
     <!-- Dashboard -->
-    <a routerLink="/" class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
+    <a routerLink="/"
+      class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
       <span class="material-symbols-outlined">dashboard</span>
       <span class="font-body-md text-body-md">Dashboard</span>
     </a>
     <!-- Student Registry -->
-    <a routerLink="/registration" class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
+    <a routerLink="/student-registry"
+      class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
       <span class="material-symbols-outlined">person_add</span>
       <span class="font-body-md text-body-md">Student Registry</span>
     </a>
+    <!-- Student Registration -->
+    <a routerLink="/registration"
+      class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
+      <span class="material-symbols-outlined">person_add</span>
+      <span class="font-body-md text-body-md">Student Registration</span>
+    </a>
     <!-- Teacher Onboarding (Active) -->
-    <a routerLink="/onboarding" class="flex items-center gap-md px-md py-sm bg-secondary-container text-on-secondary-container font-semibold rounded-lg cursor-pointer active:scale-[0.98] transition-transform">
+    <a routerLink="/onboarding"
+      class="flex items-center gap-md px-md py-sm bg-secondary-container text-on-secondary-container font-semibold rounded-lg cursor-pointer active:scale-[0.98] transition-transform">
       <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
       <span class="font-body-md text-body-md">Teacher Onboarding</span>
     </a>
     <!-- Department -->
-    <a href="javascript:void(0)" class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
+    <a href="javascript:void(0)"
+      class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
       <span class="material-symbols-outlined">domain</span>
       <span class="font-body-md text-body-md">Department</span>
     </a>
   </nav>
   <div class="mt-auto pt-md flex flex-col gap-xs">
-    <button class="bg-primary text-on-primary font-label-sm text-label-sm py-sm px-md rounded-xl mb-md hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer">
+    <button
+      class="bg-primary text-on-primary font-label-sm text-label-sm py-sm px-md rounded-xl mb-md hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer">
       Quick Report
     </button>
-    <a routerLink="/profile" class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
+    <a routerLink="/profile"
+      class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
       <span class="material-symbols-outlined">account_circle</span>
       <span class="font-body-md text-body-md">Account</span>
     </a>
-    <a routerLink="/login" class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
+    <a routerLink="/login"
+      class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
       <span class="material-symbols-outlined">logout</span>
       <span class="font-body-md text-body-md">Logout</span>
     </a>
@@ -55,27 +69,29 @@
     <div class="flex justify-between items-center h-full px-gutter max-w-[1440px] mx-auto">
       <div class="flex items-center gap-md bg-surface-container-low px-md py-xs rounded-full w-96">
         <span class="material-symbols-outlined text-outline">search</span>
-        <input class="bg-transparent border-none focus:ring-0 text-body-md font-body-md w-full placeholder:text-outline outline-none" 
-               placeholder="Search resources..." 
-               type="text"/>
+        <input
+          class="bg-transparent border-none focus:ring-0 text-body-md font-body-md w-full placeholder:text-outline outline-none"
+          placeholder="Search resources..." type="text" />
       </div>
       <div class="flex items-center gap-lg">
         <div class="flex items-center gap-md">
-          <button class="p-xs rounded-full hover:bg-surface-container-low transition-colors cursor-pointer text-secondary hover:text-primary">
+          <button
+            class="p-xs rounded-full hover:bg-surface-container-low transition-colors cursor-pointer text-secondary hover:text-primary">
             <span class="material-symbols-outlined">notifications</span>
           </button>
-          <button class="p-xs rounded-full hover:bg-surface-container-low transition-colors cursor-pointer text-secondary hover:text-primary">
+          <button
+            class="p-xs rounded-full hover:bg-surface-container-low transition-colors cursor-pointer text-secondary hover:text-primary">
             <span class="material-symbols-outlined">help</span>
           </button>
-          <button class="font-label-sm text-label-sm text-secondary hover:text-primary transition-colors cursor-pointer font-semibold">
+          <button
+            class="font-label-sm text-label-sm text-secondary hover:text-primary transition-colors cursor-pointer font-semibold">
             Settings
           </button>
         </div>
         <div class="flex items-center gap-sm pl-md border-l border-outline-variant">
           <div class="w-8 h-8 rounded-full overflow-hidden border border-outline">
-            <img class="w-full h-full object-cover" 
-                 alt="Admin profile" 
-                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPndftTEVTLvKpKbetJhUlU1W4H8zP0Vp8zUfkqjAq2utV9TSYL5U2XfobOelndGZr88kQnXEojQFKKhf8nCZ8lZW4PFoWSZ0GOi6eJFHIGz-_u8aF0fSW_Oq0m_KiCH3Dp1P_EQ_RJS8dGJNepFo9DQ5kCaXFDcsWfuonAr2CaqGV9wuOtMy1E1pmMJUtKtPPA9xEqJBJx1eTzFsutM1RsaeCK6pyAf7CR_Nvpphd0yslDGE9u5sogEJCz6HzhX9VwG8XL2iLk8c"/>
+            <img class="w-full h-full object-cover" alt="Admin profile"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPndftTEVTLvKpKbetJhUlU1W4H8zP0Vp8zUfkqjAq2utV9TSYL5U2XfobOelndGZr88kQnXEojQFKKhf8nCZ8lZW4PFoWSZ0GOi6eJFHIGz-_u8aF0fSW_Oq0m_KiCH3Dp1P_EQ_RJS8dGJNepFo9DQ5kCaXFDcsWfuonAr2CaqGV9wuOtMy1E1pmMJUtKtPPA9xEqJBJx1eTzFsutM1RsaeCK6pyAf7CR_Nvpphd0yslDGE9u5sogEJCz6HzhX9VwG8XL2iLk8c" />
           </div>
         </div>
       </div>
@@ -85,17 +101,20 @@
   <!-- Canvas Area -->
   <main class="mt-16 p-margin-desktop flex-1 pb-xl bg-surface">
     <div class="max-w-[1000px] mx-auto">
-      
+
       <!-- Page Header -->
       <div class="mb-xl">
         <h2 class="font-display-lg text-display-lg text-primary mb-xs">New Teacher Onboarding</h2>
-        <p class="font-body-lg text-body-lg text-secondary font-medium">Complete the academic profile to initialize payroll and classroom access.</p>
+        <p class="font-body-lg text-body-lg text-secondary font-medium">Complete the academic profile to initialize
+          payroll and classroom access.</p>
       </div>
 
       <!-- Stepper Container -->
-      <div class="mb-xl bg-white p-lg rounded-xl border border-outline-variant flex items-center justify-between gap-md shadow-sm">
+      <div
+        class="mb-xl bg-white p-lg rounded-xl border border-outline-variant flex items-center justify-between gap-md shadow-sm">
         <div class="flex items-center gap-sm flex-1">
-          <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">1</div>
+          <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">1
+          </div>
           <div class="flex flex-col text-left">
             <span class="font-label-sm text-label-sm text-primary font-bold">STEP 1</span>
             <span class="font-body-md text-body-md font-semibold text-on-surface">Personal Details</span>
@@ -103,7 +122,9 @@
         </div>
         <div class="stepper-line bg-primary-fixed"></div>
         <div class="flex items-center gap-sm flex-1 opacity-40">
-          <div class="w-10 h-10 rounded-full bg-surface-container-highest text-secondary flex items-center justify-center font-bold">2</div>
+          <div
+            class="w-10 h-10 rounded-full bg-surface-container-highest text-secondary flex items-center justify-center font-bold">
+            2</div>
           <div class="flex flex-col text-left">
             <span class="font-label-sm text-label-sm font-bold">STEP 2</span>
             <span class="font-body-md text-body-md">Assignments</span>
@@ -111,7 +132,9 @@
         </div>
         <div class="stepper-line bg-surface-container"></div>
         <div class="flex items-center gap-sm flex-1 opacity-40">
-          <div class="w-10 h-10 rounded-full bg-surface-container-highest text-secondary flex items-center justify-center font-bold">3</div>
+          <div
+            class="w-10 h-10 rounded-full bg-surface-container-highest text-secondary flex items-center justify-center font-bold">
+            3</div>
           <div class="flex flex-col text-left">
             <span class="font-label-sm text-label-sm font-bold">STEP 3</span>
             <span class="font-body-md text-body-md">Documentation</span>
@@ -124,87 +147,95 @@
         <!-- Main Form Section -->
         <div class="col-span-12 lg:col-span-8 space-y-lg">
           @if (teacherSuccess()) {
-            <div class="bg-[#eef2ff] border border-primary/20 text-[#1e3a8a] p-lg rounded-xl flex flex-col items-center text-center gap-sm animate-in zoom-in duration-300">
-              <span class="material-symbols-outlined text-primary text-[48px]" style="font-variation-settings: 'FILL' 1;">assignment_turned_in</span>
-              <h4 class="font-bold text-headline-md">Faculty Onboarding Record Saved</h4>
-              <p class="text-body-md text-[#264191] max-w-[400px]">
-                New onboarding credentials for <strong>{{ teacherName() }}</strong> ({{ teacherRole() }} in {{ teacherDept() }}) have been initialized.
-              </p>
-              <button (click)="resetTeacherForm()" class="mt-sm px-md py-sm bg-primary text-white rounded-lg text-label-sm font-bold hover:brightness-110 transition-colors cursor-pointer">
-                Onboard Another Teacher
-              </button>
-            </div>
+          <div
+            class="bg-[#eef2ff] border border-primary/20 text-[#1e3a8a] p-lg rounded-xl flex flex-col items-center text-center gap-sm animate-in zoom-in duration-300">
+            <span class="material-symbols-outlined text-primary text-[48px]"
+              style="font-variation-settings: 'FILL' 1;">assignment_turned_in</span>
+            <h4 class="font-bold text-headline-md">Faculty Onboarding Record Saved</h4>
+            <p class="text-body-md text-[#264191] max-w-[400px]">
+              New onboarding credentials for <strong>{{ teacherName() }}</strong> ({{ teacherRole() }} in {{
+              teacherDept() }}) have been initialized.
+            </p>
+            <button (click)="resetTeacherForm()"
+              class="mt-sm px-md py-sm bg-primary text-white rounded-lg text-label-sm font-bold hover:brightness-110 transition-colors cursor-pointer">
+              Onboard Another Teacher
+            </button>
+          </div>
           } @else {
-            <!-- Section: Personal Info -->
-            <div class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm">
-              <div class="p-md border-b border-surface-container-highest bg-surface-bright">
-                <h3 class="font-headline-md text-headline-md text-primary font-bold">Personal & Professional Details</h3>
+          <!-- Section: Personal Info -->
+          <div class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+            <div class="p-md border-b border-surface-container-highest bg-surface-bright">
+              <h3 class="font-headline-md text-headline-md text-primary font-bold">Personal & Professional Details</h3>
+            </div>
+            <div class="p-lg grid grid-cols-1 sm:grid-cols-2 gap-lg">
+              <div class="flex flex-col gap-xs">
+                <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Full Name</label>
+                <input
+                  class="w-full border border-outline-variant rounded-lg p-sm focus:border-primary focus:ring-1 focus:ring-primary/20 text-body-md font-body-md bg-white outline-none"
+                  placeholder="Dr. Julian Sterling" type="text" [value]="teacherName()"
+                  (input)="teacherName.set($any($event.target).value)" />
               </div>
-              <div class="p-lg grid grid-cols-1 sm:grid-cols-2 gap-lg">
-                <div class="flex flex-col gap-xs">
-                  <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Full Name</label>
-                  <input class="w-full border border-outline-variant rounded-lg p-sm focus:border-primary focus:ring-1 focus:ring-primary/20 text-body-md font-body-md bg-white outline-none" 
-                         placeholder="Dr. Julian Sterling" 
-                         type="text"
-                         [value]="teacherName()"
-                         (input)="teacherName.set($any($event.target).value)"/>
-                </div>
-                <div class="flex flex-col gap-xs">
-                  <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Employee Email</label>
-                  <input class="w-full border border-outline-variant rounded-lg p-sm focus:border-primary focus:ring-1 focus:ring-primary/20 text-body-md font-body-md bg-white outline-none" 
-                         placeholder="j.sterling@stacademic.edu" 
-                         type="email"
-                         [value]="teacherEmail()"
-                         (input)="teacherEmail.set($any($event.target).value)"/>
-                </div>
-                <div class="flex flex-col gap-xs">
-                  <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Contact Number</label>
-                  <input class="w-full border border-outline-variant rounded-lg p-sm focus:border-primary focus:ring-1 focus:ring-primary/20 text-body-md font-body-md bg-white outline-none" 
-                         placeholder="+1 (555) 012-3456" 
-                         type="tel"/>
-                </div>
-                <div class="flex flex-col gap-xs">
-                  <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Highest Qualification</label>
-                  <select class="w-full border border-outline-variant rounded-lg p-sm focus:border-primary focus:ring-1 focus:ring-primary/20 text-body-md font-body-md bg-white h-[38px] outline-none"
-                          [value]="teacherRole()"
-                          (change)="teacherRole.set($any($event.target).value)">
-                    <option value="">Select Qualification</option>
-                    <option value="PhD in Education">PhD in Education</option>
-                    <option value="Masters in Science">Masters in Science</option>
-                    <option value="Bachelors in Arts">Bachelors in Arts</option>
-                  </select>
-                </div>
-                <div class="col-span-1 sm:col-span-2 flex flex-col gap-xs">
-                  <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Faculty Department</label>
-                  <select class="w-full border border-outline-variant rounded-lg p-sm focus:border-primary focus:ring-1 focus:ring-primary/20 text-body-md font-body-md bg-white h-[38px] outline-none"
-                          [value]="teacherDept()"
-                          (change)="teacherDept.set($any($event.target).value)">
-                    <option value="">Select Department</option>
-                    <option value="Humanities & Social Sciences">Humanities & Social Sciences</option>
-                    <option value="STEM Division">STEM Division</option>
-                    <option value="Fine Arts">Fine Arts</option>
-                    <option value="Athletics & Physical Education">Athletics & PhysEd</option>
-                  </select>
-                </div>
-                <div class="col-span-1 sm:col-span-2 flex flex-col gap-xs">
-                  <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Professional Bio</label>
-                  <textarea class="w-full border border-outline-variant rounded-lg p-sm focus:border-primary focus:ring-1 focus:ring-primary/20 text-body-md font-body-md bg-white outline-none" 
-                            placeholder="Briefly describe teaching philosophy and previous experience..." 
-                            rows="3"></textarea>
-                </div>
+              <div class="flex flex-col gap-xs">
+                <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Employee
+                  Email</label>
+                <input
+                  class="w-full border border-outline-variant rounded-lg p-sm focus:border-primary focus:ring-1 focus:ring-primary/20 text-body-md font-body-md bg-white outline-none"
+                  placeholder="j.sterling@stacademic.edu" type="email" [value]="teacherEmail()"
+                  (input)="teacherEmail.set($any($event.target).value)" />
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Contact
+                  Number</label>
+                <input
+                  class="w-full border border-outline-variant rounded-lg p-sm focus:border-primary focus:ring-1 focus:ring-primary/20 text-body-md font-body-md bg-white outline-none"
+                  placeholder="+1 (555) 012-3456" type="tel" />
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Highest
+                  Qualification</label>
+                <select
+                  class="w-full border border-outline-variant rounded-lg p-sm focus:border-primary focus:ring-1 focus:ring-primary/20 text-body-md font-body-md bg-white h-[38px] outline-none"
+                  [value]="teacherRole()" (change)="teacherRole.set($any($event.target).value)">
+                  <option value="">Select Qualification</option>
+                  <option value="PhD in Education">PhD in Education</option>
+                  <option value="Masters in Science">Masters in Science</option>
+                  <option value="Bachelors in Arts">Bachelors in Arts</option>
+                </select>
+              </div>
+              <div class="col-span-1 sm:col-span-2 flex flex-col gap-xs">
+                <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Faculty
+                  Department</label>
+                <select
+                  class="w-full border border-outline-variant rounded-lg p-sm focus:border-primary focus:ring-1 focus:ring-primary/20 text-body-md font-body-md bg-white h-[38px] outline-none"
+                  [value]="teacherDept()" (change)="teacherDept.set($any($event.target).value)">
+                  <option value="">Select Department</option>
+                  <option value="Humanities & Social Sciences">Humanities & Social Sciences</option>
+                  <option value="STEM Division">STEM Division</option>
+                  <option value="Fine Arts">Fine Arts</option>
+                  <option value="Athletics & Physical Education">Athletics & PhysEd</option>
+                </select>
+              </div>
+              <div class="col-span-1 sm:col-span-2 flex flex-col gap-xs">
+                <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Professional
+                  Bio</label>
+                <textarea
+                  class="w-full border border-outline-variant rounded-lg p-sm focus:border-primary focus:ring-1 focus:ring-primary/20 text-body-md font-body-md bg-white outline-none"
+                  placeholder="Briefly describe teaching philosophy and previous experience..." rows="3"></textarea>
               </div>
             </div>
+          </div>
 
-            <!-- Section: Department Assignment (Preview/Locked) -->
-            <div class="bg-white border border-outline-variant rounded-xl opacity-60 pointer-events-none shadow-sm">
-              <div class="p-md border-b border-surface-container-highest flex justify-between items-center">
-                <h3 class="font-headline-md text-headline-md text-secondary font-bold">Department & Subject Assignment</h3>
-                <span class="material-symbols-outlined text-outline">lock</span>
-              </div>
-              <div class="p-lg h-32 flex items-center justify-center italic text-outline text-body-md">
-                Available after Step 1 is completed.
-              </div>
+          <!-- Section: Department Assignment (Preview/Locked) -->
+          <div class="bg-white border border-outline-variant rounded-xl opacity-60 pointer-events-none shadow-sm">
+            <div class="p-md border-b border-surface-container-highest flex justify-between items-center">
+              <h3 class="font-headline-md text-headline-md text-secondary font-bold">Department & Subject Assignment
+              </h3>
+              <span class="material-symbols-outlined text-outline">lock</span>
             </div>
+            <div class="p-lg h-32 flex items-center justify-center italic text-outline text-body-md">
+              Available after Step 1 is completed.
+            </div>
+          </div>
           }
         </div>
 
@@ -212,10 +243,12 @@
         <div class="col-span-12 lg:col-span-4 space-y-lg">
           <!-- Helper Card -->
           <div class="bg-primary-container p-lg rounded-xl text-on-primary shadow-sm">
-            <span class="material-symbols-outlined text-[32px] mb-md" style="font-variation-settings: 'FILL' 1;">info</span>
+            <span class="material-symbols-outlined text-[32px] mb-md"
+              style="font-variation-settings: 'FILL' 1;">info</span>
             <h4 class="font-headline-md text-headline-md mb-sm font-bold">Academic Precision</h4>
             <p class="font-body-md text-body-md opacity-90 mb-lg leading-relaxed">
-              Ensuring all professional credentials are up to date allows for seamless integration into the Faculty Management System.
+              Ensuring all professional credentials are up to date allows for seamless integration into the Faculty
+              Management System.
             </p>
             <div class="flex items-center gap-sm">
               <div class="p-xs bg-white/20 rounded">
@@ -226,23 +259,28 @@
           </div>
 
           <!-- Profile Photo Upload -->
-          <div class="bg-white border border-outline-variant rounded-xl p-lg flex flex-col items-center text-center shadow-sm">
-            <div class="w-24 h-24 rounded-full bg-surface-container flex items-center justify-center mb-md border-2 border-dashed border-outline">
+          <div
+            class="bg-white border border-outline-variant rounded-xl p-lg flex flex-col items-center text-center shadow-sm">
+            <div
+              class="w-24 h-24 rounded-full bg-surface-container flex items-center justify-center mb-md border-2 border-dashed border-outline">
               <span class="material-symbols-outlined text-[40px] text-outline">add_a_photo</span>
             </div>
             <h5 class="font-headline-md text-headline-md text-primary font-bold">Upload Photo</h5>
             <p class="font-label-sm text-label-sm text-secondary mb-md">Formal academic attire preferred.</p>
-            <button class="w-full py-sm border border-primary text-primary font-semibold rounded-lg hover:bg-primary-fixed transition-colors cursor-pointer select-none">
+            <button
+              class="w-full py-sm border border-primary text-primary font-semibold rounded-lg hover:bg-primary-fixed transition-colors cursor-pointer select-none">
               Browse Files
             </button>
           </div>
 
           <!-- Checklist -->
           <div class="bg-white border border-outline-variant rounded-xl p-lg shadow-sm">
-            <h5 class="font-label-sm text-label-sm text-outline uppercase mb-md tracking-wider font-bold">Required Items</h5>
+            <h5 class="font-label-sm text-label-sm text-outline uppercase mb-md tracking-wider font-bold">Required Items
+            </h5>
             <ul class="space-y-sm text-body-md">
               <li class="flex items-center gap-sm text-secondary">
-                <span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                <span class="material-symbols-outlined text-primary text-[20px]"
+                  style="font-variation-settings: 'FILL' 1;">check_circle</span>
                 Contact Information
               </li>
               <li class="flex items-center gap-sm text-secondary">
@@ -264,16 +302,18 @@
 
       <!-- Bottom Navigation Actions -->
       <div class="mt-xl flex justify-between items-center py-lg border-t border-outline-variant">
-        <button class="px-xl py-sm text-secondary font-semibold hover:bg-surface-container transition-all rounded-lg flex items-center gap-sm cursor-pointer select-none">
+        <button
+          class="px-xl py-sm text-secondary font-semibold hover:bg-surface-container transition-all rounded-lg flex items-center gap-sm cursor-pointer select-none">
           <span class="material-symbols-outlined">arrow_back</span>
           Cancel Onboarding
         </button>
         <div class="flex gap-md">
-          <button class="px-xl py-sm bg-surface-container text-secondary font-semibold rounded-lg hover:bg-surface-container-high transition-all cursor-pointer select-none">
+          <button
+            class="px-xl py-sm bg-surface-container text-secondary font-semibold rounded-lg hover:bg-surface-container-high transition-all cursor-pointer select-none">
             Save as Draft
           </button>
-          <button (click)="onTeacherSubmit($event)" 
-                  class="px-xl py-sm bg-primary text-on-primary font-bold rounded-lg hover:shadow-lg active:scale-95 transition-all flex items-center gap-sm cursor-pointer">
+          <button (click)="onTeacherSubmit($event)"
+            class="px-xl py-sm bg-primary text-on-primary font-bold rounded-lg hover:shadow-lg active:scale-95 transition-all flex items-center gap-sm cursor-pointer">
             Next: Assignments
             <span class="material-symbols-outlined">arrow_forward</span>
           </button>

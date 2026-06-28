@@ -1,5 +1,6 @@
 <!-- SideNavBar Shell -->
-<aside class="fixed left-0 top-0 h-screen w-64 z-50 bg-surface border-r border-outline-variant flex flex-col p-md gap-sm hidden md:flex">
+<aside
+  class="fixed left-0 top-0 h-screen w-64 z-50 bg-surface border-r border-outline-variant flex flex-col p-md gap-sm hidden md:flex">
   <div class="mb-xl px-sm">
     <div class="flex items-center gap-md">
       <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-on-primary shadow-sm">
@@ -13,35 +14,48 @@
   </div>
   <nav class="flex-1 flex flex-col gap-xs">
     <!-- Dashboard -->
-    <a routerLink="/" class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
+    <a routerLink="/"
+      class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
       <span class="material-symbols-outlined">dashboard</span>
       <span class="font-body-md text-body-md">Dashboard</span>
     </a>
-    <!-- Student Registry (Active) -->
-    <a routerLink="/registration" class="flex items-center gap-md px-md py-sm bg-secondary-container text-on-secondary-container font-semibold rounded-lg cursor-pointer active:scale-[0.98] transition-transform">
-      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person_add</span>
+    <!-- Student Registry -->
+    <a routerLink="/student-registry"
+      class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
+      <span class="material-symbols-outlined">person_add</span>
       <span class="font-body-md text-body-md">Student Registry</span>
     </a>
+    <!-- Student Registration -->
+    <a routerLink="/registration"
+      class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
+      <span class="material-symbols-outlined">person_add</span>
+      <span class="font-body-md text-body-md">Student Registration</span>
+    </a>
     <!-- Teacher Onboarding -->
-    <a routerLink="/onboarding" class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
+    <a routerLink="/onboarding"
+      class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
       <span class="material-symbols-outlined">school</span>
       <span class="font-body-md text-body-md">Teacher Onboarding</span>
     </a>
     <!-- Department -->
-    <a href="javascript:void(0)" class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
+    <a href="javascript:void(0)"
+      class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
       <span class="material-symbols-outlined">domain</span>
       <span class="font-body-md text-body-md">Department</span>
     </a>
   </nav>
   <div class="mt-auto pt-md flex flex-col gap-xs">
-    <button class="bg-primary text-on-primary font-label-sm text-label-sm py-sm px-md rounded-xl mb-md hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer">
+    <button
+      class="bg-primary text-on-primary font-label-sm text-label-sm py-sm px-md rounded-xl mb-md hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer">
       Quick Report
     </button>
-    <a routerLink="/profile" class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
+    <a routerLink="/profile"
+      class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
       <span class="material-symbols-outlined">account_circle</span>
       <span class="font-body-md text-body-md">Account</span>
     </a>
-    <a routerLink="/login" class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
+    <a routerLink="/login"
+      class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
       <span class="material-symbols-outlined">logout</span>
       <span class="font-body-md text-body-md">Logout</span>
     </a>
@@ -58,26 +72,28 @@
           <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-outline">
             <span class="material-symbols-outlined text-[20px]">search</span>
           </span>
-          <input class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-body-md focus:ring-2 focus:ring-primary w-64 transition-all outline-none" 
-                 placeholder="Search students..." 
-                 type="text"/>
+          <input
+            class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-body-md focus:ring-2 focus:ring-primary w-64 transition-all outline-none"
+            placeholder="Search students..." type="text" />
         </div>
       </div>
       <div class="flex items-center gap-md">
-        <button class="p-sm rounded-full hover:bg-surface-container-low transition-colors cursor-pointer relative text-secondary hover:text-primary">
+        <button
+          class="p-sm rounded-full hover:bg-surface-container-low transition-colors cursor-pointer relative text-secondary hover:text-primary">
           <span class="material-symbols-outlined">notifications</span>
           <span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
         </button>
-        <button class="p-sm rounded-full hover:bg-surface-container-low transition-colors cursor-pointer text-secondary hover:text-primary">
+        <button
+          class="p-sm rounded-full hover:bg-surface-container-low transition-colors cursor-pointer text-secondary hover:text-primary">
           <span class="material-symbols-outlined">help</span>
         </button>
         <div class="h-6 w-[1px] bg-outline-variant mx-xs"></div>
-        <button class="flex items-center gap-sm px-sm py-xs hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer text-secondary hover:text-primary font-semibold text-label-sm">
+        <button
+          class="flex items-center gap-sm px-sm py-xs hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer text-secondary hover:text-primary font-semibold text-label-sm">
           Settings
         </button>
-        <img class="w-8 h-8 rounded-full object-cover ring-2 ring-outline-variant" 
-             alt="Admin Profile" 
-             src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaGOpDG3Nv0RQVYbKXze42ix-DG0jT1XZTRc9HRrxuAbKkfPn_GKp0CSyva3l7xOrtqdTQJbsf5QTLXcQux8lKNjtrjOtIOYvu4xxazqptTkpdKhZJRk_KqPjMTGkhRp7t5cKEB6ydG87PC_BFEjL8IgbICrNLrSjaawFYiHnO4K6mPUO_1psvIQdxhVBsiVZ_CvagzueZ5I6GbNFLGJHits1Svy3-pTbEoIphTPSRnVPiibZv34d0YmDZ4KS1L_0mRvNiNdWoEBA"/>
+        <img class="w-8 h-8 rounded-full object-cover ring-2 ring-outline-variant" alt="Admin Profile"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaGOpDG3Nv0RQVYbKXze42ix-DG0jT1XZTRc9HRrxuAbKkfPn_GKp0CSyva3l7xOrtqdTQJbsf5QTLXcQux8lKNjtrjOtIOYvu4xxazqptTkpdKhZJRk_KqPjMTGkhRp7t5cKEB6ydG87PC_BFEjL8IgbICrNLrSjaawFYiHnO4K6mPUO_1psvIQdxhVBsiVZ_CvagzueZ5I6GbNFLGJHits1Svy3-pTbEoIphTPSRnVPiibZv34d0YmDZ4KS1L_0mRvNiNdWoEBA" />
       </div>
     </div>
   </header>
@@ -85,20 +101,21 @@
   <!-- Canvas Area -->
   <main class="flex-1 mt-16 p-gutter">
     <div class="max-w-[1200px] mx-auto">
-      
+
       <!-- Page Header -->
       <div class="mb-xl flex flex-col md:flex-row md:items-end justify-between gap-md border-b border-slate-100 pb-md">
         <div>
           <h2 class="font-display-lg text-display-lg text-primary tracking-tight">New Student Registration</h2>
-          <p class="font-body-lg text-body-lg text-secondary mt-xs">Complete the institutional enrollment form for the 2024-2025 academic year.</p>
+          <p class="font-body-lg text-body-lg text-secondary mt-xs">Complete the institutional enrollment form for the
+            2024-2025 academic year.</p>
         </div>
         <div class="flex gap-md shrink-0">
-          <button (click)="resetStudentForm()" 
-                  class="px-lg py-sm border border-outline rounded-xl font-label-sm text-label-sm text-secondary hover:bg-surface-container-low transition-colors select-none font-semibold cursor-pointer">
+          <button (click)="resetStudentForm()"
+            class="px-lg py-sm border border-outline rounded-xl font-label-sm text-label-sm text-secondary hover:bg-surface-container-low transition-colors select-none font-semibold cursor-pointer">
             Clear Fields
           </button>
-          <button (click)="onStudentSubmit($event)" 
-                  class="px-lg py-sm bg-primary text-on-primary rounded-xl font-label-sm text-label-sm font-bold shadow-sm hover:opacity-95 active:scale-[0.98] transition-all select-none cursor-pointer">
+          <button (click)="onStudentSubmit($event)"
+            class="px-lg py-sm bg-primary text-on-primary rounded-xl font-label-sm text-label-sm font-bold shadow-sm hover:opacity-95 active:scale-[0.98] transition-all select-none cursor-pointer">
             Submit Application
           </button>
         </div>
@@ -108,188 +125,203 @@
       <div class="grid grid-cols-12 gap-xl">
         <!-- Left Column: Form Sections -->
         <div class="col-span-12 lg:col-span-8 flex flex-col gap-xl">
-          
-          @if (studentSuccess()) {
-            <div class="bg-green-50 border border-green-200 text-green-800 p-lg rounded-xl flex flex-col items-center text-center gap-sm animate-in zoom-in duration-300">
-              <span class="material-symbols-outlined text-green-600 text-[48px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-              <h4 class="font-bold text-headline-md">Application Submitted Successfully</h4>
-              <p class="text-body-md text-green-700 max-w-[400px]">
-                Student registration for <strong>{{ studentName() }}</strong> (Grade {{ studentGrade() }}) has been logged and queued for review.
-              </p>
-              <button (click)="resetStudentForm()" 
-                      class="mt-sm px-md py-sm bg-green-700 text-white rounded-lg text-label-sm font-bold hover:bg-green-800 transition-colors cursor-pointer">
-                Register Another Student
-              </button>
-            </div>
-          } @else {
-            
-            <!-- 1. Student Information Card -->
-            <section class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm">
-              <div class="px-lg py-md border-b border-slate-100 flex items-center justify-between">
-                <h3 class="font-headline-md text-headline-md text-primary flex items-center gap-sm font-bold">
-                  <span class="material-symbols-outlined text-primary-container">person</span>
-                  1. Student Information
-                </h3>
-                <span class="bg-secondary-container text-on-secondary-fixed-variant px-sm py-xs rounded text-[10px] font-bold uppercase tracking-wider">Required</span>
-              </div>
-              <div class="p-lg grid grid-cols-1 md:grid-cols-2 gap-lg">
-                <div class="flex flex-col gap-xs">
-                  <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Full Legal Name</label>
-                  <input class="border border-slate-200 rounded-lg p-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" 
-                         placeholder="Enter first and last name" 
-                         type="text"
-                         [value]="studentName()"
-                         (input)="studentName.set($any($event.target).value)"/>
-                </div>
-                <div class="flex flex-col gap-xs">
-                  <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Date of Birth</label>
-                  <input class="border border-slate-200 rounded-lg p-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" 
-                         type="date"
-                         [value]="studentDob()"
-                         (input)="studentDob.set($any($event.target).value)"/>
-                </div>
-                <div class="flex flex-col gap-xs">
-                  <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Gender Identity</label>
-                  <select class="border border-slate-200 rounded-lg p-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all h-[38px] bg-white"
-                          [value]="studentGender()"
-                          (change)="studentGender.set($any($event.target).value)">
-                    <option value="">Select gender</option>
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                    <option value="Non-Binary">Non-Binary</option>
-                  </select>
-                </div>
-                <div class="flex flex-col gap-xs">
-                  <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Applying for Grade</label>
-                  <select class="border border-slate-200 rounded-lg p-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all h-[38px] bg-white"
-                          [value]="studentGrade()"
-                          (change)="studentGrade.set($any($event.target).value)">
-                    <option value="">Select Grade</option>
-                    <option value="9">Grade 9</option>
-                    <option value="10">Grade 10</option>
-                    <option value="11">Grade 11</option>
-                    <option value="12">Grade 12</option>
-                  </select>
-                </div>
-              </div>
-            </section>
 
-            <!-- 2. Parent/Guardian Contact Card -->
-            <section class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm">
-              <div class="px-lg py-md border-b border-slate-100 flex items-center justify-between">
-                <h3 class="font-headline-md text-headline-md text-primary flex items-center gap-sm font-bold">
-                  <span class="material-symbols-outlined text-primary-container">group</span>
-                  2. Parent/Guardian Contact
-                </h3>
-                <span class="bg-secondary-container text-on-secondary-fixed-variant px-sm py-xs rounded text-[10px] font-bold uppercase tracking-wider">Required</span>
+          @if (studentSuccess()) {
+          <div
+            class="bg-green-50 border border-green-200 text-green-800 p-lg rounded-xl flex flex-col items-center text-center gap-sm animate-in zoom-in duration-300">
+            <span class="material-symbols-outlined text-green-600 text-[48px]"
+              style="font-variation-settings: 'FILL' 1;">check_circle</span>
+            <h4 class="font-bold text-headline-md">Application Submitted Successfully</h4>
+            <p class="text-body-md text-green-700 max-w-[400px]">
+              Student registration for <strong>{{ studentName() }}</strong> (Grade {{ studentGrade() }}) has been logged
+              and queued for review.
+            </p>
+            <button (click)="resetStudentForm()"
+              class="mt-sm px-md py-sm bg-green-700 text-white rounded-lg text-label-sm font-bold hover:bg-green-800 transition-colors cursor-pointer">
+              Register Another Student
+            </button>
+          </div>
+          } @else {
+
+          <!-- 1. Student Information Card -->
+          <section class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+            <div class="px-lg py-md border-b border-slate-100 flex items-center justify-between">
+              <h3 class="font-headline-md text-headline-md text-primary flex items-center gap-sm font-bold">
+                <span class="material-symbols-outlined text-primary-container">person</span>
+                1. Student Information
+              </h3>
+              <span
+                class="bg-secondary-container text-on-secondary-fixed-variant px-sm py-xs rounded text-[10px] font-bold uppercase tracking-wider">Required</span>
+            </div>
+            <div class="p-lg grid grid-cols-1 md:grid-cols-2 gap-lg">
+              <div class="flex flex-col gap-xs">
+                <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Full Legal
+                  Name</label>
+                <input
+                  class="border border-slate-200 rounded-lg p-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                  placeholder="Enter first and last name" type="text" [value]="studentName()"
+                  (input)="studentName.set($any($event.target).value)" />
               </div>
-              <div class="p-lg flex flex-col gap-lg">
+              <div class="flex flex-col gap-xs">
+                <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Date of
+                  Birth</label>
+                <input
+                  class="border border-slate-200 rounded-lg p-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                  type="date" [value]="studentDob()" (input)="studentDob.set($any($event.target).value)" />
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Gender
+                  Identity</label>
+                <select
+                  class="border border-slate-200 rounded-lg p-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all h-[38px] bg-white"
+                  [value]="studentGender()" (change)="studentGender.set($any($event.target).value)">
+                  <option value="">Select gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Non-Binary">Non-Binary</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Applying for
+                  Grade</label>
+                <select
+                  class="border border-slate-200 rounded-lg p-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all h-[38px] bg-white"
+                  [value]="studentGrade()" (change)="studentGrade.set($any($event.target).value)">
+                  <option value="">Select Grade</option>
+                  <option value="9">Grade 9</option>
+                  <option value="10">Grade 10</option>
+                  <option value="11">Grade 11</option>
+                  <option value="12">Grade 12</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Parent/Guardian Contact Card -->
+          <section class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+            <div class="px-lg py-md border-b border-slate-100 flex items-center justify-between">
+              <h3 class="font-headline-md text-headline-md text-primary flex items-center gap-sm font-bold">
+                <span class="material-symbols-outlined text-primary-container">group</span>
+                2. Parent/Guardian Contact
+              </h3>
+              <span
+                class="bg-secondary-container text-on-secondary-fixed-variant px-sm py-xs rounded text-[10px] font-bold uppercase tracking-wider">Required</span>
+            </div>
+            <div class="p-lg flex flex-col gap-lg">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+                <div class="flex flex-col gap-xs">
+                  <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Guardian Full
+                    Name</label>
+                  <input
+                    class="border border-slate-200 rounded-lg p-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                    placeholder="Guardian name" type="text" [value]="parentName()"
+                    (input)="parentName.set($any($event.target).value)" />
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Relationship to
+                    Student</label>
+                  <input
+                    class="border border-slate-200 rounded-lg p-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                    placeholder="Relationship type" type="text" [value]="parentRelation()"
+                    (input)="parentRelation.set($any($event.target).value)" />
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Phone
+                    Number</label>
+                  <input
+                    class="border border-slate-200 rounded-lg p-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                    placeholder="+1 (555) 000-0000" type="tel" [value]="parentPhone()"
+                    (input)="parentPhone.set($any($event.target).value)" />
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Email
+                    Address</label>
+                  <input
+                    class="border border-slate-200 rounded-lg p-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                    placeholder="guardian@email.com" type="email" [value]="parentEmail()"
+                    (input)="parentEmail.set($any($event.target).value)" />
+                </div>
+              </div>
+              <div
+                class="p-md bg-surface-container-low rounded-lg border border-outline-variant/30 flex items-center gap-md">
+                <span class="material-symbols-outlined text-secondary">info</span>
+                <p class="font-body-md text-body-md text-secondary">Emergency notifications will be sent to the primary
+                  guardian listed above.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Previous Academic Records Card -->
+          <section class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+            <div class="px-lg py-md border-b border-slate-100 flex items-center justify-between">
+              <h3 class="font-headline-md text-headline-md text-primary flex items-center gap-sm font-bold">
+                <span class="material-symbols-outlined text-primary-container">history_edu</span>
+                3. Previous Academic Records
+              </h3>
+              <span
+                class="bg-surface-container-highest text-on-surface-variant px-sm py-xs rounded text-[10px] font-bold uppercase tracking-wider font-semibold">Optional</span>
+            </div>
+            <div class="p-lg flex flex-col gap-lg">
+              <div class="grid grid-cols-1 gap-lg">
+                <div class="flex flex-col gap-xs">
+                  <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Last School
+                    Attended</label>
+                  <input
+                    class="border border-slate-200 rounded-lg p-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                    placeholder="Full name of previous institution" type="text" [value]="prevSchool()"
+                    (input)="prevSchool.set($any($event.target).value)" />
+                </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
                   <div class="flex flex-col gap-xs">
-                    <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Guardian Full Name</label>
-                    <input class="border border-slate-200 rounded-lg p-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" 
-                           placeholder="Guardian name" 
-                           type="text"
-                           [value]="parentName()"
-                           (input)="parentName.set($any($event.target).value)"/>
+                    <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">GPA
+                      (Cumulative)</label>
+                    <input
+                      class="border border-slate-200 rounded-lg p-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                      placeholder="0.00" type="text" [value]="prevGpa()"
+                      (input)="prevGpa.set($any($event.target).value)" />
                   </div>
                   <div class="flex flex-col gap-xs">
-                    <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Relationship to Student</label>
-                    <input class="border border-slate-200 rounded-lg p-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" 
-                           placeholder="Relationship type" 
-                           type="text"
-                           [value]="parentRelation()"
-                           (input)="parentRelation.set($any($event.target).value)"/>
-                  </div>
-                  <div class="flex flex-col gap-xs">
-                    <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Phone Number</label>
-                    <input class="border border-slate-200 rounded-lg p-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" 
-                           placeholder="+1 (555) 000-0000" 
-                           type="tel"
-                           [value]="parentPhone()"
-                           (input)="parentPhone.set($any($event.target).value)"/>
-                  </div>
-                  <div class="flex flex-col gap-xs">
-                    <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Email Address</label>
-                    <input class="border border-slate-200 rounded-lg p-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" 
-                           placeholder="guardian@email.com" 
-                           type="email"
-                           [value]="parentEmail()"
-                           (input)="parentEmail.set($any($event.target).value)"/>
-                  </div>
-                </div>
-                <div class="p-md bg-surface-container-low rounded-lg border border-outline-variant/30 flex items-center gap-md">
-                  <span class="material-symbols-outlined text-secondary">info</span>
-                  <p class="font-body-md text-body-md text-secondary">Emergency notifications will be sent to the primary guardian listed above.</p>
-                </div>
-              </div>
-            </section>
-
-            <!-- 3. Previous Academic Records Card -->
-            <section class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm">
-              <div class="px-lg py-md border-b border-slate-100 flex items-center justify-between">
-                <h3 class="font-headline-md text-headline-md text-primary flex items-center gap-sm font-bold">
-                  <span class="material-symbols-outlined text-primary-container">history_edu</span>
-                  3. Previous Academic Records
-                </h3>
-                <span class="bg-surface-container-highest text-on-surface-variant px-sm py-xs rounded text-[10px] font-bold uppercase tracking-wider font-semibold">Optional</span>
-              </div>
-              <div class="p-lg flex flex-col gap-lg">
-                <div class="grid grid-cols-1 gap-lg">
-                  <div class="flex flex-col gap-xs">
-                    <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Last School Attended</label>
-                    <input class="border border-slate-200 rounded-lg p-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" 
-                           placeholder="Full name of previous institution" 
-                           type="text"
-                           [value]="prevSchool()"
-                           (input)="prevSchool.set($any($event.target).value)"/>
-                  </div>
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
-                    <div class="flex flex-col gap-xs">
-                      <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">GPA (Cumulative)</label>
-                      <input class="border border-slate-200 rounded-lg p-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" 
-                             placeholder="0.00" 
-                             type="text"
-                             [value]="prevGpa()"
-                             (input)="prevGpa.set($any($event.target).value)"/>
-                    </div>
-                    <div class="flex flex-col gap-xs">
-                      <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Last Grade Completed</label>
-                      <input class="border border-slate-200 rounded-lg p-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" 
-                             placeholder="e.g. Grade 8" 
-                             type="text"
-                             [value]="prevYear()"
-                             (input)="prevYear.set($any($event.target).value)"/>
-                    </div>
-                  </div>
-                </div>
-                <div class="border-2 border-dashed border-outline-variant rounded-xl p-xl flex flex-col items-center justify-center gap-md text-center hover:bg-surface-container-low transition-colors cursor-pointer group">
-                  <div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
-                    <span class="material-symbols-outlined text-[24px]">upload_file</span>
-                  </div>
-                  <div>
-                    <p class="font-label-sm text-label-sm text-primary font-bold">Click to upload transcripts</p>
-                    <p class="font-body-md text-body-md text-secondary">PDF, JPG, or PNG (Max. 10MB)</p>
+                    <label class="font-label-sm text-label-sm text-on-secondary-fixed-variant font-medium">Last Grade
+                      Completed</label>
+                    <input
+                      class="border border-slate-200 rounded-lg p-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                      placeholder="e.g. Grade 8" type="text" [value]="prevYear()"
+                      (input)="prevYear.set($any($event.target).value)" />
                   </div>
                 </div>
               </div>
-            </section>
-
-            <!-- Bottom Actions -->
-            <div class="flex items-center justify-between py-md mb-xl border-t border-outline-variant pt-lg">
-              <button (click)="resetStudentForm()" class="flex items-center gap-sm px-lg py-md text-secondary hover:text-primary transition-colors font-semibold text-label-sm cursor-pointer select-none">
-                <span class="material-symbols-outlined">clear_all</span>
-                Clear All Fields
-              </button>
-              <div class="flex gap-md">
-                <button class="px-xl py-md bg-white border border-outline rounded-xl font-label-sm text-label-sm text-secondary hover:bg-slate-50 active:scale-[0.98] transition-all cursor-pointer font-semibold">
-                  Save and Continue Later
-                </button>
-                <button (click)="onStudentSubmit($event)" class="px-xl py-md bg-primary text-on-primary rounded-xl font-label-sm text-label-sm font-bold shadow-lg hover:opacity-95 active:scale-[0.98] transition-all cursor-pointer">
-                  Complete & Submit
-                </button>
+              <div
+                class="border-2 border-dashed border-outline-variant rounded-xl p-xl flex flex-col items-center justify-center gap-md text-center hover:bg-surface-container-low transition-colors cursor-pointer group">
+                <div
+                  class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                  <span class="material-symbols-outlined text-[24px]">upload_file</span>
+                </div>
+                <div>
+                  <p class="font-label-sm text-label-sm text-primary font-bold">Click to upload transcripts</p>
+                  <p class="font-body-md text-body-md text-secondary">PDF, JPG, or PNG (Max. 10MB)</p>
+                </div>
               </div>
             </div>
+          </section>
+
+          <!-- Bottom Actions -->
+          <div class="flex items-center justify-between py-md mb-xl border-t border-outline-variant pt-lg">
+            <button (click)="resetStudentForm()"
+              class="flex items-center gap-sm px-lg py-md text-secondary hover:text-primary transition-colors font-semibold text-label-sm cursor-pointer select-none">
+              <span class="material-symbols-outlined">clear_all</span>
+              Clear All Fields
+            </button>
+            <div class="flex gap-md">
+              <button
+                class="px-xl py-md bg-white border border-outline rounded-xl font-label-sm text-label-sm text-secondary hover:bg-slate-50 active:scale-[0.98] transition-all cursor-pointer font-semibold">
+                Save and Continue Later
+              </button>
+              <button (click)="onStudentSubmit($event)"
+                class="px-xl py-md bg-primary text-on-primary rounded-xl font-label-sm text-label-sm font-bold shadow-lg hover:opacity-95 active:scale-[0.98] transition-all cursor-pointer">
+                Complete & Submit
+              </button>
+            </div>
+          </div>
           }
         </div>
 
@@ -297,11 +329,12 @@
         <div class="col-span-12 lg:col-span-4 flex flex-col gap-xl">
           <!-- Progress Card -->
           <div class="bg-white border border-outline-variant rounded-xl p-lg shadow-sm">
-            <h4 class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mb-md font-bold">Application Progress</h4>
+            <h4 class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mb-md font-bold">Application
+              Progress</h4>
             <div class="flex flex-col gap-md">
               <div class="w-full bg-surface-container rounded-full h-2 overflow-hidden">
                 <div class="bg-primary h-full transition-all duration-500 ease-out"
-                     [style.width.%]="(studentName() ? 33 : 0) + (parentName() ? 33 : 0) + (prevSchool() ? 34 : 0)">
+                  [style.width.%]="(studentName() ? 33 : 0) + (parentName() ? 33 : 0) + (prevSchool() ? 34 : 0)">
                 </div>
               </div>
               <div class="flex justify-between text-label-sm">
@@ -314,37 +347,35 @@
               </div>
               <ul class="mt-lg flex flex-col gap-sm text-body-md">
                 <li class="flex items-center gap-md">
-                  <span class="material-symbols-outlined text-primary text-[18px]" 
-                        [class.text-primary]="studentName()" 
-                        [class.text-slate-300]="!studentName()"
-                        [class.filled-icon]="studentName()">
+                  <span class="material-symbols-outlined text-primary text-[18px]" [class.text-primary]="studentName()"
+                    [class.text-slate-300]="!studentName()" [class.filled-icon]="studentName()">
                     check_circle
                   </span>
-                  <span [class.text-on-surface]="studentName()" [class.text-secondary]="!studentName()">Student Information</span>
+                  <span [class.text-on-surface]="studentName()" [class.text-secondary]="!studentName()">Student
+                    Information</span>
                 </li>
                 <li class="flex items-center gap-md">
-                  <span class="material-symbols-outlined text-primary text-[18px]" 
-                        [class.text-primary]="parentName()" 
-                        [class.text-slate-300]="!parentName()"
-                        [class.filled-icon]="parentName()">
+                  <span class="material-symbols-outlined text-primary text-[18px]" [class.text-primary]="parentName()"
+                    [class.text-slate-300]="!parentName()" [class.filled-icon]="parentName()">
                     check_circle
                   </span>
-                  <span [class.text-on-surface]="parentName()" [class.text-secondary]="!parentName()">Parent/Guardian Contact</span>
+                  <span [class.text-on-surface]="parentName()" [class.text-secondary]="!parentName()">Parent/Guardian
+                    Contact</span>
                 </li>
                 <li class="flex items-center gap-md">
-                  <span class="material-symbols-outlined text-[18px]" 
-                        [class.text-primary]="prevSchool()" 
-                        [class.text-slate-300]="!prevSchool()"
-                        [class.filled-icon]="prevSchool()">
+                  <span class="material-symbols-outlined text-[18px]" [class.text-primary]="prevSchool()"
+                    [class.text-slate-300]="!prevSchool()" [class.filled-icon]="prevSchool()">
                     check_circle
                   </span>
-                  <span [class.text-on-surface]="prevSchool()" [class.text-secondary]="!prevSchool()">Academic Records</span>
+                  <span [class.text-on-surface]="prevSchool()" [class.text-secondary]="!prevSchool()">Academic
+                    Records</span>
                 </li>
               </ul>
             </div>
             <div class="mt-xl pt-lg border-t border-slate-100">
               <div class="flex items-center gap-md mb-md">
-                <div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant">
+                <div
+                  class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant">
                   <span class="material-symbols-outlined">help</span>
                 </div>
                 <div>
@@ -352,7 +383,8 @@
                   <p class="font-body-md text-body-md text-secondary">Contact Registrar Support</p>
                 </div>
               </div>
-              <button class="w-full py-sm bg-surface-container-low text-primary font-label-sm text-label-sm rounded-lg hover:bg-surface-container transition-colors border border-outline-variant/30 cursor-pointer font-semibold">
+              <button
+                class="w-full py-sm bg-surface-container-low text-primary font-label-sm text-label-sm rounded-lg hover:bg-surface-container transition-colors border border-outline-variant/30 cursor-pointer font-semibold">
                 Open Live Chat
               </button>
             </div>
@@ -361,23 +393,28 @@
           <!-- Visual Reinforcement -->
           <div class="rounded-xl overflow-hidden border border-outline-variant relative h-64 group shadow-sm">
             <div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent z-10"></div>
-            <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" 
-                 alt="Library" 
-                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_A5TUQ2mSUeMxX1k2_HTRX5UBwtlfw4lW8d_EdLwr1pb0FtPBPTDquOsVrDOj0m6oFllMzovR6Soi7Uz7DhotbQOSo6t_cdVBHJSKL-7vppN7ALcyrh6IMejDJk_ci_NxM-lvmtaiqJZ8Yu6PaSSLby3lGGJMFaxZ-IFFkmMFCNRqyD7HczP1-HfmpLqdtUFpI6mWIddWblS01D5cLrtkhdCjUHWLWOxOApLU_7nW8ZGZultCkS3Gfw3hRlLsZQ5DGGD8dMt88rY"/>
+            <img
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+              alt="Library"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_A5TUQ2mSUeMxX1k2_HTRX5UBwtlfw4lW8d_EdLwr1pb0FtPBPTDquOsVrDOj0m6oFllMzovR6Soi7Uz7DhotbQOSo6t_cdVBHJSKL-7vppN7ALcyrh6IMejDJk_ci_NxM-lvmtaiqJZ8Yu6PaSSLby3lGGJMFaxZ-IFFkmMFCNRqyD7HczP1-HfmpLqdtUFpI6mWIddWblS01D5cLrtkhdCjUHWLWOxOApLU_7nW8ZGZultCkS3Gfw3hRlLsZQ5DGGD8dMt88rY" />
             <div class="absolute bottom-md left-md right-md z-20">
               <h5 class="text-white font-headline-md text-headline-md mb-xs font-bold">Academic Excellence</h5>
-              <p class="text-on-primary-container text-xs opacity-90 leading-relaxed font-body-md">Your journey towards specialized education starts with a single step. Join a community of innovators.</p>
+              <p class="text-on-primary-container text-xs opacity-90 leading-relaxed font-body-md">Your journey towards
+                specialized education starts with a single step. Join a community of innovators.</p>
             </div>
           </div>
 
           <!-- Institutional Badge -->
           <div class="p-lg bg-surface border border-outline-variant rounded-xl flex items-center gap-md shadow-sm">
-            <div class="w-12 h-12 bg-white rounded-lg shadow-sm flex items-center justify-center border border-outline-variant">
-              <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'opsz' 40;">verified_user</span>
+            <div
+              class="w-12 h-12 bg-white rounded-lg shadow-sm flex items-center justify-center border border-outline-variant">
+              <span class="material-symbols-outlined text-primary"
+                style="font-variation-settings: 'opsz' 40;">verified_user</span>
             </div>
             <div>
               <p class="font-label-sm text-label-sm text-on-surface font-black">Official Portal</p>
-              <p class="font-body-md text-body-md text-secondary leading-tight">Secured by Institutional encryption (AES-256)</p>
+              <p class="font-body-md text-body-md text-secondary leading-tight">Secured by Institutional encryption
+                (AES-256)</p>
             </div>
           </div>
         </div>
