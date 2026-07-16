@@ -54,11 +54,11 @@
       <span class="material-symbols-outlined">account_circle</span>
       <span class="font-body-md text-body-md">Account</span>
     </a>
-    <a routerLink="/login"
-      class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
+    <button type="button" (click)="logout()"
+      class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium w-full text-left">
       <span class="material-symbols-outlined">logout</span>
       <span class="font-body-md text-body-md">Logout</span>
-    </a>
+    </button>
   </div>
 </aside>
 

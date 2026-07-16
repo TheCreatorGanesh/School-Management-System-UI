@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-landing',
@@ -8,4 +8,12 @@ import { RouterLink } from '@angular/router';
   imports: [CommonModule, RouterLink],
   templateUrl: './landing.component.html',
 })
-export class LandingComponent {}
+export class LandingComponent {
+  constructor(private router: Router) { }
+
+  public logout(): void {
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('authUser');
+    this.router.navigate(['/login']);
+  }
+}

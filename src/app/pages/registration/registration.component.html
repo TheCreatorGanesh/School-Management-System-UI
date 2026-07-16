@@ -54,11 +54,11 @@
       <span class="material-symbols-outlined">account_circle</span>
       <span class="font-body-md text-body-md">Account</span>
     </a>
-    <a routerLink="/login"
-      class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
+    <button type="button" (click)="logout()"
+      class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium w-full text-left">
       <span class="material-symbols-outlined">logout</span>
       <span class="font-body-md text-body-md">Logout</span>
-    </a>
+    </button>
   </div>
 </aside>
 
@@ -115,8 +115,13 @@
             Clear Fields
           </button>
           <button (click)="onStudentSubmit($event)"
-            class="px-lg py-sm bg-primary text-on-primary rounded-xl font-label-sm text-label-sm font-bold shadow-sm hover:opacity-95 active:scale-[0.98] transition-all select-none cursor-pointer">
+            class="px-lg py-sm bg-primary text-on-primary rounded-xl font-label-sm text-label-sm font-bold shadow-sm hover:opacity-95 active:scale-[0.98] transition-all select-none cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+            [disabled]="studentSubmitting()">
+            @if (studentSubmitting()) {
+            <span class="material-symbols-outlined animate-spin">progress_activity</span>
+            } @else {
             Submit Application
+            }
           </button>
         </div>
       </div>
@@ -125,6 +130,12 @@
       <div class="grid grid-cols-12 gap-xl">
         <!-- Left Column: Form Sections -->
         <div class="col-span-12 lg:col-span-8 flex flex-col gap-xl">
+
+          @if (studentError()) {
+          <div class="bg-red-50 border border-red-200 text-red-700 p-lg rounded-xl">
+            {{ studentError() }}
+          </div>
+          }
 
           @if (studentSuccess()) {
           <div

@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-onboarding',
@@ -9,6 +9,7 @@ import { RouterLink } from '@angular/router';
   templateUrl: './onboarding.component.html',
 })
 export class OnboardingComponent {
+  constructor(private router: Router) { }
   // Teacher Onboarding Signals
   public readonly teacherName = signal('');
   public readonly teacherRole = signal('');
@@ -16,6 +17,12 @@ export class OnboardingComponent {
   public readonly teacherEmail = signal('');
   public readonly teacherSubmitting = signal(false);
   public readonly teacherSuccess = signal(false);
+
+  public logout(): void {
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('authUser');
+    this.router.navigate(['/login']);
+  }
 
   public onTeacherSubmit(event: Event): void {
     event.preventDefault();
