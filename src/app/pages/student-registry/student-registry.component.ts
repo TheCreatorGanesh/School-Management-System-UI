@@ -14,8 +14,9 @@ export class StudentRegistryComponent implements OnInit {
   public readonly filterTabs: FilterTab[] = ['All Students', 'Active', 'Pending', 'Graduated'];
   public readonly activeFilter = signal<FilterTab>('All Students');
   public readonly currentPage = signal(1);
-  public readonly pageSize = 8;
+  public readonly pageSize = signal(8);
   public readonly totalStudents = signal(0);
+  public readonly totalPages = signal(1);
   public readonly isLoading = signal(false);
   public readonly error = signal('');
 
@@ -23,7 +24,22 @@ export class StudentRegistryComponent implements OnInit {
 
   public readonly filteredStudents = computed(() => this.students());
 
-  public readonly totalPages = computed(() => Math.max(1, Math.ceil(this.totalStudents() / this.pageSize)));
+  public readonly pageNumbers = computed(() => {
+    const total = this.totalPages();
+    const current = this.currentPage();
+    const start = Math.max(1, Math.min(current, Math.max(1, total - 2)));
+    const end = Math.min(total, start + 2);
+
+    return Array.from({ length: end - start + 1 }, (_, index) => start + index);
+  });
+
+  public readonly visibleRangeStart = computed(() => {
+    return ((this.currentPage() - 1) * this.pageSize()) + 1;
+  });
+
+  public readonly visibleRangeEnd = computed(() => {
+    return Math.min(this.currentPage() * this.pageSize(), this.totalStudents());
+  });
 
   constructor(private http: HttpClient, private router: Router) { }
 
@@ -78,7 +94,7 @@ export class StudentRegistryComponent implements OnInit {
     const status = filter === 'All Students' ? undefined : filter;
     const params = {
       page: page.toString(),
-      limit: this.pageSize.toString(),
+      limit: this.pageSize().toString(),
       ...(status ? { status } : {}),
     };
 
@@ -97,6 +113,8 @@ export class StudentRegistryComponent implements OnInit {
           avatarClass: this.avatarClass(student.status),
         })));
         this.totalStudents.set(response.totalStudents);
+        this.pageSize.set(response.pageSize || this.pageSize());
+        this.totalPages.set(response.totalPages || Math.max(1, Math.ceil(response.totalStudents / this.pageSize())));
         this.currentPage.set(response.page);
         this.isLoading.set(false);
       },

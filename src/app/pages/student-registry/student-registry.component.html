@@ -200,7 +200,7 @@
       <!-- Pagination -->
       <div class="p-lg border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-md">
         <span class="font-label-sm text-label-sm text-secondary">
-          Showing 1 to {{ filteredStudents().length }} of {{ totalStudents() }} students
+          Showing {{ visibleRangeStart() }} to {{ visibleRangeEnd() }} of {{ totalStudents() }} students
         </span>
         <div class="flex items-center gap-sm">
           <button
@@ -209,7 +209,7 @@
             <span class="material-symbols-outlined text-[18px]">chevron_left</span>
           </button>
           <div class="flex items-center gap-xs">
-            @for (page of [1, 2, 3]; track page) {
+            @for (page of pageNumbers(); track page) {
             <button (click)="setPage(page)"
               class="w-8 h-8 rounded-lg font-label-sm text-label-sm transition-colors cursor-pointer"
               [class.bg-primary]="currentPage() === page" [class.text-on-primary]="currentPage() === page"
