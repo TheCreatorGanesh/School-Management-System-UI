@@ -1,6 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { ApiErrorResponse, LoginRequest, LoginResponse } from '../../../models/auth/login.model';
 
 @Component({
   selector: 'app-login',
@@ -15,8 +17,9 @@ export class LoginComponent {
   public readonly loginLoading = signal(false);
   public readonly loginSuccess = signal(false);
   public readonly loginRemember = signal(false);
+  public readonly loginError = signal('');
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private http: HttpClient) { }
 
   public togglePasswordVisibility(): void {
     this.passwordVisible.update(v => !v);
@@ -24,16 +27,36 @@ export class LoginComponent {
 
   public onLogin(event: Event): void {
     event.preventDefault();
-    if (!this.loginStaffId() || !this.loginPassword()) return;
+    if (!this.loginStaffId() || !this.loginPassword()) {
+      this.loginError.set('Please enter both your staff ID and password.');
+      return;
+    }
 
     this.loginLoading.set(true);
-    setTimeout(() => {
-      this.loginLoading.set(false);
-      this.loginSuccess.set(true);
-      
-      setTimeout(() => {
-        this.router.navigate(['/profile']);
-      }, 1200);
-    }, 1000);
+    this.loginError.set('');
+
+    const payload: LoginRequest = {
+      staffId: this.loginStaffId(),
+      password: this.loginPassword(),
+      rememberMe: this.loginRemember(),
+    };
+
+    this.http.post<LoginResponse>('/api/v1/auth/login', payload).subscribe({
+      next: (response) => {
+        localStorage.setItem('authToken', response.token);
+        localStorage.setItem('authUser', JSON.stringify(response.user ?? {}));
+        this.loginLoading.set(false);
+        this.loginSuccess.set(true);
+
+        setTimeout(() => {
+          this.router.navigate(['/profile']);
+        }, 900);
+      },
+      error: (error: HttpErrorResponse) => {
+        this.loginLoading.set(false);
+        const apiError = error.error as ApiErrorResponse | undefined;
+        this.loginError.set(apiError?.detail || 'Unable to sign in right now. Please try again.');
+      }
+    });
   }
 }

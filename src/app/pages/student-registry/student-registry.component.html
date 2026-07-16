@@ -54,11 +54,11 @@
       <span class="material-symbols-outlined">account_circle</span>
       <span class="font-body-md text-body-md">Account</span>
     </a>
-    <a routerLink="/login"
-      class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
+    <button type="button" (click)="logout()"
+      class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium w-full text-left">
       <span class="material-symbols-outlined">logout</span>
       <span class="font-body-md text-body-md">Logout</span>
-    </a>
+    </button>
   </div>
 </aside>
 
@@ -147,6 +147,11 @@
     <!-- Table Section -->
     <div
       class="max-w-[1200px] mx-auto w-full bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+      @if (isLoading()) {
+      <div class="p-lg text-secondary">Loading students…</div>
+      } @else if (error()) {
+      <div class="p-lg text-red-700">{{ error() }}</div>
+      } @else {
       <div class="overflow-x-auto custom-scrollbar">
         <table class="w-full text-left border-collapse">
           <thead>
@@ -190,11 +195,12 @@
           </tbody>
         </table>
       </div>
+      }
 
       <!-- Pagination -->
       <div class="p-lg border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-md">
         <span class="font-label-sm text-label-sm text-secondary">
-          Showing 1 to {{ filteredStudents().length }} of {{ totalStudents }} students
+          Showing 1 to {{ filteredStudents().length }} of {{ totalStudents() }} students
         </span>
         <div class="flex items-center gap-sm">
           <button

@@ -1,0 +1,8 @@
+{
+  "chat.tools.terminal.autoApprove": {
+    "/^cd /Users/ganeshm/Desktop/SourceCode/School-Management-System/School-Management-System-UI && python3 - <<'PY'\nimport json, urllib\\.request, ssl\nurl='https://localhost:7011/openapi/v1\\.json'\nctx = ssl\\._create_unverified_context\\(\\)\nwith urllib\\.request\\.urlopen\\(url, context=ctx\\) as r:\n    spec = json\\.load\\(r\\)\nfor path in sorted\\(spec\\.get\\('paths', \\{\\}\\)\\.keys\\(\\)\\):\n    print\\(path\\)\nPY$/": {
+      "approve": true,
+      "matchCommandLine": true
+    }
+  }
+}

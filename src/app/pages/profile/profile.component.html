@@ -55,11 +55,11 @@
       <span class="material-symbols-outlined">account_circle</span>
       <span class="font-body-md text-body-md">Account</span>
     </a>
-    <a routerLink="/login"
-      class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium">
+    <button type="button" (click)="logout()"
+      class="flex items-center gap-md px-md py-sm text-on-secondary-fixed-variant hover:bg-surface-container transition-all cursor-pointer rounded-lg font-medium w-full text-left">
       <span class="material-symbols-outlined">logout</span>
       <span class="font-body-md text-body-md">Logout</span>
-    </a>
+    </button>
   </div>
 </aside>
 
@@ -103,6 +103,20 @@
   <!-- Page Canvas -->
   <main class="mt-16 p-margin-desktop flex-1">
     <div class="max-w-[1200px] mx-auto text-left">
+
+      @if (profileLoading()) {
+      <div class="mb-lg rounded-xl border border-slate-200 bg-white p-md text-secondary">Loading profile…</div>
+      }
+      @if (profileError()) {
+      <div class="mb-lg rounded-xl border border-red-200 bg-red-50 p-md text-red-700">{{ profileError() }}</div>
+      }
+
+      @if (profileLoading()) {
+      <div class="mb-lg rounded-xl border border-slate-200 bg-white p-md text-secondary">Loading profile…</div>
+      }
+      @if (profileError()) {
+      <div class="mb-lg rounded-xl border border-red-200 bg-red-50 p-md text-red-700">{{ profileError() }}</div>
+      }
 
       <!-- Profile Header Banner -->
       <div class="relative mb-xl rounded-xl overflow-hidden bg-white border border-outline-variant shadow-sm">
@@ -222,7 +236,18 @@
               <div class="space-y-xs">
                 <label class="block font-label-sm text-label-sm text-secondary uppercase tracking-wider font-bold">Last
                   Password Reset</label>
-                <p class="font-body-md text-body-md text-on-surface">Oct 12, 2023</p>
+                <p class="font-body-md text-body-md text-on-surface">{{ lastPasswordReset() || 'Not available' }}</p>
+              </div>
+              <div class="space-y-xs">
+                <label
+                  class="block font-label-sm text-label-sm text-secondary uppercase tracking-wider font-bold">Two-Factor</label>
+                <p class="font-body-md text-body-md text-on-surface">{{ twoFactorEnabled() ? 'Enabled' : 'Disabled' }}
+                </p>
+              </div>
+              <div class="space-y-xs">
+                <label class="block font-label-sm text-label-sm text-secondary uppercase tracking-wider font-bold">Last
+                  Login</label>
+                <p class="font-body-md text-body-md text-on-surface">{{ lastLogin() || 'Not available' }}</p>
               </div>
             </div>
           </section>

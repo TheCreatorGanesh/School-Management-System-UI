@@ -1,6 +1,8 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Router, RouterLink } from '@angular/router';
+import { ProfileUpdateRequest, UserProfile } from '../../../models/profile/profile.model';
 
 @Component({
   selector: 'app-profile',
@@ -8,33 +10,68 @@ import { RouterLink } from '@angular/router';
   imports: [CommonModule, RouterLink],
   templateUrl: './profile.component.html',
 })
-export class ProfileComponent {
-  // Profile Signals aligned with Dr. Elena Rodriguez
+export class ProfileComponent implements OnInit {
   public readonly profileEditMode = signal(false);
-  public readonly adminName = signal('Dr. Elena Rodriguez');
-  public readonly adminEmail = signal('e.rodriguez@academic-high.edu');
-  public readonly adminRole = signal('Senior Mathematics Faculty & Department Lead');
-  public readonly adminPhone = signal('#1145');
-  public readonly adminDept = signal('East Wing, Floor 3 Office E-308');
-  public readonly employeeId = signal('EDU-2024-0082');
-  public readonly username = signal('erodriguez_staff');
+  public readonly adminName = signal('');
+  public readonly adminEmail = signal('');
+  public readonly adminRole = signal('');
+  public readonly adminPhone = signal('');
+  public readonly adminDept = signal('');
+  public readonly employeeId = signal('');
+  public readonly username = signal('');
+  public readonly lastPasswordReset = signal('');
+  public readonly twoFactorEnabled = signal(false);
+  public readonly lastLogin = signal('');
+  public readonly profileError = signal('');
+  public readonly profileLoading = signal(false);
 
-  // Interactive toggle configurations
   public readonly emailAlerts = signal(true);
   public readonly systemMessages = signal(true);
   public readonly weeklySummary = signal(false);
+
+  constructor(private http: HttpClient, private router: Router) { }
+
+  public ngOnInit(): void {
+    this.loadProfile();
+  }
 
   public toggleProfileEdit(): void {
     this.profileEditMode.update(e => !e);
   }
 
   public saveProfile(name: string, email: string, role: string, phone: string, dept: string): void {
-    this.adminName.set(name);
-    this.adminEmail.set(email);
-    this.adminRole.set(role);
-    this.adminPhone.set(phone);
-    this.adminDept.set(dept);
-    this.profileEditMode.set(false);
+    const token = localStorage.getItem('authToken');
+    if (!token) {
+      this.profileError.set('You must be logged in to update your profile.');
+      return;
+    }
+
+    const payload: ProfileUpdateRequest = {
+      adminName: name || null,
+      adminEmail: email || null,
+      adminRole: role || null,
+      adminPhone: phone || null,
+      adminDept: dept || null,
+    };
+
+    this.http.put<UserProfile>('/api/v1/profile', payload, {
+      headers: { Authorization: `Bearer ${token}` },
+    }).subscribe({
+      next: (profile) => {
+        this.applyProfile(profile);
+        this.profileEditMode.set(false);
+        this.profileError.set('');
+      },
+      error: (error: HttpErrorResponse) => {
+        this.profileError.set(error.error?.detail || 'Unable to update profile right now.');
+      },
+    });
+  }
+
+  public logout(): void {
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('authUser');
+    this.router.navigate(['/login']);
   }
 
   public toggleEmailAlerts(): void {
@@ -47,5 +84,42 @@ export class ProfileComponent {
 
   public toggleWeeklySummary(): void {
     this.weeklySummary.update(v => !v);
+  }
+
+  private loadProfile(): void {
+    const token = localStorage.getItem('authToken');
+    if (!token) {
+      this.profileError.set('Please sign in to load your profile.');
+      return;
+    }
+
+    this.profileLoading.set(true);
+    this.profileError.set('');
+
+    this.http.get<UserProfile>('/api/v1/profile', {
+      headers: { Authorization: `Bearer ${token}` },
+    }).subscribe({
+      next: (profile) => {
+        this.applyProfile(profile);
+        this.profileLoading.set(false);
+      },
+      error: (error: HttpErrorResponse) => {
+        this.profileLoading.set(false);
+        this.profileError.set(error.error?.detail || 'Unable to load profile right now.');
+      },
+    });
+  }
+
+  private applyProfile(profile: UserProfile): void {
+    this.adminName.set(profile.adminName || '');
+    this.adminEmail.set(profile.adminEmail || '');
+    this.adminRole.set(profile.adminRole || '');
+    this.adminPhone.set(profile.adminPhone || '');
+    this.adminDept.set(profile.adminDept || '');
+    this.employeeId.set(profile.employeeId || '');
+    this.username.set(profile.username || '');
+    this.lastPasswordReset.set(profile.lastPasswordReset || '');
+    this.twoFactorEnabled.set(Boolean(profile.twoFactorEnabled));
+    this.lastLogin.set(profile.lastLogin || '');
   }
 }
