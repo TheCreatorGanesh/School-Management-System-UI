@@ -2,6 +2,7 @@ import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 import { ApiErrorResponse, LoginRequest, LoginResponse } from '../../models/auth/login.model';
 
 @Component({
@@ -19,7 +20,7 @@ export class LoginComponent {
   public readonly loginRemember = signal(false);
   public readonly loginError = signal('');
 
-  constructor(private router: Router, private http: HttpClient) { }
+  constructor(private router: Router, private http: HttpClient, private auth: AuthService) { }
 
   public togglePasswordVisibility(): void {
     this.passwordVisible.update(v => !v);
@@ -43,13 +44,14 @@ export class LoginComponent {
 
     this.http.post<LoginResponse>('/api/v1/auth/login', payload).subscribe({
       next: (response) => {
-        localStorage.setItem('authToken', response.token);
+        this.auth.login(response.token);
         localStorage.setItem('authUser', JSON.stringify(response.user ?? {}));
         this.loginLoading.set(false);
         this.loginSuccess.set(true);
 
         setTimeout(() => {
-          this.router.navigate(['/profile']);
+          const returnUrl = new URLSearchParams(window.location.search).get('returnUrl') || '/profile';
+          this.router.navigate([returnUrl]);
         }, 900);
       },
       error: (error: HttpErrorResponse) => {
