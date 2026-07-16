@@ -6,7 +6,7 @@ import {
   ApiErrorResponse,
   StudentRegistrationRequest,
   StudentRegistrationResponse,
-} from '../../../models/admissions/student-registration.model';
+} from '../../models/admissions/student-registration.model';
 
 @Component({
   selector: 'app-registration',

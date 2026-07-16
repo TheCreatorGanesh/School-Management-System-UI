@@ -2,7 +2,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
-import { ProfileUpdateRequest, UserProfile } from '../../../models/profile/profile.model';
+import { ProfileUpdateRequest, UserProfile } from '../../models/profile/profile.model';
 
 @Component({
   selector: 'app-profile',
