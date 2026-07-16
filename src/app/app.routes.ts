@@ -5,13 +5,14 @@ import { RegistrationComponent } from './pages/registration/registration.compone
 import { StudentRegistryComponent } from './pages/student-registry/student-registry.component';
 import { OnboardingComponent } from './pages/onboarding/onboarding.component';
 import { ProfileComponent } from './pages/profile/profile.component';
+import { AuthGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
-  { path: '', component: LandingComponent },
+  { path: '', component: LandingComponent, canActivate: [AuthGuard] },
   { path: 'login', component: LoginComponent },
-  { path: 'student-registry', component: StudentRegistryComponent },
-  { path: 'registration', component: RegistrationComponent },
-  { path: 'onboarding', component: OnboardingComponent },
-  { path: 'profile', component: ProfileComponent },
+  { path: 'student-registry', component: StudentRegistryComponent, canActivate: [AuthGuard] },
+  { path: 'registration', component: RegistrationComponent, canActivate: [AuthGuard] },
+  { path: 'onboarding', component: OnboardingComponent, canActivate: [AuthGuard] },
+  { path: 'profile', component: ProfileComponent, canActivate: [AuthGuard] },
   { path: '**', redirectTo: '' }
 ];

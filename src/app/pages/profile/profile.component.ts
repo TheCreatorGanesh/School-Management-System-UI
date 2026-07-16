@@ -2,6 +2,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 import { ProfileUpdateRequest, UserProfile } from '../../models/profile/profile.model';
 
 @Component({
@@ -29,7 +30,7 @@ export class ProfileComponent implements OnInit {
   public readonly systemMessages = signal(true);
   public readonly weeklySummary = signal(false);
 
-  constructor(private http: HttpClient, private router: Router) { }
+  constructor(private http: HttpClient, private router: Router, private auth: AuthService) { }
 
   public ngOnInit(): void {
     this.loadProfile();
@@ -40,7 +41,7 @@ export class ProfileComponent implements OnInit {
   }
 
   public saveProfile(name: string, email: string, role: string, phone: string, dept: string): void {
-    const token = localStorage.getItem('authToken');
+    const token = this.auth.getToken();
     if (!token) {
       this.profileError.set('You must be logged in to update your profile.');
       return;
@@ -69,7 +70,7 @@ export class ProfileComponent implements OnInit {
   }
 
   public logout(): void {
-    localStorage.removeItem('authToken');
+    this.auth.logout();
     localStorage.removeItem('authUser');
     this.router.navigate(['/login']);
   }
@@ -87,7 +88,7 @@ export class ProfileComponent implements OnInit {
   }
 
   private loadProfile(): void {
-    const token = localStorage.getItem('authToken');
+    const token = this.auth.getToken();
     if (!token) {
       this.profileError.set('Please sign in to load your profile.');
       return;
