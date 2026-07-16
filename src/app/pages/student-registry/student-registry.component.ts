@@ -2,7 +2,7 @@ import { Component, computed, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
-import { FilterTab, StudentRecord, StudentRegistryResponse, StudentStatus } from '../../../models/student/student-registry.model';
+import { FilterTab, StudentRecord, StudentRegistryResponse, StudentStatus } from '../../models/student/student-registry.model';
 
 @Component({
   selector: 'app-student-registry',

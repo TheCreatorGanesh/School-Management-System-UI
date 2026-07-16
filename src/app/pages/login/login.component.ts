@@ -2,7 +2,7 @@ import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { ApiErrorResponse, LoginRequest, LoginResponse } from '../../../models/auth/login.model';
+import { ApiErrorResponse, LoginRequest, LoginResponse } from '../../models/auth/login.model';
 
 @Component({
   selector: 'app-login',
