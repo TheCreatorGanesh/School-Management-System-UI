@@ -151,11 +151,17 @@
       <div class="p-lg text-secondary">Loading students…</div>
       } @else if (error()) {
       <div class="p-lg text-red-700">{{ error() }}</div>
+      } @else if (filteredStudents().length === 0) {
+      <div class="p-xl text-center text-secondary">
+        <p class="font-body-lg text-body-lg text-on-surface">No students match this view yet.</p>
+        <p class="mt-sm">Try a different filter or register a new student to populate the registry.</p>
+      </div>
       } @else {
       <div class="overflow-x-auto custom-scrollbar">
         <table class="w-full text-left border-collapse">
           <thead>
             <tr class="bg-surface-container-low border-b border-outline-variant">
+              <th class="p-lg font-label-sm text-label-sm text-secondary uppercase tracking-wider">#</th>
               <th class="p-lg font-label-sm text-label-sm text-secondary uppercase tracking-wider">Student Name</th>
               <th class="p-lg font-label-sm text-label-sm text-secondary uppercase tracking-wider">Student ID</th>
               <th class="p-lg font-label-sm text-label-sm text-secondary uppercase tracking-wider">Grade/Class</th>
@@ -165,8 +171,11 @@
             </tr>
           </thead>
           <tbody class="divide-y divide-outline-variant">
-            @for (student of filteredStudents(); track student.studentId) {
+            @for (student of filteredStudents(); track student.studentId; let i = $index) {
             <tr class="hover:bg-surface-container-lowest transition-colors">
+              <td class="p-lg font-label-sm text-label-sm text-secondary">
+                {{ i + 1 + ((currentPage() - 1) * pageSize()) }}
+              </td>
               <td class="p-lg">
                 <div class="flex items-center gap-md">
                   <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold"
