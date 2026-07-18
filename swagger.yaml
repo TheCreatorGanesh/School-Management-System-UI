@@ -522,6 +522,48 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
+  /students/{studentId}:
+    get:
+      summary: Retrieve detailed information for a specific student
+      description: Returns comprehensive student details including personal information, academic standing, parental contact, and enrollment history.
+      tags:
+        - Student Registry
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: studentId
+          in: path
+          description: Unique student identification code (e.g., STU-2024-0412)
+          required: true
+          schema:
+            type: string
+            example: STU-2024-0412
+      responses:
+        '200':
+          description: Detailed student information retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentDetails'
+        '400':
+          description: Invalid student ID format
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Student not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
 components:
   securitySchemes:
     BearerAuth:
@@ -870,3 +912,167 @@ components:
           description: Current enrollment status of the student.
           enum: [Active, Pending, On Leave, Graduated]
           example: Active
+
+    StudentDetails:
+      type: object
+      required:
+        - name
+        - studentId
+        - status
+        - joinDate
+        - personalInformation
+        - academicStanding
+        - parentalContact
+        - enrollmentHistory
+      properties:
+        name:
+          type: string
+          description: Full name of the student.
+          example: Alex Johnson
+        studentId:
+          type: string
+          description: Unique official student identification code.
+          example: STU-2024-00042
+        profileImage:
+          type: string
+          format: uri
+          description: URL to student's profile picture.
+          example: "https://example.com/images/students/alex_johnson.jpg"
+        status:
+          type: string
+          description: Current enrollment status.
+          enum: [ENROLLED, PENDING, GRADUATED, ON_LEAVE]
+          example: ENROLLED
+        joinDate:
+          type: string
+          description: Date when student joined the institution (user-friendly format).
+          example: "September 2022"
+        personalInformation:
+          $ref: '#/components/schemas/PersonalInformation'
+        academicStanding:
+          $ref: '#/components/schemas/AcademicStanding'
+        parentalContact:
+          $ref: '#/components/schemas/ParentalContact'
+        enrollmentHistory:
+          type: array
+          description: Historical record of student's grade progression and enrollment.
+          items:
+            $ref: '#/components/schemas/EnrollmentHistoryEntry'
+
+    PersonalInformation:
+      type: object
+      required:
+        - dateOfBirth
+        - gender
+        - address
+      properties:
+        dateOfBirth:
+          type: string
+          format: date
+          description: Student's date of birth.
+          example: "2008-05-14"
+        gender:
+          type: string
+          description: Student's gender.
+          enum: [Male, Female, Other]
+          example: Male
+        address:
+          type: string
+          description: Current residential address.
+          example: "422 Oakwood Avenue, Apartment 123, New York, NY 10012"
+        medicalNotes:
+          type: string
+          description: Medical information relevant to the institution.
+          example: "No known allergies. Up-to-date vaccinations."
+
+    AcademicStanding:
+      type: object
+      required:
+        - currentGrade
+        - academicYear
+        - subjectPerformance
+      properties:
+        currentGrade:
+          type: string
+          description: Student's current grade level.
+          example: "10th"
+        academicYear:
+          type: string
+          description: Current academic year descriptor.
+          example: "Sophomore Year"
+        subjectPerformance:
+          type: array
+          description: Performance metrics across subjects.
+          items:
+            $ref: '#/components/schemas/SubjectPerformance'
+
+    SubjectPerformance:
+      type: object
+      required:
+        - subject
+        - percentage
+      properties:
+        subject:
+          type: string
+          description: Name of the subject or course.
+          example: Mathematics
+        percentage:
+          type: number
+          format: float
+          description: Performance percentage (0-100).
+          example: 92
+
+    ParentalContact:
+      type: object
+      required:
+        - guardianName
+        - relationship
+        - phoneNumber
+        - email
+      properties:
+        guardianName:
+          type: string
+          description: Full name of the parent or legal guardian.
+          example: Sarah Johnson
+        relationship:
+          type: string
+          description: Relationship of guardian to student.
+          example: "Primary Guardian (Mother)"
+        phoneNumber:
+          type: string
+          description: Contact phone number.
+          example: "+1 (555) 123-4567"
+        email:
+          type: string
+          format: email
+          description: Guardian's email address.
+          example: "sjohnson@email.com"
+        profileImage:
+          type: string
+          format: uri
+          description: URL to guardian's profile picture.
+          example: "https://example.com/images/guardians/sarah_johnson.jpg"
+
+    EnrollmentHistoryEntry:
+      type: object
+      required:
+        - grade
+        - dateRange
+        - status
+      properties:
+        grade:
+          type: string
+          description: Grade or class level during this enrollment period.
+          example: "Grade 10 Promotion"
+        dateRange:
+          type: string
+          description: Period of enrollment (user-friendly format).
+          example: "SEPT 2023 - PRESENT"
+        status:
+          type: string
+          description: Status summary for the enrollment period.
+          example: "Promoted with honors. Enrolled in advanced mathematics and physics courses."
+        notes:
+          type: string
+          description: Additional notes or achievements during this period.
+          example: "Advanced mathematics and physics courses."
