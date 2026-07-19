@@ -2,6 +2,12 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.4.
 
+## Progressive Web App and offline data
+
+The production build includes a web app manifest and service worker. It uses a **Network First** strategy for every API method: requests are sent to the API first, successful responses are cached with a key that includes the method and request body, and failures use the matching cached response. If no cached response exists, the worker serves the corresponding Swagger-derived payload from `public/offline-data/api-fallbacks.json`. Unsupported API routes receive a JSON `503` response.
+
+Service workers require a secure origin (HTTPS) or `localhost`. After deploying a new worker version, reload once to activate it.
+
 ## Development server
 
 To start a local development server, run:
