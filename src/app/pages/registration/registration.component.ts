@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import {
   ApiErrorResponse,
   StudentRegistrationRequest,
@@ -11,7 +11,7 @@ import {
 @Component({
   selector: 'app-registration',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule],
   templateUrl: './registration.component.html',
 })
 export class RegistrationComponent {

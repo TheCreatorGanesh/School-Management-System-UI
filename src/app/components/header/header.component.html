@@ -1,0 +1,36 @@
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 left-0 md:left-64 z-40 bg-surface border-b border-outline-variant h-16">
+  <div class="flex justify-between items-center h-full px-gutter max-w-[1440px] mx-auto">
+    <div class="flex items-center flex-1 max-w-xl">
+      <div class="relative w-full">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary">search</span>
+        <input
+          class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary font-body-md text-body-md outline-none"
+          placeholder="Search portal..." type="text" />
+      </div>
+    </div>
+    <div class="flex items-center gap-md ml-lg">
+      <button
+        class="p-2 rounded-full hover:bg-surface-container-low transition-colors relative cursor-pointer text-secondary hover:text-primary">
+        <span class="material-symbols-outlined">notifications</span>
+        <span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+      </button>
+      <button
+        class="p-2 rounded-full hover:bg-surface-container-low transition-colors cursor-pointer text-secondary hover:text-primary">
+        <span class="material-symbols-outlined">help</span>
+      </button>
+      <div class="h-8 w-[1px] bg-outline-variant mx-sm"></div>
+      <a routerLink="/profile"
+        class="flex items-center gap-sm font-label-sm text-label-sm text-secondary hover:text-primary transition-colors cursor-pointer">
+        <div
+          class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold">
+          {{ userInitials() }}
+        </div>
+        <div class="hidden sm:flex flex-col text-left">
+          <span class="font-semibold text-on-surface leading-tight">{{ userName() }}</span>
+          <span class="text-[10px] text-secondary">{{ userRole() }}</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</header>
