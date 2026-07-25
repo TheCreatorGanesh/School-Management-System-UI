@@ -17,7 +17,16 @@ export class SidebarComponent {
   private router = inject(Router);
 
   public isOpen = this.sidebarService.isSidebarOpen;
+  public isPinned = this.sidebarService.isPinned;
   public isMobile = this.sidebarService.isMobile;
+
+  public onMouseEnter(): void {
+    this.sidebarService.setHovered(true);
+  }
+
+  public onMouseLeave(): void {
+    this.sidebarService.setHovered(false);
+  }
 
   constructor() {
     this.router.events.pipe(
