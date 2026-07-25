@@ -3,6 +3,9 @@
   [class.w-20]="!isOpen() && !isMobile()"
   [class.translate-x-0]="isOpen() || !isMobile()"
   [class.-translate-x-full]="!isOpen() && isMobile()"
+  [class.shadow-xl]="isOpen() && !isPinned()"
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()"
   class="sidebar-transition fixed left-0 top-16 h-[calc(100vh-4rem)] z-40 border-r border-slate-200 dark:border-slate-800 bg-surface-light dark:bg-surface-dark flex flex-col justify-between overflow-hidden"
 >
   <nav class="flex-1 px-4 py-4 space-y-1">

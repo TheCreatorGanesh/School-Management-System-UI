@@ -12,8 +12,8 @@ import { SidebarService } from '../services/sidebar.service';
   template: `
     <app-sidebar></app-sidebar>
     <div
-      [class.md:ml-64]="isSidebarOpen()"
-      [class.md:ml-20]="!isSidebarOpen()"
+      [class.md:ml-64]="isPinned()"
+      [class.md:ml-20]="!isPinned()"
       class="sidebar-transition flex flex-col min-h-screen bg-background"
     >
       <app-header></app-header>
@@ -33,6 +33,7 @@ export class MainLayoutComponent {
   private sidebarService = inject(SidebarService);
 
   public isSidebarOpen = this.sidebarService.isSidebarOpen;
+  public isPinned = this.sidebarService.isPinned;
   public isMobile = this.sidebarService.isMobile;
 
   public closeSidebar(): void {
