@@ -1,6 +1,7 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { SidebarService } from '../../services/sidebar.service';
 
 @Component({
   selector: 'app-header',
@@ -9,9 +10,15 @@ import { RouterLink } from '@angular/router';
   templateUrl: './header.component.html',
 })
 export class HeaderComponent implements OnInit {
+  private sidebarService = inject(SidebarService);
+
   public userName = signal('Dr. Aris Thorne');
   public userRole = signal('Senior Registrar');
   public userInitials = signal('AT');
+
+  public toggleSidebar(): void {
+    this.sidebarService.toggle();
+  }
 
   public ngOnInit(): void {
     const raw = localStorage.getItem('authUser');
