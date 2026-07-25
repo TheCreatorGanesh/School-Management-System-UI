@@ -2,9 +2,16 @@
 
 @import 'tailwindcss';
 
+@variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-primary: #00236f;
   --color-primary-container: #1e3a8a;
+  --color-background-light: #f8fafc;
+  --color-background-dark: #0f172a;
+  --color-surface-light: #ffffff;
+  --color-surface-dark: #1e293b;
+  --color-brand-blue: #dbeafe;
   --color-on-primary: #ffffff;
   --color-secondary: #505f76;
   --color-on-secondary: #ffffff;
