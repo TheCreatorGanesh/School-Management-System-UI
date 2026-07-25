@@ -18,6 +18,14 @@ export class OnboardingComponent {
   public readonly teacherBio = signal('');
   public readonly docDescription = signal('');
 
+  // Uploaded Files Signals
+  public readonly teacherPhoto = signal<File | null>(null);
+  public readonly teacherPhotoUrl = signal<string | null>(null);
+  public readonly teacherPhotoName = signal<string>('');
+  
+  public readonly docFile = signal<File | null>(null);
+  public readonly docFileName = signal<string>('');
+
   public readonly teacherSubmitting = signal(false);
   public readonly teacherSuccess = signal(false);
 
@@ -29,6 +37,41 @@ export class OnboardingComponent {
 
   public cancelOnboarding(): void {
     this.router.navigate(['/']);
+  }
+
+  public onPhotoSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files[0]) {
+      const file = input.files[0];
+      this.teacherPhoto.set(file);
+      this.teacherPhotoName.set(file.name);
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        this.teacherPhotoUrl.set(e.target?.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  public removePhoto(): void {
+    this.teacherPhoto.set(null);
+    this.teacherPhotoUrl.set(null);
+    this.teacherPhotoName.set('');
+  }
+
+  public onDocSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files[0]) {
+      const file = input.files[0];
+      this.docFile.set(file);
+      this.docFileName.set(file.name);
+    }
+  }
+
+  public removeDoc(): void {
+    this.docFile.set(null);
+    this.docFileName.set('');
   }
 
   public onTeacherSubmit(event: Event): void {
@@ -53,5 +96,7 @@ export class OnboardingComponent {
     this.teacherBio.set('');
     this.docDescription.set('');
     this.teacherSuccess.set(false);
+    this.removePhoto();
+    this.removeDoc();
   }
 }
