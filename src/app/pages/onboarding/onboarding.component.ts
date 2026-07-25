@@ -10,11 +10,14 @@ import { Router } from '@angular/router';
 })
 export class OnboardingComponent {
   constructor(private router: Router) { }
-  // Teacher Onboarding Signals
-  public readonly teacherName = signal('');
-  public readonly teacherRole = signal('');
-  public readonly teacherDept = signal('');
-  public readonly teacherEmail = signal('');
+  // Teacher Onboarding Signals with default values from Stitch mock
+  public readonly teacherName = signal('Dr. Julian Sterling');
+  public readonly teacherEmail = signal('j.sterling@stacademic.edu');
+  public readonly teacherContact = signal('+1 (555) 012-3456');
+  public readonly teacherQualification = signal('PhD in Education');
+  public readonly teacherBio = signal('');
+  public readonly docDescription = signal('');
+
   public readonly teacherSubmitting = signal(false);
   public readonly teacherSuccess = signal(false);
 
@@ -24,10 +27,14 @@ export class OnboardingComponent {
     this.router.navigate(['/login']);
   }
 
+  public cancelOnboarding(): void {
+    this.router.navigate(['/']);
+  }
+
   public onTeacherSubmit(event: Event): void {
     event.preventDefault();
-    if (!this.teacherName() || !this.teacherRole() || !this.teacherEmail()) {
-      alert('Please fill in the required fields (Teacher Name, Role, and Email).');
+    if (!this.teacherName().trim() || !this.teacherEmail().trim()) {
+      alert('Please fill in the required fields (Full Name and Employee Email).');
       return;
     }
 
@@ -35,14 +42,16 @@ export class OnboardingComponent {
     setTimeout(() => {
       this.teacherSubmitting.set(false);
       this.teacherSuccess.set(true);
-    }, 1200);
+    }, 800);
   }
 
   public resetTeacherForm(): void {
     this.teacherName.set('');
-    this.teacherRole.set('');
-    this.teacherDept.set('');
     this.teacherEmail.set('');
+    this.teacherContact.set('');
+    this.teacherQualification.set('PhD in Education');
+    this.teacherBio.set('');
+    this.docDescription.set('');
     this.teacherSuccess.set(false);
   }
 }
