@@ -4,14 +4,14 @@
 
       <!-- Page Header -->
       <div class="mb-8 text-left">
-        <h2 class="text-3xl font-bold text-primary dark:text-blue-400">New Teacher Onboarding</h2>
+        <h2 class="text-3xl font-bold text-primary dark:text-blue-400">Teacher Onboarding</h2>
         <p class="text-slate-500 dark:text-slate-400 mt-1">Complete the academic profile to initialize payroll and classroom access.</p>
       </div>
 
       <!-- Onboarding Grid Layout -->
       <div class="grid grid-cols-12 gap-8 text-left">
         <!-- Main Form Section -->
-        <div class="col-span-12 lg:col-span-8 space-y-6">
+        <div class="col-span-12 space-y-6">
           @if (teacherSuccess()) {
           <!-- Success State -->
           <div
@@ -99,47 +99,77 @@
                       }
                     </div>
                   </div>
-                  <button type="button" (click)="photoInput.click()" class="px-4 py-2 border border-primary text-primary dark:text-blue-400 dark:border-blue-400 text-sm font-medium rounded-md hover:bg-primary hover:text-white transition-colors cursor-pointer">
-                    {{ teacherPhotoName() ? 'Change Photo' : 'Browse Files' }}
-                  </button>
                 </div>
 
                 <!-- Supporting Documents -->
                 <div class="space-y-3">
                   <label class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Supporting Documents</label>
-                  <div class="border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl p-6 bg-slate-50/50 dark:bg-slate-800/20">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-                      <div class="space-y-2">
-                        <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Document Description</label>
-                        <textarea
-                          class="w-full border border-slate-200 dark:border-slate-700 dark:bg-slate-800 rounded-lg p-sm text-sm focus:border-primary focus:ring-1 focus:ring-primary/20 outline-none transition-all"
-                          placeholder="Add details related to the uploaded file..." rows="4"
-                          [value]="docDescription()" (input)="docDescription.set($any($event.target).value)"></textarea>
-                        <p class="text-[10px] text-slate-400">Provide context for transcripts, certifications, or IDs.</p>
+                  <div class="bg-slate-50 dark:bg-slate-800/30 border border-slate-200 dark:border-slate-700 rounded-lg p-4 flex items-center justify-between">
+                    <input type="file" #docInput class="hidden" (change)="onDocSelected($event)">
+                    <div class="flex items-center gap-4 flex-1 mr-4">
+                      <div class="w-12 h-12 rounded border-2 border-dashed border-slate-300 dark:border-slate-600 flex items-center justify-center flex-shrink-0 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800"
+                        (click)="docInput.click()">
+                        <span class="material-symbols-outlined text-slate-400">file_upload</span>
                       </div>
-                      <div class="relative group border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 p-6 flex flex-col items-center justify-center text-center transition-all hover:border-primary dark:hover:border-blue-400"
-                        [class.cursor-pointer]="!docFileName()">
-                        @if (!docFileName()) {
-                          <input class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" type="file" (change)="onDocSelected($event)">
-                        }
-                        @if (docFileName()) {
-                          <div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-full mb-3 text-emerald-500">
-                            <span class="material-symbols-outlined text-emerald-500 dark:text-emerald-400">description</span>
-                          </div>
-                          <h4 class="text-sm font-semibold text-slate-700 dark:text-slate-200 truncate max-w-[250px]" [title]="docFileName()">{{ docFileName() }}</h4>
-                          <p class="text-xs text-red-500 mt-2 cursor-pointer hover:underline relative z-10" (click)="removeDoc()">Remove Document</p>
-                        } @else {
-                          <div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-full mb-3 group-hover:bg-brand-blue transition-colors">
-                            <span class="material-symbols-outlined text-primary dark:text-blue-400">file_upload</span>
-                          </div>
-                          <h4 class="text-sm font-semibold text-primary dark:text-blue-400">Click to upload or drag and drop</h4>
-                          <p class="text-xs text-slate-400 mt-1">PDF, JPG, or PNG (Max 10MB per file)</p>
-                          <p class="text-[10px] text-slate-500 mt-4 px-4 leading-relaxed">Upload relevant professional certificates or identification documents.</p>
-                        }
+                      <div class="flex-1">
+                        <input class="w-full bg-transparent border-none p-0 text-sm font-semibold text-slate-700 dark:text-slate-200 focus:ring-0 outline-none"
+                          placeholder="Document Description (e.g. Transcript, ID)" type="text"
+                          [value]="docDescription()" (input)="docDescription.set($any($event.target).value)" (keyup.enter)="docInput.click()">
+                        <p class="text-xs text-slate-500">PDF, JPG, or PNG (Max 10MB)</p>
                       </div>
                     </div>
                   </div>
                 </div>
+
+                <!-- Uploaded Documents Table -->
+                @if (uploadedDocs().length > 0) {
+                  <div class="mt-6 border-t border-slate-100 dark:border-slate-700 pt-6">
+                    <h4 class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-4">Uploaded Documents</h4>
+                    <div class="overflow-hidden border border-slate-200 dark:border-slate-700 rounded-lg">
+                      <table class="w-full text-left border-collapse">
+                        <thead class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">
+                          <tr>
+                            <th class="px-4 py-3 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">File Name</th>
+                            <th class="px-4 py-3 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Document Description</th>
+                            <th class="px-4 py-3 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-right">Action</th>
+                          </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                          @for (doc of uploadedDocs(); track doc.id) {
+                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+                              <td class="px-4 py-3 text-sm text-slate-500 dark:text-slate-400">{{ doc.fileName }}</td>
+                              <td class="px-4 py-3 text-sm font-medium text-slate-700 dark:text-slate-200">
+                                @if (doc.isEditing) {
+                                  <div class="flex items-center gap-2">
+                                    <input #editInput [value]="doc.description"
+                                      (keyup.enter)="updateDocDescription(doc.id, editInput.value)"
+                                      (blur)="updateDocDescription(doc.id, editInput.value)"
+                                      class="border border-slate-200 dark:border-slate-700 rounded px-2 py-0.5 text-xs bg-white dark:bg-slate-800 outline-none focus:ring-1 focus:ring-primary text-slate-800 dark:text-slate-100" />
+                                    <button type="button" (click)="updateDocDescription(doc.id, editInput.value)" class="text-green-600 hover:text-green-700 inline-flex items-center align-middle cursor-pointer">
+                                      <span class="material-symbols-outlined text-base">check</span>
+                                    </button>
+                                  </div>
+                                } @else {
+                                  {{ doc.description }}
+                                  <button type="button" (click)="toggleEditDoc(doc.id)" class="ml-2 p-0.5 text-slate-400 hover:text-primary transition-colors inline-flex items-center align-middle cursor-pointer">
+                                    <span class="material-symbols-outlined text-base">edit</span>
+                                  </button>
+                                }
+                              </td>
+                              <td class="px-4 py-3 text-right">
+                                <div class="flex items-center gap-2 justify-end">
+                                  <button type="button" (click)="removeDoc(doc.id)" class="p-1 text-slate-400 hover:text-red-500 transition-colors cursor-pointer">
+                                    <span class="material-symbols-outlined text-lg">delete</span>
+                                  </button>
+                                </div>
+                              </td>
+                            </tr>
+                          }
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                }
 
               </div>
             </div>
@@ -165,48 +195,6 @@
             </div>
           </form>
           }
-        </div>
-
-        <!-- Sidebar / Summary Section -->
-        <div class="col-span-12 lg:col-span-4 space-y-6">
-          <!-- Academic Precision Card -->
-          <div class="bg-primary p-6 rounded-xl text-white shadow-xl">
-            <div class="bg-white/20 w-8 h-8 rounded-full flex items-center justify-center mb-4">
-              <span class="material-symbols-outlined text-base">info</span>
-            </div>
-            <h3 class="text-xl font-bold mb-3">Academic Precision</h3>
-            <p class="text-blue-100 text-sm leading-relaxed mb-6">
-              Ensuring all professional credentials are up to date allows for seamless integration into the Faculty
-              Management System.
-            </p>
-            <div class="flex items-center gap-3 bg-white/10 px-4 py-3 rounded-lg border border-white/10">
-              <span class="material-symbols-outlined text-sm">verified_user</span>
-              <span class="text-xs font-medium">Encrypted Data Transfer</span>
-            </div>
-          </div>
-
-          <!-- Checklist -->
-          <div class="bg-white border border-outline-variant rounded-xl p-lg shadow-sm">
-            <h5 class="font-label-sm text-label-sm text-outline uppercase mb-md tracking-wider font-bold">Required Items</h5>
-            <ul class="space-y-sm text-body-md">
-              <li class="flex items-center gap-sm text-secondary">
-                <span class="material-symbols-outlined text-primary text-[20px] filled-icon">check_circle</span>
-                Contact Information
-              </li>
-              <li class="flex items-center gap-sm text-secondary">
-                <span class="material-symbols-outlined text-outline text-[20px]">radio_button_unchecked</span>
-                Official Transcript
-              </li>
-              <li class="flex items-center gap-sm text-secondary">
-                <span class="material-symbols-outlined text-outline text-[20px]">radio_button_unchecked</span>
-                Govt ID / Passport
-              </li>
-              <li class="flex items-center gap-sm text-secondary">
-                <span class="material-symbols-outlined text-outline text-[20px]">radio_button_unchecked</span>
-                Background Clearance
-              </li>
-            </ul>
-          </div>
         </div>
       </div>
 

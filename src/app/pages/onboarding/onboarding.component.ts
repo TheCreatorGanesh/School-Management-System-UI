@@ -2,6 +2,14 @@ import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 
+export interface UploadedDoc {
+  id: string;
+  fileName: string;
+  description: string;
+  file?: File;
+  isEditing?: boolean;
+}
+
 @Component({
   selector: 'app-onboarding',
   standalone: true,
@@ -23,8 +31,15 @@ export class OnboardingComponent {
   public readonly teacherPhotoUrl = signal<string | null>(null);
   public readonly teacherPhotoName = signal<string>('');
   
-  public readonly docFile = signal<File | null>(null);
-  public readonly docFileName = signal<string>('');
+  // Multi-document uploads
+  public readonly uploadedDocs = signal<UploadedDoc[]>([
+    {
+      id: '1',
+      fileName: 'transcript_sterling.pdf',
+      description: 'Official Transcript',
+      isEditing: false
+    }
+  ]);
 
   public readonly teacherSubmitting = signal(false);
   public readonly teacherSuccess = signal(false);
@@ -64,14 +79,45 @@ export class OnboardingComponent {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files[0]) {
       const file = input.files[0];
-      this.docFile.set(file);
-      this.docFileName.set(file.name);
+      const description = this.docDescription().trim() || 'Supporting Document';
+      
+      this.uploadedDocs.update(docs => [
+        ...docs,
+        {
+          id: Date.now().toString(),
+          fileName: file.name,
+          description: description,
+          file: file,
+          isEditing: false
+        }
+      ]);
+
+      // Reset the document inputs
+      this.docDescription.set('');
+      input.value = '';
     }
   }
 
-  public removeDoc(): void {
-    this.docFile.set(null);
-    this.docFileName.set('');
+  public removeDoc(id: string): void {
+    this.uploadedDocs.update(docs => docs.filter(doc => doc.id !== id));
+  }
+
+  public toggleEditDoc(id: string): void {
+    this.uploadedDocs.update(docs => docs.map(doc => {
+      if (doc.id === id) {
+        return { ...doc, isEditing: !doc.isEditing };
+      }
+      return doc;
+    }));
+  }
+
+  public updateDocDescription(id: string, newDesc: string): void {
+    this.uploadedDocs.update(docs => docs.map(doc => {
+      if (doc.id === id) {
+        return { ...doc, description: newDesc || 'Supporting Document', isEditing: false };
+      }
+      return doc;
+    }));
   }
 
   public onTeacherSubmit(event: Event): void {
@@ -97,6 +143,13 @@ export class OnboardingComponent {
     this.docDescription.set('');
     this.teacherSuccess.set(false);
     this.removePhoto();
-    this.removeDoc();
+    this.uploadedDocs.set([
+      {
+        id: '1',
+        fileName: 'transcript_sterling.pdf',
+        description: 'Official Transcript',
+        isEditing: false
+      }
+    ]);
   }
 }
