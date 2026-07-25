@@ -1,7 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive, NavigationEnd } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { SidebarService } from '../../services/sidebar.service';
+import { filter } from 'rxjs/operators';
 
 @Component({
   selector: 'app-sidebar',
@@ -10,7 +12,22 @@ import { AuthService } from '../../services/auth.service';
   templateUrl: './sidebar.component.html',
 })
 export class SidebarComponent {
-  constructor(private auth: AuthService, private router: Router) { }
+  private sidebarService = inject(SidebarService);
+  private auth = inject(AuthService);
+  private router = inject(Router);
+
+  public isOpen = this.sidebarService.isSidebarOpen;
+  public isMobile = this.sidebarService.isMobile;
+
+  constructor() {
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd)
+    ).subscribe(() => {
+      if (this.sidebarService.isMobile()) {
+        this.sidebarService.close();
+      }
+    });
+  }
 
   public logout(): void {
     this.auth.logout();
