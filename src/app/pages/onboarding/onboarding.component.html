@@ -80,16 +80,28 @@
                 
                 <!-- Upload Photo -->
                 <div class="bg-slate-50 dark:bg-slate-800/30 border border-slate-200 dark:border-slate-700 rounded-lg p-4 flex items-center justify-between">
+                  <input type="file" #photoInput class="hidden" accept="image/*" (change)="onPhotoSelected($event)">
                   <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded border-2 border-dashed border-slate-300 dark:border-slate-600 flex items-center justify-center">
-                      <span class="material-symbols-outlined text-slate-400">photo_camera</span>
+                    <div class="w-12 h-12 rounded border-2 border-dashed border-slate-300 dark:border-slate-600 flex items-center justify-center cursor-pointer overflow-hidden" (click)="photoInput.click()">
+                      @if (teacherPhotoUrl()) {
+                        <img [src]="teacherPhotoUrl()" class="w-full h-full object-cover" alt="Teacher Photo Preview" />
+                      } @else {
+                        <span class="material-symbols-outlined text-slate-400">photo_camera</span>
+                      }
                     </div>
                     <div>
-                      <h4 class="text-sm font-semibold text-slate-700 dark:text-slate-200">Upload Photo</h4>
-                      <p class="text-xs text-slate-500">Formal academic attire preferred.</p>
+                      @if (teacherPhotoName()) {
+                        <h4 class="text-sm font-semibold text-slate-700 dark:text-slate-200 truncate max-w-[200px]" [title]="teacherPhotoName()">{{ teacherPhotoName() }}</h4>
+                        <p class="text-xs text-red-500 cursor-pointer hover:underline" (click)="removePhoto()">Remove Photo</p>
+                      } @else {
+                        <h4 class="text-sm font-semibold text-slate-700 dark:text-slate-200">Upload Photo</h4>
+                        <p class="text-xs text-slate-500">Formal academic attire preferred.</p>
+                      }
                     </div>
                   </div>
-                  <button type="button" class="px-4 py-2 border border-primary text-primary dark:text-blue-400 dark:border-blue-400 text-sm font-medium rounded-md hover:bg-primary hover:text-white transition-colors cursor-pointer">Browse Files</button>
+                  <button type="button" (click)="photoInput.click()" class="px-4 py-2 border border-primary text-primary dark:text-blue-400 dark:border-blue-400 text-sm font-medium rounded-md hover:bg-primary hover:text-white transition-colors cursor-pointer">
+                    {{ teacherPhotoName() ? 'Change Photo' : 'Browse Files' }}
+                  </button>
                 </div>
 
                 <!-- Supporting Documents -->
@@ -105,14 +117,25 @@
                           [value]="docDescription()" (input)="docDescription.set($any($event.target).value)"></textarea>
                         <p class="text-[10px] text-slate-400">Provide context for transcripts, certifications, or IDs.</p>
                       </div>
-                      <div class="relative group cursor-pointer border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 p-6 flex flex-col items-center justify-center text-center transition-all hover:border-primary dark:hover:border-blue-400">
-                        <input class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" type="file">
-                        <div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-full mb-3 group-hover:bg-brand-blue transition-colors">
-                          <span class="material-symbols-outlined text-primary dark:text-blue-400">file_upload</span>
-                        </div>
-                        <h4 class="text-sm font-semibold text-primary dark:text-blue-400">Click to upload or drag and drop</h4>
-                        <p class="text-xs text-slate-400 mt-1">PDF, JPG, or PNG (Max 10MB per file)</p>
-                        <p class="text-[10px] text-slate-500 mt-4 px-4 leading-relaxed">Upload relevant professional certificates or identification documents.</p>
+                      <div class="relative group border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 p-6 flex flex-col items-center justify-center text-center transition-all hover:border-primary dark:hover:border-blue-400"
+                        [class.cursor-pointer]="!docFileName()">
+                        @if (!docFileName()) {
+                          <input class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" type="file" (change)="onDocSelected($event)">
+                        }
+                        @if (docFileName()) {
+                          <div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-full mb-3 text-emerald-500">
+                            <span class="material-symbols-outlined text-emerald-500 dark:text-emerald-400">description</span>
+                          </div>
+                          <h4 class="text-sm font-semibold text-slate-700 dark:text-slate-200 truncate max-w-[250px]" [title]="docFileName()">{{ docFileName() }}</h4>
+                          <p class="text-xs text-red-500 mt-2 cursor-pointer hover:underline relative z-10" (click)="removeDoc()">Remove Document</p>
+                        } @else {
+                          <div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-full mb-3 group-hover:bg-brand-blue transition-colors">
+                            <span class="material-symbols-outlined text-primary dark:text-blue-400">file_upload</span>
+                          </div>
+                          <h4 class="text-sm font-semibold text-primary dark:text-blue-400">Click to upload or drag and drop</h4>
+                          <p class="text-xs text-slate-400 mt-1">PDF, JPG, or PNG (Max 10MB per file)</p>
+                          <p class="text-[10px] text-slate-500 mt-4 px-4 leading-relaxed">Upload relevant professional certificates or identification documents.</p>
+                        }
                       </div>
                     </div>
                   </div>
