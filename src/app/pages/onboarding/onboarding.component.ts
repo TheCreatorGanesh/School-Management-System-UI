@@ -10,11 +10,11 @@ import { Router } from '@angular/router';
 })
 export class OnboardingComponent {
   constructor(private router: Router) { }
-  // Teacher Onboarding Signals with default values from Stitch mock
-  public readonly teacherName = signal('Dr. Julian Sterling');
-  public readonly teacherEmail = signal('j.sterling@stacademic.edu');
-  public readonly teacherContact = signal('+1 (555) 012-3456');
-  public readonly teacherQualification = signal('PhD in Education');
+  // Teacher Onboarding Signals
+  public readonly teacherName = signal('');
+  public readonly teacherEmail = signal('');
+  public readonly teacherContact = signal('');
+  public readonly teacherQualification = signal('');
   public readonly teacherBio = signal('');
   public readonly docDescription = signal('');
 
@@ -49,7 +49,7 @@ export class OnboardingComponent {
     this.teacherName.set('');
     this.teacherEmail.set('');
     this.teacherContact.set('');
-    this.teacherQualification.set('PhD in Education');
+    this.teacherQualification.set('');
     this.teacherBio.set('');
     this.docDescription.set('');
     this.teacherSuccess.set(false);
