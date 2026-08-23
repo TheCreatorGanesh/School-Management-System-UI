@@ -3,6 +3,7 @@ import { LandingComponent } from './pages/landing/landing.component';
 import { LoginComponent } from './pages/login/login.component';
 import { RegistrationComponent } from './pages/registration/registration.component';
 import { StudentRegistryComponent } from './pages/student-registry/student-registry.component';
+import { TeacherRegistryComponent } from './pages/teacher-registry/teacher-registry.component';
 import { OnboardingComponent } from './pages/onboarding/onboarding.component';
 import { ProfileComponent } from './pages/profile/profile.component';
 import { StudentDetailsComponent } from './pages/student-details/student-details.component';
@@ -19,6 +20,7 @@ export const routes: Routes = [
       { path: '', component: LandingComponent },
       { path: 'student-registry', component: StudentRegistryComponent },
       { path: 'student-registry/:studentId', component: StudentDetailsComponent },
+      { path: 'teacher-registry', component: TeacherRegistryComponent },
       { path: 'registration', component: RegistrationComponent },
       { path: 'onboarding', component: OnboardingComponent },
       { path: 'profile', component: ProfileComponent },
@@ -26,3 +28,4 @@ export const routes: Routes = [
   },
   { path: '**', redirectTo: '' }
 ];
+

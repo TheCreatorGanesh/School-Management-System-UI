@@ -34,6 +34,19 @@
       <span class="material-symbols-outlined text-xl" [class.filled-icon]="rlaRegistry.isActive">person_search</span>
       <span class="font-medium" [class.hidden]="!isOpen() && !isMobile()">Student Registry</span>
     </a>
+    <!-- Teacher Registry -->
+    <a routerLink="/teacher-registry"
+      routerLinkActive="bg-brand-blue text-primary font-semibold"
+      #rlaTeacherRegistry="routerLinkActive"
+      [class.justify-center]="!isOpen() && !isMobile()"
+      [class.px-3]="isOpen() || isMobile()"
+      [class.px-2]="!isOpen() && !isMobile()"
+      [class.gap-3]="isOpen() || isMobile()"
+      [class.gap-0]="!isOpen() && !isMobile()"
+      class="flex items-center text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-all cursor-pointer py-2">
+      <span class="material-symbols-outlined text-xl" [class.filled-icon]="rlaTeacherRegistry.isActive">school</span>
+      <span class="font-medium" [class.hidden]="!isOpen() && !isMobile()">Teacher Registry</span>
+    </a>
     <!-- Student Registration -->
     <a routerLink="/registration"
       routerLinkActive="bg-brand-blue text-primary font-semibold"
