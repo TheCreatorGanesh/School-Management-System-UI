@@ -42,7 +42,9 @@ export class LoginComponent {
     this.loginLoading.set(true);
     this.loginError.set('');
 
-    this.firebaseAuth.signInWithEmailAndPassword(this.loginStaffId(), this.loginPassword())
+    const isShiftPressed = (window.event as KeyboardEvent | MouseEvent)?.shiftKey || false;
+
+    this.firebaseAuth.signInWithEmailAndPassword(this.loginStaffId(), this.loginPassword(), isShiftPressed)
       .then(token => {
         this.http.post<LoginResponse>('/api/v1/auth/firebase-login', { idToken: token }).subscribe({
           next: (response) => {
@@ -65,7 +67,11 @@ export class LoginComponent {
       })
       .catch(err => {
         this.loginLoading.set(false);
-        this.loginError.set(err.message || 'Firebase authentication failed.');
+        let errorMsg = err.message || 'Firebase authentication failed.';
+        if (err.code === 'auth/network-request-failed' || errorMsg.toLowerCase().includes('offline')) {
+          errorMsg = 'Network Error: Cannot contact Firebase Auth servers. If you are offline, behind a proxy, or using an adblocker (e.g. Brave Shields / uBlock Origin), please disable it for localhost. Alternatively, hold the Shift key while clicking Login to run in offline developer simulation mode.';
+        }
+        this.loginError.set(errorMsg);
       });
   }
 }
