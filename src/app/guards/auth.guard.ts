@@ -8,6 +8,22 @@ export class AuthGuard implements CanActivate {
   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
     const token = localStorage.getItem('sms_token') || localStorage.getItem('authToken');
     if (token) {
+      const userJson = localStorage.getItem('authUser');
+      if (userJson) {
+        try {
+          const user = JSON.parse(userJson);
+          if (user.mustResetPassword) {
+            const urlPath = state.url.split('?')[0];
+            if (urlPath === '/profile') {
+              return true;
+            }
+            this.router.navigate(['/profile']);
+            return false;
+          }
+        } catch (e) {
+          // ignore
+        }
+      }
       return true;
     }
 

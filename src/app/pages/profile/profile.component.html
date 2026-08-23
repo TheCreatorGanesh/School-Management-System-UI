@@ -393,12 +393,18 @@
           <!-- Modal Header -->
           <header class="px-xl py-lg border-b border-outline-variant flex justify-between items-center bg-slate-50">
             <div>
-              <h3 class="font-bold text-headline-md text-primary">Change Password</h3>
-              <p class="font-label-sm text-label-sm text-secondary mt-0.5">Update your account credentials</p>
+              <h3 class="font-bold text-headline-md text-primary">
+                @if (mustResetPassword()) { First Login: Reset Password } @else { Change Password }
+              </h3>
+              <p class="font-label-sm text-label-sm text-secondary mt-0.5">
+                @if (mustResetPassword()) { For security, you must reset your password to proceed } @else { Update your account credentials }
+              </p>
             </div>
+            @if (!mustResetPassword()) {
             <button (click)="closeChangePasswordModal()" class="text-secondary hover:text-primary transition-colors cursor-pointer p-1">
               <span class="material-symbols-outlined text-[20px]">close</span>
             </button>
+            }
           </header>
           
           <!-- Modal Content -->
@@ -451,10 +457,12 @@
           
           <!-- Modal Footer -->
           <footer class="px-xl py-md border-t border-outline-variant bg-slate-50 flex justify-end gap-md">
+            @if (!mustResetPassword()) {
             <button (click)="closeChangePasswordModal()"
               class="px-md py-sm border border-outline rounded-lg text-label-sm text-secondary font-semibold hover:bg-slate-100 transition-colors cursor-pointer">
               Cancel
             </button>
+            }
             <button (click)="changePassword()" [disabled]="passwordChangeLoading()"
               class="px-lg py-sm bg-primary text-on-primary rounded-lg text-label-sm font-bold shadow-sm hover:brightness-110 active:scale-[0.98] transition-all flex items-center gap-xs cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed">
               @if (passwordChangeLoading()) {

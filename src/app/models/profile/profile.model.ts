@@ -10,6 +10,7 @@ export interface UserProfile {
   twoFactorEnabled?: boolean;
   lastLogin?: string | null;
   lastLoginIp?: string | null;
+  mustResetPassword?: boolean;
 }
 
 export interface ProfileUpdateRequest {

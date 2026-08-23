@@ -27,6 +27,7 @@ export class ProfileComponent implements OnInit {
   public readonly profileError = signal('');
   public readonly profileSuccess = signal('');
   public readonly profileLoading = signal(false);
+  public readonly mustResetPassword = signal(false);
 
   // Change Password Modal signals
   public readonly showChangePasswordModal = signal(false);
@@ -48,6 +49,16 @@ export class ProfileComponent implements OnInit {
   ) { }
 
   public ngOnInit(): void {
+    // Check local storage first for fast/offline render
+    const localUserStr = localStorage.getItem('authUser');
+    if (localUserStr) {
+      try {
+        const localProfile = JSON.parse(localUserStr) as UserProfile;
+        this.applyProfile(localProfile);
+      } catch (e) {
+        // ignore
+      }
+    }
     this.loadProfile();
   }
 
@@ -148,6 +159,10 @@ export class ProfileComponent implements OnInit {
     this.lastPasswordReset.set(profile.lastPasswordReset || '');
     this.twoFactorEnabled.set(Boolean(profile.twoFactorEnabled));
     this.lastLogin.set(profile.lastLogin || '');
+    this.mustResetPassword.set(Boolean(profile.mustResetPassword));
+    if (profile.mustResetPassword) {
+      this.openChangePasswordModal();
+    }
   }
 
   public openChangePasswordModal(): void {
@@ -180,6 +195,11 @@ export class ProfileComponent implements OnInit {
       return;
     }
 
+    if (newPwd === currentPwd) {
+      this.passwordChangeError.set('New password cannot be the same as current password.');
+      return;
+    }
+
     if (newPwd !== confirmPwd) {
       this.passwordChangeError.set('New passwords do not match.');
       return;
@@ -188,16 +208,51 @@ export class ProfileComponent implements OnInit {
     this.passwordChangeLoading.set(true);
     this.passwordChangeError.set('');
 
+    const token = this.auth.getToken();
+    if (!token) {
+      this.passwordChangeLoading.set(false);
+      this.passwordChangeError.set('Authentication token is missing. Please log in again.');
+      return;
+    }
+
     const email = this.adminEmail();
     this.firebaseAuth.changePassword(currentPwd, newPwd, email)
       .then(() => {
-        this.passwordChangeLoading.set(false);
-        this.showChangePasswordModal.set(false);
-        this.profileSuccess.set('Your password has been successfully updated.');
-        
-        // Update the last password reset date in the UI
-        const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-        this.lastPasswordReset.set(today);
+        // Call backend API to change password, update LastPasswordReset, and clear mustResetPassword
+        this.http.post<any>('/api/v1/auth/change-password', {
+          currentPassword: currentPwd,
+          newPassword: newPwd
+        }, {
+          headers: { Authorization: `Bearer ${token}` }
+        }).subscribe({
+          next: () => {
+            this.passwordChangeLoading.set(false);
+            this.showChangePasswordModal.set(false);
+            this.profileSuccess.set('Your password has been successfully updated.');
+            this.mustResetPassword.set(false);
+            
+            // Update authUser in localStorage
+            const userJson = localStorage.getItem('authUser');
+            if (userJson) {
+              try {
+                const user = JSON.parse(userJson);
+                user.mustResetPassword = false;
+                user.lastPasswordReset = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                localStorage.setItem('authUser', JSON.stringify(user));
+              } catch (e) {
+                // ignore
+              }
+            }
+            
+            // Update the last password reset date in the UI
+            const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            this.lastPasswordReset.set(today);
+          },
+          error: (error: HttpErrorResponse) => {
+            this.passwordChangeLoading.set(false);
+            this.passwordChangeError.set(error.error?.detail || 'Failed to update password on server.');
+          }
+        });
       })
       .catch((err: any) => {
         this.passwordChangeLoading.set(false);

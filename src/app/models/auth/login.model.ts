@@ -1,3 +1,5 @@
+import { UserProfile } from '../profile/profile.model';
+
 export interface LoginRequest {
   staffId: string;
   password: string;
@@ -7,12 +9,7 @@ export interface LoginRequest {
 export interface LoginResponse {
   token: string;
   expiresIn?: number | string;
-  user?: {
-    username?: string;
-    fullName?: string;
-    role?: string;
-    email?: string;
-  };
+  user?: UserProfile;
 }
 
 export interface ApiErrorResponse {

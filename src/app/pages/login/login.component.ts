@@ -54,8 +54,12 @@ export class LoginComponent {
             this.loginSuccess.set(true);
 
             setTimeout(() => {
-              const returnUrl = new URLSearchParams(window.location.search).get('returnUrl') || '/profile';
-              this.router.navigate([returnUrl]);
+              if (response.user?.mustResetPassword) {
+                this.router.navigate(['/profile']);
+              } else {
+                const returnUrl = new URLSearchParams(window.location.search).get('returnUrl') || '/profile';
+                this.router.navigate([returnUrl]);
+              }
             }, 900);
           },
           error: (error: HttpErrorResponse) => {
