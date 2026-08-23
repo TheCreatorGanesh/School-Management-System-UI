@@ -51,11 +51,6 @@ export class FirebaseService {
       return token;
     } catch (error: any) {
       console.error('[FirebaseService] Google Sign-in error:', error);
-      // Fallback to simulated mode if it fails due to network/configuration issues
-      if (error.code === 'auth/operation-not-allowed' || error.code === 'auth/invalid-api-key') {
-        console.warn('[FirebaseService] Firebase setup incomplete. Falling back to simulation mode.');
-        return 'mock-token-erodriguez_staff@academic-high.edu';
-      }
       throw error;
     }
   }
@@ -81,11 +76,6 @@ export class FirebaseService {
       return token;
     } catch (error: any) {
       console.error('[FirebaseService] Email/password sign-in error:', error);
-      // Fallback to simulated mode if it fails due to configuration or API key issues in development environment
-      if (error.code === 'auth/operation-not-allowed' || error.code === 'auth/invalid-api-key' || error.code === 'auth/configuration-not-found') {
-        console.warn('[FirebaseService] Firebase setup incomplete or invalid. Falling back to simulation mode.');
-        return `mock-token-${formattedEmail}`;
-      }
       throw error;
     }
   }
@@ -122,11 +112,6 @@ export class FirebaseService {
       console.log(`[FirebaseService] Password updated successfully for: ${formattedEmail}`);
     } catch (error: any) {
       console.error('[FirebaseService] Password change error:', error);
-      // Fallback to simulation mode if it fails due to configuration or API key issues in development environment
-      if (error.code === 'auth/operation-not-allowed' || error.code === 'auth/invalid-api-key' || error.code === 'auth/configuration-not-found') {
-        console.warn('[FirebaseService] Firebase setup incomplete or invalid. Falling back to simulation mode.');
-        return;
-      }
       throw error;
     }
   }
