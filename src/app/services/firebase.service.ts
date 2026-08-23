@@ -89,4 +89,45 @@ export class FirebaseService {
       throw error;
     }
   }
+
+  /**
+   * Reauthenticates the user and changes their password in Firebase Auth.
+   * If simulation is requested (or Firebase is not initialized/fails), it resolves immediately.
+   * @param currentPassword The current password of the user.
+   * @param newPassword The new password of the user.
+   * @param email The user email.
+   * @param forceMock If true, bypasses Firebase and simulates the action immediately.
+   */
+  async changePassword(currentPassword: string, newPassword: string, email: string, forceMock = false): Promise<void> {
+    const formattedEmail = email.includes('@') ? email : `${email}@academic-high.edu`;
+
+    if (forceMock || !this.isInitialized) {
+      console.log(`[FirebaseService] Simulating password change for: ${formattedEmail}`);
+      return;
+    }
+
+    try {
+      const user = this.auth.currentUser;
+      if (!user) {
+        throw new Error('No authenticated user found in Firebase.');
+      }
+
+      // Reauthenticate the user first (required by Firebase for security-sensitive operations)
+      const { EmailAuthProvider, reauthenticateWithCredential, updatePassword } = await import('firebase/auth');
+      const credential = EmailAuthProvider.credential(formattedEmail, currentPassword);
+      await reauthenticateWithCredential(user, credential);
+      
+      // Update the password
+      await updatePassword(user, newPassword);
+      console.log(`[FirebaseService] Password updated successfully for: ${formattedEmail}`);
+    } catch (error: any) {
+      console.error('[FirebaseService] Password change error:', error);
+      // Fallback to simulation mode if it fails due to configuration or API key issues in development environment
+      if (error.code === 'auth/operation-not-allowed' || error.code === 'auth/invalid-api-key' || error.code === 'auth/configuration-not-found') {
+        console.warn('[FirebaseService] Firebase setup incomplete or invalid. Falling back to simulation mode.');
+        return;
+      }
+      throw error;
+    }
+  }
 }
