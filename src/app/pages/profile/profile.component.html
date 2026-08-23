@@ -1,0 +1,384 @@
+  <!-- Page Canvas -->
+  <main class="mt-16 p-margin-desktop flex-1">
+    <div class="max-w-[1200px] mx-auto text-left">
+
+      @if (profileLoading()) {
+      <div class="mb-lg rounded-xl border border-slate-200 bg-white p-md text-secondary">Loading profile…</div>
+      }
+      @if (profileError()) {
+      <div class="mb-lg rounded-xl border border-red-200 bg-red-50 p-md text-red-700">{{ profileError() }}</div>
+      }
+
+      @if (profileLoading()) {
+      <div class="mb-lg rounded-xl border border-slate-200 bg-white p-md text-secondary">Loading profile…</div>
+      }
+      @if (profileError()) {
+      <div class="mb-lg rounded-xl border border-red-200 bg-red-50 p-md text-red-700">{{ profileError() }}</div>
+      }
+
+      <!-- Profile Header Banner -->
+      <div class="relative mb-xl rounded-xl overflow-hidden bg-white border border-outline-variant shadow-sm">
+        <div class="h-40 bg-primary-container relative"></div>
+        <div class="px-xl pb-lg -mt-16 flex flex-col md:flex-row items-end gap-lg relative z-10">
+          <div class="w-32 h-32 rounded-full border-4 border-white overflow-hidden shadow-md bg-white">
+            <img class="w-full h-full object-cover" alt="Elena Rodriguez"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCspaV3hfdOrYAPnzSRBzHk1zUqS2f2tFm3REMfdwq8SVTa5XD5528vd0wPFgWxZIIvtT4xbmz1UfmsWLpBd3NkuDP1kjCTsbysO26_v_rEdsn-2kXQNqVq-ShF-Yop7Uo0MlVAY4UVQInWJiCJrhgQ-ySk-8DCnhta2E90-SrALM4JZOkeIo-Zp96jXLI_wjiMXzRYSZ5q_LLPBubUp6HY_LOq84O4ssJYzWvmBiel1pF7OBUwz1-T5xZjyM7GmO9V9v1yfl5lPms" />
+          </div>
+          <div class="flex-1 pb-2">
+            <h1 class="font-display-lg text-display-lg text-primary leading-tight">{{ adminName() }}</h1>
+            <p class="font-body-lg text-body-lg text-secondary">{{ adminRole() }}</p>
+          </div>
+          <div class="pb-2 flex gap-md shrink-0">
+            <button (click)="toggleProfileEdit()"
+              class="flex items-center gap-sm px-lg py-sm bg-primary text-on-primary rounded-xl font-label-sm text-label-sm transition-all hover:opacity-90 active:scale-95 cursor-pointer font-bold">
+              <span class="material-symbols-outlined text-[18px]">edit</span>
+              {{ profileEditMode() ? 'Cancel Changes' : 'Edit Profile' }}
+            </button>
+            <button
+              class="flex items-center gap-sm px-lg py-sm bg-white border border-outline text-secondary rounded-xl font-label-sm text-label-sm transition-all hover:bg-surface-container active:scale-95 cursor-pointer font-bold">
+              <span class="material-symbols-outlined text-[18px]">share</span>
+              Public Link
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Edit / Read Details -->
+      @if (profileEditMode()) {
+      <!-- Edit Profile Mode -->
+      <div class="bg-white border border-outline-variant p-lg rounded-xl shadow-sm flex flex-col gap-md mb-lg">
+        <h3 class="font-bold text-headline-md text-primary border-b border-slate-100 pb-sm">Update Profile Details</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+          <div class="flex flex-col gap-xs">
+            <label class="font-label-sm text-label-sm text-on-surface-variant font-medium">Faculty Name</label>
+            <input #editName
+              class="border border-slate-200 rounded-lg p-sm text-body-md bg-white focus:ring-1 focus:ring-primary outline-none"
+              type="text" [value]="adminName()" />
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label class="font-label-sm text-label-sm text-on-surface-variant font-medium">Role / Title</label>
+            <input #editRole
+              class="border border-slate-200 rounded-lg p-sm text-body-md bg-white focus:ring-1 focus:ring-primary outline-none"
+              type="text" [value]="adminRole()" />
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label class="font-label-sm text-label-sm text-on-surface-variant font-medium">Campus Location</label>
+            <input #editDept
+              class="border border-slate-200 rounded-lg p-sm text-body-md bg-white focus:ring-1 focus:ring-primary outline-none"
+              type="text" [value]="adminDept()" />
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label class="font-label-sm text-label-sm text-on-surface-variant font-medium">Extension Number</label>
+            <input #editPhone
+              class="border border-slate-200 rounded-lg p-sm text-body-md bg-white focus:ring-1 focus:ring-primary outline-none"
+              type="text" [value]="adminPhone()" />
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label class="font-label-sm text-label-sm text-on-surface-variant font-medium">Official Email</label>
+          <input #editEmail
+            class="border border-slate-200 rounded-lg p-sm text-body-md bg-white focus:ring-1 focus:ring-primary outline-none"
+            type="email" [value]="adminEmail()" />
+        </div>
+
+        <div class="flex justify-end gap-md mt-sm border-t border-slate-100 pt-md">
+          <button (click)="toggleProfileEdit()"
+            class="px-md py-sm border border-outline rounded-lg text-label-sm text-secondary font-semibold hover:bg-slate-50 transition-colors cursor-pointer">
+            Cancel
+          </button>
+          <button
+            (click)="saveProfile(editName.value, editEmail.value, editRole.value, editPhone.value, editDept.value)"
+            class="px-lg py-sm bg-primary text-on-primary rounded-lg text-label-sm font-bold shadow-sm hover:brightness-110 transition-colors cursor-pointer">
+            Save Profile Updates
+          </button>
+        </div>
+      </div>
+      }
+
+      <!-- Main Grid Layout -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-lg">
+        <!-- Left Column: Account & Classes -->
+        <div class="md:col-span-8 flex flex-col gap-lg">
+          <!-- Account Settings Card -->
+          <section class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+            <div
+              class="px-lg py-md border-b border-surface-container flex justify-between items-center bg-surface-bright">
+              <h3 class="font-headline-md text-headline-md text-primary flex items-center gap-sm font-bold">
+                <span class="material-symbols-outlined">manage_accounts</span>
+                Account Settings
+              </h3>
+              <button (click)="toggleProfileEdit()"
+                class="text-primary font-label-sm text-label-sm hover:underline cursor-pointer font-semibold">Update
+                Security</button>
+            </div>
+            <div class="p-lg grid grid-cols-1 sm:grid-cols-2 gap-xl text-left">
+              <div class="space-y-xs">
+                <label
+                  class="block font-label-sm text-label-sm text-secondary uppercase tracking-wider font-bold">Official
+                  Email</label>
+                <p class="font-body-md text-body-md text-on-surface font-semibold truncate">{{ adminEmail() }}</p>
+              </div>
+              <div class="space-y-xs">
+                <label
+                  class="block font-label-sm text-label-sm text-secondary uppercase tracking-wider font-bold">Employee
+                  ID</label>
+                <p class="font-body-md text-body-md text-on-surface font-semibold">{{ employeeId() }}</p>
+              </div>
+              <div class="space-y-xs">
+                <label class="block font-label-sm text-label-sm text-secondary uppercase tracking-wider font-bold">Login
+                  Username</label>
+                <p class="font-body-md text-body-md text-on-surface font-semibold">{{ username() }}</p>
+              </div>
+              <div class="space-y-xs">
+                <label class="block font-label-sm text-label-sm text-secondary uppercase tracking-wider font-bold">Last
+                  Password Reset</label>
+                <p class="font-body-md text-body-md text-on-surface">{{ lastPasswordReset() || 'Not available' }}</p>
+              </div>
+              <div class="space-y-xs">
+                <label
+                  class="block font-label-sm text-label-sm text-secondary uppercase tracking-wider font-bold">Two-Factor</label>
+                <p class="font-body-md text-body-md text-on-surface">{{ twoFactorEnabled() ? 'Enabled' : 'Disabled' }}
+                </p>
+              </div>
+              <div class="space-y-xs">
+                <label class="block font-label-sm text-label-sm text-secondary uppercase tracking-wider font-bold">Last
+                  Login</label>
+                <p class="font-body-md text-body-md text-on-surface">{{ lastLogin() || 'Not available' }}</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Assigned Classes Card -->
+          <section class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+            <div
+              class="px-lg py-md border-b border-surface-container flex justify-between items-center bg-surface-bright">
+              <h3 class="font-headline-md text-headline-md text-primary flex items-center gap-sm font-bold">
+                <span class="material-symbols-outlined">menu_book</span>
+                Assigned Classes
+              </h3>
+              <span
+                class="px-sm py-xs bg-secondary-container text-on-secondary-container font-label-sm text-label-sm rounded-lg font-bold">Fall
+                2024 Semester</span>
+            </div>
+            <div class="p-lg grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <div
+                class="p-md border border-outline-variant rounded-lg hover:border-primary transition-all group cursor-pointer hover:-translate-y-[2px] hover:shadow-sm">
+                <div class="flex justify-between items-start mb-sm">
+                  <h4 class="font-body-lg text-body-lg font-bold text-on-surface">Advanced Calculus</h4>
+                  <span
+                    class="material-symbols-outlined text-secondary group-hover:text-primary text-[18px]">arrow_forward_ios</span>
+                </div>
+                <div class="flex items-center gap-md mb-md">
+                  <span class="flex items-center gap-xs font-label-sm text-label-sm text-secondary">
+                    <span class="material-symbols-outlined text-[16px]">groups</span>
+                    28 Students
+                  </span>
+                  <span class="flex items-center gap-xs font-label-sm text-label-sm text-secondary">
+                    <span class="material-symbols-outlined text-[16px]">schedule</span>
+                    08:30 AM
+                  </span>
+                </div>
+                <div class="flex gap-xs">
+                  <span
+                    class="px-sm py-1 bg-surface-container rounded-full text-secondary font-label-sm text-label-sm font-semibold">Room
+                    302</span>
+                  <span
+                    class="px-sm py-1 bg-surface-container rounded-full text-secondary font-label-sm text-label-sm font-semibold">Daily</span>
+                </div>
+              </div>
+
+              <div
+                class="p-md border border-outline-variant rounded-lg hover:border-primary transition-all group cursor-pointer hover:-translate-y-[2px] hover:shadow-sm">
+                <div class="flex justify-between items-start mb-sm">
+                  <h4 class="font-body-lg text-body-lg font-bold text-on-surface">Linear Algebra</h4>
+                  <span
+                    class="material-symbols-outlined text-secondary group-hover:text-primary text-[18px]">arrow_forward_ios</span>
+                </div>
+                <div class="flex items-center gap-md mb-md">
+                  <span class="flex items-center gap-xs font-label-sm text-label-sm text-secondary">
+                    <span class="material-symbols-outlined text-[16px]">groups</span>
+                    22 Students
+                  </span>
+                  <span class="flex items-center gap-xs font-label-sm text-label-sm text-secondary">
+                    <span class="material-symbols-outlined text-[16px]">schedule</span>
+                    10:45 AM
+                  </span>
+                </div>
+                <div class="flex gap-xs">
+                  <span
+                    class="px-sm py-1 bg-surface-container rounded-full text-secondary font-label-sm text-label-sm font-semibold">Lab
+                    12</span>
+                  <span
+                    class="px-sm py-1 bg-surface-container rounded-full text-secondary font-label-sm text-label-sm font-semibold">MWF</span>
+                </div>
+              </div>
+
+              <div
+                class="p-md border border-outline-variant rounded-lg hover:border-primary transition-all group cursor-pointer hover:-translate-y-[2px] hover:shadow-sm">
+                <div class="flex justify-between items-start mb-sm">
+                  <h4 class="font-body-lg text-body-lg font-bold text-on-surface">Applied Statistics</h4>
+                  <span
+                    class="material-symbols-outlined text-secondary group-hover:text-primary text-[18px]">arrow_forward_ios</span>
+                </div>
+                <div class="flex items-center gap-md mb-md">
+                  <span class="flex items-center gap-xs font-label-sm text-label-sm text-secondary">
+                    <span class="material-symbols-outlined text-[16px]">groups</span>
+                    31 Students
+                  </span>
+                  <span class="flex items-center gap-xs font-label-sm text-label-sm text-secondary">
+                    <span class="material-symbols-outlined text-[16px]">schedule</span>
+                    02:15 PM
+                  </span>
+                </div>
+                <div class="flex gap-xs">
+                  <span
+                    class="px-sm py-1 bg-surface-container rounded-full text-secondary font-label-sm text-label-sm font-semibold">Room
+                    205</span>
+                  <span
+                    class="px-sm py-1 bg-surface-container rounded-full text-secondary font-label-sm text-label-sm font-semibold">TTh</span>
+                </div>
+              </div>
+
+              <div
+                class="flex items-center justify-center border-2 border-dashed border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors cursor-pointer p-md group">
+                <div class="text-center">
+                  <span
+                    class="material-symbols-outlined text-outline mb-xs group-hover:text-primary transition-colors">add_circle</span>
+                  <p
+                    class="font-label-sm text-label-sm text-secondary font-bold group-hover:text-primary transition-colors">
+                    Request New Class</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Contact & Preferences -->
+        <div class="md:col-span-4 flex flex-col gap-lg">
+          <!-- School Contact Info Card -->
+          <section class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+            <div class="px-lg py-md border-b border-surface-container bg-surface-bright">
+              <h3 class="font-headline-md text-headline-md text-primary flex items-center gap-sm font-bold">
+                <span class="material-symbols-outlined">corporate_fare</span>
+                Contact Details
+              </h3>
+            </div>
+            <div class="p-lg space-y-lg">
+              <div class="flex items-start gap-md">
+                <div class="p-2 bg-surface-container rounded-lg text-primary shadow-sm shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">location_on</span>
+                </div>
+                <div>
+                  <label
+                    class="block font-label-sm text-label-sm text-secondary uppercase tracking-tighter font-bold">Campus
+                    Location</label>
+                  <p class="font-body-md text-body-md font-semibold mt-xs text-on-surface" [innerHTML]="adminDept()">
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start gap-md">
+                <div class="p-2 bg-surface-container rounded-lg text-primary shadow-sm shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">call</span>
+                </div>
+                <div>
+                  <label
+                    class="block font-label-sm text-label-sm text-secondary uppercase tracking-tighter font-bold">Extension
+                    Number</label>
+                  <p class="font-body-md text-body-md font-semibold mt-xs text-on-surface">{{ adminPhone() }}</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-md">
+                <div class="p-2 bg-surface-container rounded-lg text-primary shadow-sm shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">emergency</span>
+                </div>
+                <div>
+                  <label
+                    class="block font-label-sm text-label-sm text-secondary uppercase tracking-tighter font-bold">Emergency
+                    Contact</label>
+                  <p class="font-body-md text-body-md font-semibold mt-xs text-on-surface">Registered (Primary)</p>
+                  <button class="text-xs text-primary font-bold mt-1 cursor-pointer hover:underline">View
+                    Detail</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Notification Preferences Card -->
+          <section class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+            <div class="px-lg py-md border-b border-surface-container bg-surface-bright">
+              <h3 class="font-headline-md text-headline-md text-primary flex items-center gap-sm font-bold">
+                <span class="material-symbols-outlined">notifications_active</span>
+                Notifications
+              </h3>
+            </div>
+            <div class="p-lg space-y-md">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="font-body-md text-body-md font-semibold text-on-surface">Email Alerts</p>
+                  <p class="font-label-sm text-label-sm text-secondary">Student submissions</p>
+                </div>
+                <div class="relative inline-flex items-center cursor-pointer select-none">
+                  <input [checked]="emailAlerts()" (change)="toggleEmailAlerts()" class="sr-only peer"
+                    type="checkbox" />
+                  <div
+                    class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary">
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="font-body-md text-body-md font-semibold text-on-surface">System Messages</p>
+                  <p class="font-label-sm text-label-sm text-secondary">Admin announcements</p>
+                </div>
+                <div class="relative inline-flex items-center cursor-pointer select-none">
+                  <input [checked]="systemMessages()" (change)="toggleSystemMessages()" class="sr-only peer"
+                    type="checkbox" />
+                  <div
+                    class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary">
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="font-body-md text-body-md font-semibold text-on-surface">Weekly Summary</p>
+                  <p class="font-label-sm text-label-sm text-secondary">Attendance reports</p>
+                </div>
+                <div class="relative inline-flex items-center cursor-pointer select-none">
+                  <input [checked]="weeklySummary()" (change)="toggleWeeklySummary()" class="sr-only peer"
+                    type="checkbox" />
+                  <div
+                    class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary">
+                  </div>
+                </div>
+              </div>
+              <button
+                class="w-full mt-lg py-sm border border-outline rounded-lg font-label-sm text-label-sm text-secondary hover:bg-surface-container transition-colors cursor-pointer font-semibold">
+                Configure All Channels
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Status Activity Footer -->
+      <div class="mt-xl grid grid-cols-1 md:grid-cols-3 gap-md">
+        <div class="bg-surface-container-low p-md rounded-xl border border-outline-variant flex items-center gap-md">
+          <div class="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.5)]"></div>
+          <p class="font-label-sm text-label-sm text-on-surface font-semibold">Currently Active • Session ends in 42m
+          </p>
+        </div>
+        <div class="bg-surface-container-low p-md rounded-xl border border-outline-variant flex items-center gap-md">
+          <span class="material-symbols-outlined text-secondary text-[20px]">history</span>
+          <p class="font-label-sm text-label-sm text-secondary font-semibold">Last Login: Today, 08:12 AM from Campus
+            WiFi</p>
+        </div>
+        <div class="bg-surface-container-low p-md rounded-xl border border-outline-variant flex items-center gap-md">
+          <span class="material-symbols-outlined text-secondary text-[20px]">shield_lock</span>
+          <p class="font-label-sm text-label-sm text-secondary font-semibold">Two-factor authentication enabled</p>
+        </div>
+      </div>
+
+    </div>
+  </main>

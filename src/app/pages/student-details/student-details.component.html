@@ -1,0 +1,214 @@
+  <!-- Page Canvas -->
+  <main class="mt-16 p-gutter flex-1 flex flex-col gap-lg">
+    <!-- Breadcrumbs -->
+    <div class="page-content w-full flex items-center gap-2 mb-md text-secondary font-label-sm text-label-sm">
+      <a routerLink="/student-registry" class="hover:underline hover:text-primary">Student Registry</a>
+      <span class="material-symbols-outlined text-sm">chevron_right</span>
+      <span class="text-primary font-semibold">{{ student()?.name || 'Loading...' }}</span>
+    </div>
+
+    @if (isLoading()) {
+      <div class="page-content w-full bg-white border border-outline-variant rounded-xl p-xl flex items-center justify-center text-secondary shadow-sm">
+        <div class="flex flex-col items-center gap-sm">
+          <span class="material-symbols-outlined animate-spin text-3xl text-primary">sync</span>
+          <span class="font-body-md text-sm">Loading student details...</span>
+        </div>
+      </div>
+    } @else if (error()) {
+      <div class="page-content w-full bg-white border border-outline-variant rounded-xl p-xl text-center text-red-700 shadow-sm">
+        <p class="font-body-md text-sm mb-md">{{ error() }}</p>
+        <button routerLink="/student-registry" class="px-md py-2 bg-primary text-on-primary rounded-lg font-label-sm text-label-sm cursor-pointer hover:opacity-95">
+          Back to Registry
+        </button>
+      </div>
+    } @else if (student()) {
+      <!-- Profile Header -->
+      <div class="page-content w-full bg-white border border-outline-variant rounded-xl p-lg flex flex-col md:flex-row md:items-center justify-between gap-lg shadow-sm">
+        <div class="flex items-center gap-lg">
+          <div class="relative">
+            <div class="w-24 h-24 rounded-full border-4 border-surface overflow-hidden shadow-sm flex items-center justify-center bg-primary-container text-on-primary text-2xl font-black">
+              @if (student()?.profileImage) {
+                <img class="w-full h-full object-cover" [alt]="student()?.name" [src]="student()?.profileImage">
+              } @else {
+                {{ getInitials(student()?.name || '') }}
+              }
+            </div>
+            <div class="absolute bottom-1 right-1 w-6 h-6 bg-green-500 border-2 border-white rounded-full"></div>
+          </div>
+          <div>
+            <h1 class="font-display-lg text-2xl lg:text-3xl text-primary mb-xs font-bold leading-tight">{{ student()?.name }}</h1>
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="px-3 py-1 rounded-full font-label-sm text-[10px] font-bold uppercase tracking-wider"
+                [class]="getStatusClass(student()!.status)">
+                {{ getStatusText(student()!.status) }}
+              </span>
+              <span class="text-secondary font-label-sm text-label-sm flex items-center gap-xs">
+                <span class="material-symbols-outlined text-sm">id_card</span>
+                ID: #{{ student()?.studentId }}
+              </span>
+              <span class="text-secondary font-label-sm text-label-sm flex items-center gap-xs">
+                <span class="material-symbols-outlined text-sm">calendar_month</span>
+                Joined {{ student()?.joinDate }}
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-sm">
+          <button class="flex items-center gap-sm px-4 py-2 bg-white border border-outline text-secondary rounded-lg font-label-sm text-label-sm hover:bg-surface-container transition-all cursor-pointer">
+            <span class="material-symbols-outlined text-lg">edit</span>
+            Edit Profile
+          </button>
+          <button class="flex items-center gap-sm px-4 py-2 bg-white border border-outline text-secondary rounded-lg font-label-sm text-label-sm hover:bg-surface-container transition-all cursor-pointer">
+            <span class="material-symbols-outlined text-lg">description</span>
+            Generate Transcript
+          </button>
+          <button class="flex items-center gap-sm px-4 py-2 bg-primary text-on-primary rounded-lg font-label-sm text-label-sm hover:opacity-90 active:scale-95 transition-all shadow-sm cursor-pointer">
+            <span class="material-symbols-outlined text-lg">mail</span>
+            Contact Parent
+          </button>
+        </div>
+      </div>
+
+      <!-- Bento Grid Content -->
+      <div class="grid grid-cols-12 gap-lg page-content w-full">
+        <!-- Personal Info -->
+        <section class="col-span-12 lg:col-span-4 bg-white border border-outline-variant p-lg rounded-xl flex flex-col gap-md shadow-sm">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-sm">
+            <h3 class="font-headline-md text-headline-md text-primary font-bold">Personal Information</h3>
+            <span class="material-symbols-outlined text-secondary">info</span>
+          </div>
+          <div class="grid grid-cols-1 gap-md">
+            <div>
+              <p class="text-secondary font-label-sm text-label-sm uppercase tracking-wider">Date of Birth</p>
+              <p class="text-primary font-body-lg text-body-lg font-semibold">{{ student()?.personalInformation?.dateOfBirth }}</p>
+            </div>
+            <div>
+              <p class="text-secondary font-label-sm text-label-sm uppercase tracking-wider">Gender</p>
+              <p class="text-primary font-body-lg text-body-lg font-semibold">{{ student()?.personalInformation?.gender }}</p>
+            </div>
+            <div>
+              <p class="text-secondary font-label-sm text-label-sm uppercase tracking-wider">Address</p>
+              <p class="text-primary font-body-md text-sm font-semibold leading-relaxed whitespace-pre-line">{{ student()?.personalInformation?.address }}</p>
+            </div>
+            @if (student()?.personalInformation?.medicalNotes) {
+              <div>
+                <p class="text-secondary font-label-sm text-label-sm uppercase tracking-wider">Medical Notes</p>
+                <p class="text-secondary font-body-md text-sm italic bg-surface-container-low p-sm rounded-lg border-l-4 border-primary">
+                  {{ student()?.personalInformation?.medicalNotes }}
+                </p>
+              </div>
+            }
+          </div>
+        </section>
+
+        <!-- Academic Standing -->
+        <section class="col-span-12 lg:col-span-8 bg-white border border-outline-variant p-lg rounded-xl flex flex-col shadow-sm">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-sm mb-lg">
+            <h3 class="font-headline-md text-headline-md text-primary font-bold">Academic Standing</h3>
+            <span class="px-2 py-0.5 bg-secondary-container text-on-secondary-container rounded-lg font-label-sm text-label-sm">
+              {{ student()?.academicStanding?.academicYear }}
+            </span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-lg mb-xl">
+            <div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant flex flex-col items-center justify-center text-center">
+              <p class="text-secondary font-label-sm text-label-sm uppercase mb-xs">Current Grade</p>
+              <p class="text-4xl font-black text-primary font-bold">{{ student()?.academicStanding?.currentGrade }}</p>
+              <p class="text-secondary font-label-sm text-label-sm mt-xs">Sophomore Year</p>
+            </div>
+            <div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant flex flex-col items-center justify-center text-center">
+              <p class="text-secondary font-label-sm text-label-sm uppercase mb-xs">Cumulative GPA</p>
+              <p class="text-4xl font-black text-primary font-bold">{{ calculateGPA(student()?.academicStanding?.subjectPerformance || []) }}</p>
+              <div class="flex items-center gap-xs text-green-600 font-label-sm text-label-sm mt-xs">
+                <span class="material-symbols-outlined text-sm">trending_up</span>
+                Good Standing
+              </div>
+            </div>
+            <div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant flex flex-col items-center justify-center text-center">
+              <p class="text-secondary font-label-sm text-label-sm uppercase mb-xs">Attendance Rate</p>
+              <p class="text-4xl font-black text-primary font-bold">98.4%</p>
+              <p class="text-secondary font-label-sm text-label-sm mt-xs">3 Days Absent</p>
+            </div>
+          </div>
+          <div>
+            <h4 class="text-secondary font-label-sm text-label-sm uppercase mb-md tracking-wider">Subject Performance</h4>
+            <div class="space-y-md">
+              @for (subj of student()?.academicStanding?.subjectPerformance; track subj.subject) {
+                <div class="flex items-center justify-between">
+                  <span class="text-primary font-body-md text-sm font-semibold w-28 truncate">{{ subj.subject }}</span>
+                  <div class="flex-1 mx-md h-2 bg-surface-container rounded-full overflow-hidden">
+                    <div class="h-full bg-primary rounded-full" [style.width.%]="subj.percentage"></div>
+                  </div>
+                  <div class="flex items-center gap-sm">
+                    <span class="text-secondary font-tabular-nums text-sm">{{ subj.percentage }}%</span>
+                    <span class="font-bold text-primary text-body-md w-6 text-right">{{ getLetterGrade(subj.percentage) }}</span>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </section>
+
+        <!-- Parent/Guardian Contact -->
+        <section class="col-span-12 lg:col-span-4 bg-white border border-outline-variant p-lg rounded-xl flex flex-col shadow-sm">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-sm mb-lg">
+            <h3 class="font-headline-md text-headline-md text-primary font-bold">Parental Contact</h3>
+            <span class="material-symbols-outlined text-secondary">group</span>
+          </div>
+          <div class="flex items-center gap-md mb-lg">
+            <div class="w-12 h-12 rounded-full overflow-hidden bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed font-black text-lg">
+              @if (student()?.parentalContact?.profileImage) {
+                <img class="w-full h-full object-cover" [alt]="student()?.parentalContact?.guardianName" [src]="student()?.parentalContact?.profileImage">
+              } @else {
+                {{ getInitials(student()?.parentalContact?.guardianName || '') }}
+              }
+            </div>
+            <div>
+              <p class="text-primary font-body-lg text-body-lg font-bold leading-tight">{{ student()?.parentalContact?.guardianName }}</p>
+              <p class="text-secondary font-label-sm text-label-sm">{{ student()?.parentalContact?.relationship }}</p>
+            </div>
+          </div>
+          <div class="space-y-md flex-1">
+            <div class="flex items-center gap-md">
+              <div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-lg">call</span>
+              </div>
+              <span class="text-primary font-body-md text-sm font-medium">{{ student()?.parentalContact?.phoneNumber }}</span>
+            </div>
+            <div class="flex items-center gap-md">
+              <div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-lg">mail</span>
+              </div>
+              <span class="text-primary font-body-md text-sm font-medium truncate">{{ student()?.parentalContact?.email }}</span>
+            </div>
+          </div>
+          <button class="w-full mt-lg py-2 border border-primary text-primary font-bold rounded-lg hover:bg-primary-fixed transition-colors active:scale-95 font-label-sm text-label-sm uppercase cursor-pointer">
+            View Secondary Guardian
+          </button>
+        </section>
+
+        <!-- Enrollment History Timeline -->
+        <section class="col-span-12 lg:col-span-8 bg-white border border-outline-variant p-lg rounded-xl flex flex-col shadow-sm">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-sm mb-lg">
+            <h3 class="font-headline-md text-headline-md text-primary font-bold">Enrollment History</h3>
+            <span class="material-symbols-outlined text-secondary">history</span>
+          </div>
+          <div class="relative pl-lg border-l-2 border-outline-variant space-y-xl ml-sm py-xs">
+            @for (history of student()?.enrollmentHistory; track history.grade; let i = $index) {
+              <div class="relative">
+                <div class="absolute -left-[30px] top-1 w-4 h-4 rounded-full ring-4 ring-white shadow-sm"
+                  [class.bg-primary]="i === 0" [class.bg-outline]="i !== 0"></div>
+                <div>
+                  <p class="text-primary font-body-lg text-body-lg font-bold">{{ history.grade }}</p>
+                  <p class="text-secondary font-label-sm text-label-sm uppercase tracking-wider">{{ history.dateRange }}</p>
+                  <p class="text-secondary font-body-md text-sm mt-sm leading-relaxed">{{ history.status }}</p>
+                  @if (history.notes) {
+                    <p class="text-secondary font-body-md text-xs mt-xs italic">{{ history.notes }}</p>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </section>
+      </div>
+    }
+  </main>

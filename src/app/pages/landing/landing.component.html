@@ -1,0 +1,226 @@
+  <!-- Page Canvas -->
+  <main class="mt-16 page-shell flex-1">
+    <div class="page-content text-left flex flex-col gap-xl">
+
+      <!-- Hero Section -->
+      <section class="relative bg-white border border-outline-variant rounded-2xl overflow-hidden shadow-sm p-lg">
+        <div
+          class="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:24px_24px] opacity-70">
+        </div>
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-lg items-center">
+          <!-- Left side -->
+          <div class="lg:col-span-8 flex flex-col items-start gap-md">
+            <span
+              class="inline-flex items-center gap-xs px-sm py-1 bg-secondary-container text-on-secondary-container rounded-full text-label-sm font-bold shadow-sm">
+              <span class="material-symbols-outlined text-[16px] text-primary">verified_user</span>
+              STITCH ACCREDITED PORTAL
+            </span>
+            <h2 class="font-bold text-2xl lg:text-3xl text-primary tracking-tight leading-tight">
+              St. Academic High Admin Portal
+            </h2>
+            <p class="font-body-md text-body-md text-secondary max-w-[580px] leading-relaxed">
+              Unified administration center built on the quiet, steady aesthetics of the <strong>Academic
+                Precision</strong> design system. Focuses on data density, clean spacing hierarchies, and secure
+              transactions.
+            </p>
+            <div class="flex gap-md mt-sm">
+              <a routerLink="/login"
+                class="px-lg py-sm bg-primary text-on-primary rounded-xl font-bold text-label-sm shadow-sm hover:brightness-110 active:scale-[0.98] transition-all flex items-center gap-sm">
+                Staff Login Gate
+                <span class="material-symbols-outlined text-[16px]">login</span>
+              </a>
+              <a routerLink="/registration"
+                class="px-lg py-sm bg-white border border-outline rounded-xl font-bold text-label-sm text-secondary hover:bg-surface-container-low transition-all">
+                New Registration
+              </a>
+            </div>
+          </div>
+          <!-- Right side -->
+          <div
+            class="lg:col-span-4 relative h-48 w-full rounded-xl overflow-hidden border border-outline-variant shadow-sm group hidden lg:block">
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent z-10"></div>
+            <img class="absolute inset-0 w-full h-full object-cover" alt="Campus View"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_A5TUQ2mSUeMxX1k2_HTRX5UBwtlfw4lW8d_EdLwr1pb0FtPBPTDquOsVrDOj0m6oFllMzovR6Soi7Uz7DhotbQOSo6t_cdVBHJSKL-7vppN7ALcyrh6IMejDJk_ci_NxM-lvmtaiqJZ8Yu6PaSSLby3lGGJMFaxZ-IFFkmMFCNRqyD7HczP1-HfmpLqdtUFpI6mWIddWblS01D5cLrtkhdCjUHWLWOxOApLU_7nW8ZGZultCkS3Gfw3hRlLsZQ5DGGD8dMt88rY" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Portal Pages Bento Cards -->
+      <section class="space-y-md">
+        <h3 class="font-bold text-headline-md text-primary">Authorized Workspace Areas</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+          <!-- Card 1: Staff Portal -->
+          <div
+            class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col justify-between group">
+            <div class="p-lg">
+              <div class="flex justify-between items-start">
+                <span
+                  class="bg-[#faf8ff] text-primary border border-outline-variant px-sm py-[2px] rounded text-[10px] font-bold uppercase tracking-wider">Authentication</span>
+                <span
+                  class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[24px]">vpn_key</span>
+              </div>
+              <h4 class="font-bold text-body-lg text-primary mt-md">Staff Portal Gateway</h4>
+              <p class="text-body-md text-secondary mt-xs leading-relaxed">
+                Authorized credentials access for school administrators and instructors.
+              </p>
+            </div>
+            <div
+              class="px-lg py-sm bg-surface-container-low border-t border-slate-100 flex justify-between items-center group-hover:bg-[#faf8ff] transition-colors">
+              <span class="text-label-sm font-semibold text-secondary">Route: /login</span>
+              <a routerLink="/login"
+                class="bg-[#1e3a8a] text-on-primary px-md py-[6px] rounded-lg text-label-sm font-bold shadow-sm hover:brightness-110 active:scale-[0.98] transition-all flex items-center gap-xs">
+                Open Page
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </a>
+            </div>
+          </div><!-- Card 2: Student Enrollment -->
+          <div
+            class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col justify-between group">
+            <div class="p-lg">
+              <div class="flex justify-between items-start">
+                <span
+                  class="bg-[#faf8ff] text-primary border border-outline-variant px-sm py-[2px] rounded text-[10px] font-bold uppercase tracking-wider">Registration</span>
+                <span
+                  class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[24px]">assignment</span>
+              </div>
+              <h4 class="font-bold text-body-lg text-primary mt-md">New Student Enrollment</h4>
+              <p class="text-body-md text-secondary mt-xs leading-relaxed">
+                Complete and submit official student enrollment details.
+              </p>
+            </div>
+            <div
+              class="px-lg py-sm bg-surface-container-low border-t border-slate-100 flex justify-between items-center group-hover:bg-[#faf8ff] transition-colors">
+              <span class="text-label-sm font-semibold text-secondary">Route: /registration</span>
+              <a routerLink="/registration"
+                class="bg-[#1e3a8a] text-on-primary px-md py-[6px] rounded-lg text-label-sm font-bold shadow-sm hover:brightness-110 active:scale-[0.98] transition-all flex items-center gap-xs">
+                Open Page
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 3: Faculty Onboarding -->
+          <div
+            class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col justify-between group">
+            <div class="p-lg">
+              <div class="flex justify-between items-start">
+                <span
+                  class="bg-[#faf8ff] text-primary border border-outline-variant px-sm py-[2px] rounded text-[10px] font-bold uppercase tracking-wider">Faculty
+                  Setup</span>
+                <span
+                  class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[24px]">person_add</span>
+              </div>
+              <h4 class="font-bold text-body-lg text-primary mt-md">Teacher Onboarding Setup</h4>
+              <p class="text-body-md text-secondary mt-xs leading-relaxed">
+                Register departmental roles and assign classes for new teachers.
+              </p>
+            </div>
+            <div
+              class="px-lg py-sm bg-surface-container-low border-t border-slate-100 flex justify-between items-center group-hover:bg-[#faf8ff] transition-colors">
+              <span class="text-label-sm font-semibold text-secondary">Route: /onboarding</span>
+              <a routerLink="/onboarding"
+                class="bg-[#1e3a8a] text-on-primary px-md py-[6px] rounded-lg text-label-sm font-bold shadow-sm hover:brightness-110 active:scale-[0.98] transition-all flex items-center gap-xs">
+                Open Page
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 4: Registrar Profile -->
+          <div
+            class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col justify-between group">
+            <div class="p-lg">
+              <div class="flex justify-between items-start">
+                <span
+                  class="bg-[#faf8ff] text-primary border border-outline-variant px-sm py-[2px] rounded text-[10px] font-bold uppercase tracking-wider">Admin
+                  Settings</span>
+                <span
+                  class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[24px]">account_circle</span>
+              </div>
+              <h4 class="font-bold text-body-lg text-primary mt-md">Registrar Account Dashboard</h4>
+              <p class="text-body-md text-secondary mt-xs leading-relaxed">
+                Manage credentials and view system activity logs for staff members.
+              </p>
+            </div>
+            <div
+              class="px-lg py-sm bg-surface-container-low border-t border-slate-100 flex justify-between items-center group-hover:bg-[#faf8ff] transition-colors">
+              <span class="text-label-sm font-semibold text-secondary">Route: /profile</span>
+              <a routerLink="/profile"
+                class="bg-[#1e3a8a] text-on-primary px-md py-[6px] rounded-lg text-label-sm font-bold shadow-sm hover:brightness-110 active:scale-[0.98] transition-all flex items-center gap-xs">
+                Open Page
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+          <!-- Card 5: Student Registry -->
+          <div
+            class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col justify-between group">
+            <div class="p-lg">
+              <div class="flex justify-between items-start">
+                <span
+                  class="bg-[#faf8ff] text-primary border border-outline-variant px-sm py-[2px] rounded text-[10px] font-bold uppercase tracking-wider">Registry</span>
+                <span
+                  class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[24px]">groups</span>
+              </div>
+              <h4 class="font-bold text-body-lg text-primary mt-md">Student Registry</h4>
+              <p class="text-body-md text-secondary mt-xs leading-relaxed">
+                View and manage enrolled students across all grades and classes.
+              </p>
+            </div>
+            <div
+              class="px-lg py-sm bg-surface-container-low border-t border-slate-100 flex justify-between items-center group-hover:bg-[#faf8ff] transition-colors">
+              <span class="text-label-sm font-semibold text-secondary">Route: /student-registry</span>
+              <a routerLink="/student-registry"
+                class="bg-[#1e3a8a] text-on-primary px-md py-[6px] rounded-lg text-label-sm font-bold shadow-sm hover:brightness-110 active:scale-[0.98] transition-all flex items-center gap-xs">
+                Open Page
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Design Tokens Spec Board -->
+      <section class="bg-white border border-outline-variant rounded-2xl p-lg shadow-sm">
+        <h3 class="font-bold text-headline-md text-primary mb-md">Academic Precision Design Tokens</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+          <!-- Swatches -->
+          <div
+            class="bg-[#faf8ff] border border-outline-variant p-md rounded-xl text-xs font-semibold flex flex-col gap-sm">
+            <p class="text-primary font-bold uppercase tracking-wider border-b border-slate-200 pb-xs">Color Tokens</p>
+            <div class="flex items-center gap-md">
+              <span class="w-6 h-6 rounded bg-[#00236f] shadow-sm inline-block"></span>
+              <div>Primary Navy: #00236f</div>
+            </div>
+            <div class="flex items-center gap-md">
+              <span class="w-6 h-6 rounded bg-[#1e3a8a] shadow-sm inline-block"></span>
+              <div>Primary Container: #1e3a8a</div>
+            </div>
+            <div class="flex items-center gap-md">
+              <span class="w-6 h-6 rounded bg-[#505f76] shadow-sm inline-block"></span>
+              <div>Secondary Slate: #505f76</div>
+            </div>
+          </div>
+          <!-- Type -->
+          <div
+            class="bg-[#faf8ff] border border-outline-variant p-md rounded-xl text-xs font-semibold flex flex-col gap-sm">
+            <p class="text-primary font-bold uppercase tracking-wider border-b border-slate-200 pb-xs">Typography Rhythm
+            </p>
+            <div>Display LG: 32px / Bold</div>
+            <div>Headline MD: 20px / Semi-Bold</div>
+            <div>Body MD: 14px / Regular</div>
+          </div>
+          <!-- Spacing -->
+          <div
+            class="bg-[#faf8ff] border border-outline-variant p-md rounded-xl text-xs font-semibold flex flex-col gap-sm">
+            <p class="text-primary font-bold uppercase tracking-wider border-b border-slate-200 pb-xs">Spacing & Radii
+            </p>
+            <div>Radius Default: 4px</div>
+            <div>Radius Large: 8px</div>
+            <div>Base Grid Unit: 4px</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>

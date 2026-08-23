@@ -1,0 +1,1078 @@
+openapi: 3.0.0
+info:
+  title: St. Academic School Management System API
+  description: |
+    REST API specification for the St. Academic School Management & Enrollment Portal (EduAdmin).
+    Provides endpoints supporting Authentication, Student Registration, Faculty Onboarding, 
+    Profile Management, Notifications, and Search features.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Local development server
+  - url: https://api.st-academic.edu/v1
+    description: Production server
+
+paths:
+  /auth/login:
+    post:
+      summary: Authenticate a staff member
+      description: Validates login credentials and returns a JWT token.
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - staffId
+                - password
+              properties:
+                staffId:
+                  type: string
+                  description: Login username or official staff ID (e.g. EDU-2024-0082 or erodriguez_staff).
+                  example: erodriguez_staff
+                password:
+                  type: string
+                  format: password
+                  description: Account password.
+                  example: securePassword123
+                rememberMe:
+                  type: boolean
+                  description: Extend session duration.
+                  example: true
+      responses:
+        '200':
+          description: Successful authentication
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                    description: JWT Bearer access token.
+                    example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+                  expiresIn:
+                    type: integer
+                    description: Token validity duration in seconds.
+                    example: 86400
+                  user:
+                    $ref: '#/components/schemas/UserProfile'
+        '401':
+          description: Invalid staff ID or password
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /auth/logout:
+    post:
+      summary: Invalidate the current session
+      description: Logs out the user and invalidates the provided access token.
+      tags:
+        - Authentication
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successfully logged out
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Logged out successfully
+        '401':
+          description: Unauthorized / Missing token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /admissions/register:
+    post:
+      summary: Enroll a new student
+      description: Creates a new student registration application for review.
+      tags:
+        - Admissions & Registration
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentRegistrationRequest'
+      responses:
+        '201':
+          description: Student registration submitted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  registrationId:
+                    type: string
+                    format: uuid
+                    example: d9b08f88-466a-4d76-bc34-31ee69857d4a
+                  status:
+                    type: string
+                    description: Registration approval status.
+                    enum: [Pending Review, Approved, Rejected]
+                    example: Pending Review
+                  registrationDate:
+                    type: string
+                    format: date-time
+                    example: "2026-06-28T13:32:16Z"
+                  studentId:
+                    type: string
+                    description: Generated student ID, if auto-admitted.
+                    example: STU-2026-1049
+        '400':
+          description: Invalid form inputs
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /faculty/onboard:
+    post:
+      summary: Onboard a new faculty member
+      description: Creates a new faculty registration and assigns department roles.
+      tags:
+        - Faculty & Onboarding
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FacultyOnboardingRequest'
+      responses:
+        '201':
+          description: Faculty member onboarded successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  staffId:
+                    type: string
+                    description: Generated official employee ID.
+                    example: EDU-2024-0095
+                  onboardingStatus:
+                    type: string
+                    enum: [Pending, Active, Suspended]
+                    example: Active
+                  onboardedAt:
+                    type: string
+                    format: date-time
+                    example: "2026-06-28T13:32:16Z"
+        '400':
+          description: Invalid input validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /profile:
+    get:
+      summary: Retrieve the current staff profile details
+      description: Returns profile details for the authenticated user (e.g. Dr. Elena Rodriguez).
+      tags:
+        - Profile Management
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Active profile returned successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    put:
+      summary: Update staff profile details
+      description: Updates dynamic fields in the user's profile card.
+      tags:
+        - Profile Management
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProfileUpdateRequest'
+      responses:
+        '200':
+          description: Profile updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+        '400':
+          description: Invalid input details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /profile/classes:
+    get:
+      summary: Get assigned classes
+      description: Retrieves the list of classes assigned to the logged-in staff member.
+      tags:
+        - Profile Management
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: List of assigned classes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AssignedClass'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /profile/classes/request:
+    post:
+      summary: Request a new class assignment
+      description: Submits a scheduling/allocation request for a new class.
+      tags:
+        - Profile Management
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - className
+                - room
+                - scheduleDays
+                - scheduleTime
+              properties:
+                className:
+                  type: string
+                  example: Advanced Calculus
+                room:
+                  type: string
+                  example: Room 302
+                scheduleDays:
+                  type: string
+                  description: Frequency/days of scheduling.
+                  example: Daily
+                scheduleTime:
+                  type: string
+                  description: Class start time format.
+                  example: 08:30 AM
+      responses:
+        '201':
+          description: Request submitted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  requestId:
+                    type: string
+                    format: uuid
+                    example: f5e20692-8086-4f90-843e-c6e86fb7bc0a
+                  status:
+                    type: string
+                    example: Pending
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /profile/notifications:
+    get:
+      summary: Retrieve notification preferences
+      description: Gets notification configurations (email, system, weekly summary) for the staff member.
+      tags:
+        - Profile Management
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Current notification preferences
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationSettings'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    put:
+      summary: Update notification preferences
+      description: Sets notification configs (email alerts, system message alerts, weekly summary).
+      tags:
+        - Profile Management
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NotificationSettings'
+      responses:
+        '200':
+          description: Settings updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationSettings'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /search:
+    get:
+      summary: Search dashboard data
+      description: Global search query for students, teachers, and assigned classes.
+      tags:
+        - Search & Navigation
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: q
+          in: query
+          required: true
+          description: Search term query string.
+          schema:
+            type: string
+            minLength: 1
+          example: calculus
+      responses:
+        '200':
+          description: Combined search results
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  students:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        studentId:
+                          type: string
+                          example: STU-2026-1049
+                        studentName:
+                          type: string
+                          example: Timothy Vance
+                        grade:
+                          type: string
+                          example: "11"
+                  teachers:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        employeeId:
+                          type: string
+                          example: EDU-2024-0082
+                        teacherName:
+                          type: string
+                          example: Dr. Elena Rodriguez
+                        department:
+                          type: string
+                          example: STEM Division
+                  classes:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AssignedClass'
+        '400':
+          description: Missing or empty query parameter
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /notifications:
+    get:
+      summary: Fetch recent system notifications
+      description: Returns recent system alerts, messages, and announcements for the user.
+      tags:
+        - Notifications
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: List of notifications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/NotificationItem'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /students:
+    get:
+      summary: Retrieve list of students for the registry
+      description: Returns a paginated, filterable, and searchable list of students.
+      tags:
+        - Student Registry
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          description: Page number for pagination.
+          required: false
+          schema:
+            type: integer
+            default: 1
+            example: 1
+        - name: limit
+          in: query
+          description: Number of records per page.
+          required: false
+          schema:
+            type: integer
+            default: 8
+            example: 8
+        - name: status
+          in: query
+          description: Filter students by enrollment status.
+          required: false
+          schema:
+            type: string
+            enum: [Active, Pending, On Leave, Graduated]
+            example: Active
+        - name: search
+          in: query
+          description: Search term to filter by student name or student ID.
+          required: false
+          schema:
+            type: string
+            example: Alex
+      responses:
+        '200':
+          description: A list of students and pagination metadata
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentRegistryResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /students/{studentId}:
+    get:
+      summary: Retrieve detailed information for a specific student
+      description: Returns comprehensive student details including personal information, academic standing, parental contact, and enrollment history.
+      tags:
+        - Student Registry
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: studentId
+          in: path
+          description: Unique student identification code (e.g., STU-2024-0412)
+          required: true
+          schema:
+            type: string
+            example: STU-2024-0412
+      responses:
+        '200':
+          description: Detailed student information retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentDetails'
+        '400':
+          description: Invalid student ID format
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Student not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Provide JWT Access Token in the format 'Bearer <JWT_TOKEN>'
+
+  schemas:
+    UserProfile:
+      type: object
+      required:
+        - employeeId
+        - username
+        - adminName
+        - adminEmail
+        - adminRole
+        - adminPhone
+        - adminDept
+      properties:
+        employeeId:
+          type: string
+          description: Permanent official identification number.
+          example: EDU-2024-0082
+        username:
+          type: string
+          description: Portal login username.
+          example: erodriguez_staff
+        adminName:
+          type: string
+          description: Full display name.
+          example: Dr. Elena Rodriguez
+        adminEmail:
+          type: string
+          format: email
+          description: Work email address.
+          example: e.rodriguez@academic-high.edu
+        adminRole:
+          type: string
+          description: Title and faculty role description.
+          example: Senior Mathematics Faculty & Department Lead
+        adminPhone:
+          type: string
+          description: Phone extension code.
+          example: "#1145"
+        adminDept:
+          type: string
+          description: Location / office assignment details.
+          example: East Wing, Floor 3 Office E-308
+        lastPasswordReset:
+          type: string
+          description: User-friendly representation of last password edit date.
+          example: Oct 12, 2023
+        twoFactorEnabled:
+          type: boolean
+          example: true
+        lastLogin:
+          type: string
+          format: date-time
+          example: "2026-06-28T08:12:00Z"
+        lastLoginIp:
+          type: string
+          example: "192.168.1.104"
+
+    ProfileUpdateRequest:
+      type: object
+      properties:
+        adminName:
+          type: string
+          example: Dr. Elena Rodriguez
+        adminEmail:
+          type: string
+          format: email
+          example: e.rodriguez@academic-high.edu
+        adminRole:
+          type: string
+          example: Senior Mathematics Faculty & Department Lead
+        adminPhone:
+          type: string
+          example: "#1145"
+        adminDept:
+          type: string
+          example: East Wing, Floor 3 Office E-308
+
+    AssignedClass:
+      type: object
+      required:
+        - classId
+        - className
+        - studentCount
+        - scheduleTime
+        - room
+        - scheduleDays
+      properties:
+        classId:
+          type: string
+          format: uuid
+          example: c9f64db2-df57-41ec-b873-6c70b809a76d
+        className:
+          type: string
+          example: Advanced Calculus
+        studentCount:
+          type: integer
+          description: Total enrolled students.
+          example: 28
+        scheduleTime:
+          type: string
+          description: Daily meeting start time.
+          example: 08:30 AM
+        room:
+          type: string
+          description: Assigned room or lab space.
+          example: Room 302
+        scheduleDays:
+          type: string
+          description: Class schedule days list (e.g. Daily, MWF, TTh).
+          example: Daily
+
+    StudentRegistrationRequest:
+      type: object
+      required:
+        - studentName
+        - studentDob
+        - studentGender
+        - studentGrade
+        - parentName
+        - parentRelation
+        - parentPhone
+        - parentEmail
+      properties:
+        studentName:
+          type: string
+          description: Legal full name of the student.
+          example: John Doe Jr.
+        studentDob:
+          type: string
+          format: date
+          description: Student birthdate.
+          example: "2010-05-14"
+        studentGender:
+          type: string
+          enum: [Male, Female, Non-Binary]
+          example: Male
+        studentGrade:
+          type: string
+          description: Applying for Grade.
+          enum: ["9", "10", "11", "12"]
+          example: "10"
+        parentName:
+          type: string
+          description: Primary guardian legal name.
+          example: John Doe Sr.
+        parentRelation:
+          type: string
+          description: Relation to the student.
+          example: Father
+        parentPhone:
+          type: string
+          description: Guardian contact number.
+          example: "+1 (555) 000-0000"
+        parentEmail:
+          type: string
+          format: email
+          description: Guardian email.
+          example: guardian@email.com
+        prevSchool:
+          type: string
+          description: Last school attended.
+          example: Madison Middle School
+        prevGpa:
+          type: number
+          format: float
+          description: Cumulative GPA.
+          example: 3.85
+        prevYear:
+          type: string
+          description: Last Grade Completed.
+          example: Grade 9
+
+    FacultyOnboardingRequest:
+      type: object
+      required:
+        - teacherName
+        - teacherRole
+        - teacherDept
+        - teacherEmail
+      properties:
+        teacherName:
+          type: string
+          example: Jane Smith
+        teacherRole:
+          type: string
+          description: Highest Qualification.
+          enum: [PhD in Education, Masters in Science, Bachelors in Arts]
+          example: PhD in Education
+        teacherDept:
+          type: string
+          description: Faculty Department.
+          enum: [Humanities & Social Sciences, STEM Division, Fine Arts, Athletics & Physical Education]
+          example: STEM Division
+        teacherEmail:
+          type: string
+          format: email
+          example: j.smith@academic-high.edu
+        contactNumber:
+          type: string
+          example: "+1 (555) 012-3456"
+        professionalBio:
+          type: string
+          example: "Dedicated educator with 10 years of experience focusing on statistics and active learning."
+        photoUrl:
+          type: string
+          description: Profile image URL (if already uploaded).
+          example: "https://example.com/profiles/j_smith.jpg"
+
+    NotificationSettings:
+      type: object
+      required:
+        - emailAlerts
+        - systemMessages
+        - weeklySummary
+      properties:
+        emailAlerts:
+          type: boolean
+          description: Alert on student registration submissions.
+          example: true
+        systemMessages:
+          type: boolean
+          description: Receive system announcements from super admins.
+          example: true
+        weeklySummary:
+          type: boolean
+          description: Email periodic weekly attendance summaries.
+          example: false
+
+    NotificationItem:
+      type: object
+      required:
+        - id
+        - title
+        - message
+        - type
+        - createdAt
+        - read
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 4a2d36fa-6b8c-4f1e-9cfd-128da40eef92
+        title:
+          type: string
+          example: New Student Application
+        message:
+          type: string
+          example: Timothy Vance has submitted a registration request for Grade 11.
+        type:
+          type: string
+          enum: [info, warning, success, error]
+          example: info
+        createdAt:
+          type: string
+          format: date-time
+          example: "2026-06-28T10:00:00Z"
+        read:
+          type: boolean
+          example: false
+
+    ErrorResponse:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+          description: High-level error code.
+          example: INVALID_CREDENTIALS
+        message:
+          type: string
+          description: User-friendly description of the error.
+          example: The provided staff ID or password is incorrect.
+        details:
+          type: array
+          items:
+            type: string
+          description: Specific validation details or stack traces (if in dev mode).
+          example: ["staffId field cannot be empty", "password is too short"]
+
+    StudentRegistryResponse:
+      type: object
+      required:
+        - students
+        - totalStudents
+        - page
+        - pageSize
+        - totalPages
+      properties:
+        students:
+          type: array
+          items:
+            $ref: '#/components/schemas/StudentRecord'
+        totalStudents:
+          type: integer
+          description: Total number of student records matching query filters.
+          example: 152
+        page:
+          type: integer
+          description: Current page number.
+          example: 1
+        pageSize:
+          type: integer
+          description: Number of records per page.
+          example: 8
+        totalPages:
+          type: integer
+          description: Total number of pages.
+          example: 19
+
+    StudentRecord:
+      type: object
+      required:
+        - name
+        - studentId
+        - gradeClass
+        - enrollmentDate
+        - status
+      properties:
+        name:
+          type: string
+          description: Full name of the student.
+          example: Alex Johnson
+        studentId:
+          type: string
+          description: Unique official student identification code.
+          example: STU-2024-0412
+        gradeClass:
+          type: string
+          description: Grade level and class division.
+          example: Grade 11-B
+        enrollmentDate:
+          type: string
+          description: The date when student was enrolled (user-friendly display format).
+          example: Aug 15, 2024
+        status:
+          type: string
+          description: Current enrollment status of the student.
+          enum: [Active, Pending, On Leave, Graduated]
+          example: Active
+
+    StudentDetails:
+      type: object
+      required:
+        - name
+        - studentId
+        - status
+        - joinDate
+        - personalInformation
+        - academicStanding
+        - parentalContact
+        - enrollmentHistory
+      properties:
+        name:
+          type: string
+          description: Full name of the student.
+          example: Alex Johnson
+        studentId:
+          type: string
+          description: Unique official student identification code.
+          example: STU-2024-00042
+        profileImage:
+          type: string
+          format: uri
+          description: URL to student's profile picture.
+          example: "https://example.com/images/students/alex_johnson.jpg"
+        status:
+          type: string
+          description: Current enrollment status.
+          enum: [ENROLLED, PENDING, GRADUATED, ON_LEAVE]
+          example: ENROLLED
+        joinDate:
+          type: string
+          description: Date when student joined the institution (user-friendly format).
+          example: "September 2022"
+        personalInformation:
+          $ref: '#/components/schemas/PersonalInformation'
+        academicStanding:
+          $ref: '#/components/schemas/AcademicStanding'
+        parentalContact:
+          $ref: '#/components/schemas/ParentalContact'
+        enrollmentHistory:
+          type: array
+          description: Historical record of student's grade progression and enrollment.
+          items:
+            $ref: '#/components/schemas/EnrollmentHistoryEntry'
+
+    PersonalInformation:
+      type: object
+      required:
+        - dateOfBirth
+        - gender
+        - address
+      properties:
+        dateOfBirth:
+          type: string
+          format: date
+          description: Student's date of birth.
+          example: "2008-05-14"
+        gender:
+          type: string
+          description: Student's gender.
+          enum: [Male, Female, Other]
+          example: Male
+        address:
+          type: string
+          description: Current residential address.
+          example: "422 Oakwood Avenue, Apartment 123, New York, NY 10012"
+        medicalNotes:
+          type: string
+          description: Medical information relevant to the institution.
+          example: "No known allergies. Up-to-date vaccinations."
+
+    AcademicStanding:
+      type: object
+      required:
+        - currentGrade
+        - academicYear
+        - subjectPerformance
+      properties:
+        currentGrade:
+          type: string
+          description: Student's current grade level.
+          example: "10th"
+        academicYear:
+          type: string
+          description: Current academic year descriptor.
+          example: "Sophomore Year"
+        subjectPerformance:
+          type: array
+          description: Performance metrics across subjects.
+          items:
+            $ref: '#/components/schemas/SubjectPerformance'
+
+    SubjectPerformance:
+      type: object
+      required:
+        - subject
+        - percentage
+      properties:
+        subject:
+          type: string
+          description: Name of the subject or course.
+          example: Mathematics
+        percentage:
+          type: number
+          format: float
+          description: Performance percentage (0-100).
+          example: 92
+
+    ParentalContact:
+      type: object
+      required:
+        - guardianName
+        - relationship
+        - phoneNumber
+        - email
+      properties:
+        guardianName:
+          type: string
+          description: Full name of the parent or legal guardian.
+          example: Sarah Johnson
+        relationship:
+          type: string
+          description: Relationship of guardian to student.
+          example: "Primary Guardian (Mother)"
+        phoneNumber:
+          type: string
+          description: Contact phone number.
+          example: "+1 (555) 123-4567"
+        email:
+          type: string
+          format: email
+          description: Guardian's email address.
+          example: "sjohnson@email.com"
+        profileImage:
+          type: string
+          format: uri
+          description: URL to guardian's profile picture.
+          example: "https://example.com/images/guardians/sarah_johnson.jpg"
+
+    EnrollmentHistoryEntry:
+      type: object
+      required:
+        - grade
+        - dateRange
+        - status
+      properties:
+        grade:
+          type: string
+          description: Grade or class level during this enrollment period.
+          example: "Grade 10 Promotion"
+        dateRange:
+          type: string
+          description: Period of enrollment (user-friendly format).
+          example: "SEPT 2023 - PRESENT"
+        status:
+          type: string
+          description: Status summary for the enrollment period.
+          example: "Promoted with honors. Enrolled in advanced mathematics and physics courses."
+        notes:
+          type: string
+          description: Additional notes or achievements during this period.
+          example: "Advanced mathematics and physics courses."
