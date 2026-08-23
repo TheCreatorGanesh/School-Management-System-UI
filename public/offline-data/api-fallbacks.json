@@ -1,0 +1,281 @@
+{
+  "POST /auth/login": {
+    "status": 200,
+    "body": {
+      "token": "offline-demo-token",
+      "expiresIn": 86400,
+      "user": {
+        "employeeId": "EDU-2024-0082",
+        "username": "erodriguez_staff",
+        "adminName": "Dr. Elena Rodriguez",
+        "adminEmail": "e.rodriguez@academic-high.edu",
+        "adminRole": "Senior Mathematics Faculty & Department Lead",
+        "adminPhone": "#1145",
+        "adminDept": "East Wing, Floor 3 Office E-308",
+        "lastPasswordReset": "Oct 12, 2023",
+        "twoFactorEnabled": true,
+        "lastLogin": "2026-06-28T08:12:00Z",
+        "lastLoginIp": "192.168.1.104"
+      }
+    }
+  },
+  "POST /auth/logout": {
+    "status": 200,
+    "body": {
+      "message": "Logged out successfully"
+    }
+  },
+  "POST /admissions/register": {
+    "status": 201,
+    "body": {
+      "registrationId": "d9b08f88-466a-4d76-bc34-31ee69857d4a",
+      "status": "Pending Review",
+      "registrationDate": "2026-06-28T13:32:16Z",
+      "studentId": "STU-2026-1049"
+    }
+  },
+  "POST /faculty/onboard": {
+    "status": 201,
+    "body": {
+      "staffId": "EDU-2024-0095",
+      "onboardingStatus": "Active",
+      "onboardedAt": "2026-06-28T13:32:16Z"
+    }
+  },
+  "GET /profile": {
+    "status": 200,
+    "body": {
+      "employeeId": "EDU-2024-0082",
+      "username": "erodriguez_staff",
+      "adminName": "Dr. Elena Rodriguez",
+      "adminEmail": "e.rodriguez@academic-high.edu",
+      "adminRole": "Senior Mathematics Faculty & Department Lead",
+      "adminPhone": "#1145",
+      "adminDept": "East Wing, Floor 3 Office E-308",
+      "lastPasswordReset": "Oct 12, 2023",
+      "twoFactorEnabled": true,
+      "lastLogin": "2026-06-28T08:12:00Z",
+      "lastLoginIp": "192.168.1.104"
+    }
+  },
+  "PUT /profile": {
+    "status": 200,
+    "body": {
+      "employeeId": "EDU-2024-0082",
+      "username": "erodriguez_staff",
+      "adminName": "Dr. Elena Rodriguez",
+      "adminEmail": "e.rodriguez@academic-high.edu",
+      "adminRole": "Senior Mathematics Faculty & Department Lead",
+      "adminPhone": "#1145",
+      "adminDept": "East Wing, Floor 3 Office E-308",
+      "lastPasswordReset": "Oct 12, 2023",
+      "twoFactorEnabled": true,
+      "lastLogin": "2026-06-28T08:12:00Z",
+      "lastLoginIp": "192.168.1.104"
+    }
+  },
+  "GET /profile/classes": {
+    "status": 200,
+    "body": [
+      {
+        "classId": "c9f64db2-df57-41ec-b873-6c70b809a76d",
+        "className": "Advanced Calculus",
+        "studentCount": 28,
+        "scheduleTime": "08:30 AM",
+        "room": "Room 302",
+        "scheduleDays": "Daily"
+      },
+      {
+        "classId": "95f3e945-484e-4a4e-a7c8-bd6528b397b3",
+        "className": "Algebra II",
+        "studentCount": 31,
+        "scheduleTime": "11:00 AM",
+        "room": "Room 214",
+        "scheduleDays": "MWF"
+      }
+    ]
+  },
+  "POST /profile/classes/request": {
+    "status": 201,
+    "body": {
+      "requestId": "f5e20692-8086-4f90-843e-c6e86fb7bc0a",
+      "status": "Pending"
+    }
+  },
+  "GET /profile/notifications": {
+    "status": 200,
+    "body": {
+      "emailAlerts": true,
+      "systemMessages": true,
+      "weeklySummary": false
+    }
+  },
+  "PUT /profile/notifications": {
+    "status": 200,
+    "body": {
+      "emailAlerts": true,
+      "systemMessages": true,
+      "weeklySummary": false
+    }
+  },
+  "GET /search": {
+    "status": 200,
+    "body": {
+      "students": [
+        {
+          "studentId": "STU-2026-1049",
+          "studentName": "Timothy Vance",
+          "grade": "11"
+        }
+      ],
+      "teachers": [
+        {
+          "employeeId": "EDU-2024-0082",
+          "teacherName": "Dr. Elena Rodriguez",
+          "department": "STEM Division"
+        }
+      ],
+      "classes": [
+        {
+          "classId": "c9f64db2-df57-41ec-b873-6c70b809a76d",
+          "className": "Advanced Calculus",
+          "studentCount": 28,
+          "scheduleTime": "08:30 AM",
+          "room": "Room 302",
+          "scheduleDays": "Daily"
+        }
+      ]
+    }
+  },
+  "GET /notifications": {
+    "status": 200,
+    "body": [
+      {
+        "id": "4a2d36fa-6b8c-4f1e-9cfd-128da40eef92",
+        "title": "New Student Application",
+        "message": "Timothy Vance has submitted a registration request for Grade 11.",
+        "type": "info",
+        "createdAt": "2026-06-28T10:00:00Z",
+        "read": false
+      },
+      {
+        "id": "384b8513-60d0-4f4d-a44c-761a48ca1d21",
+        "title": "Weekly summary ready",
+        "message": "Your weekly attendance summary is ready to review.",
+        "type": "success",
+        "createdAt": "2026-06-27T16:00:00Z",
+        "read": true
+      }
+    ]
+  },
+  "GET /students": {
+    "status": 200,
+    "body": {
+      "students": [
+        {
+          "name": "Aarav Sharma",
+          "studentId": "STU-1001",
+          "gradeClass": "Grade 10-A",
+          "enrollmentDate": "2024-06-10",
+          "status": "Active"
+        },
+        {
+          "name": "Diya Patel",
+          "studentId": "STU-1002",
+          "gradeClass": "Grade 9-B",
+          "enrollmentDate": "2024-06-12",
+          "status": "Active"
+        },
+        {
+          "name": "Kabir Singh",
+          "studentId": "STU-1003",
+          "gradeClass": "Grade 11-A",
+          "enrollmentDate": "2024-06-15",
+          "status": "Pending"
+        },
+        {
+          "name": "Ananya Iyer",
+          "studentId": "STU-1004",
+          "gradeClass": "Grade 8-C",
+          "enrollmentDate": "2024-06-18",
+          "status": "Active"
+        },
+        {
+          "name": "Vivaan Gupta",
+          "studentId": "STU-1005",
+          "gradeClass": "Grade 10-B",
+          "enrollmentDate": "2024-06-20",
+          "status": "On Leave"
+        },
+        {
+          "name": "Meera Nair",
+          "studentId": "STU-1006",
+          "gradeClass": "Grade 12-A",
+          "enrollmentDate": "2024-06-21",
+          "status": "Graduated"
+        },
+        {
+          "name": "Arjun Reddy",
+          "studentId": "STU-1007",
+          "gradeClass": "Grade 9-A",
+          "enrollmentDate": "2024-06-24",
+          "status": "Active"
+        },
+        {
+          "name": "Sara Khan",
+          "studentId": "STU-1008",
+          "gradeClass": "Grade 11-B",
+          "enrollmentDate": "2024-06-25",
+          "status": "Pending"
+        }
+      ],
+      "totalStudents": 8,
+      "page": 1,
+      "pageSize": 8,
+      "totalPages": 1
+    }
+  },
+  "GET /students/{studentId}": {
+    "status": 200,
+    "body": {
+      "name": "Alex Johnson",
+      "studentId": "STU-2024-0412",
+      "status": "ENROLLED",
+      "joinDate": "September 2022",
+      "personalInformation": {
+        "dateOfBirth": "2008-05-14",
+        "gender": "Male",
+        "address": "422 Oakwood Avenue, Apartment 123, New York, NY 10012",
+        "medicalNotes": "No known allergies. Up-to-date vaccinations."
+      },
+      "academicStanding": {
+        "currentGrade": "10th",
+        "academicYear": "Sophomore Year",
+        "subjectPerformance": [
+          {
+            "subject": "Mathematics",
+            "percentage": 92
+          },
+          {
+            "subject": "Physics",
+            "percentage": 89
+          }
+        ]
+      },
+      "parentalContact": {
+        "guardianName": "Sarah Johnson",
+        "relationship": "Primary Guardian (Mother)",
+        "phoneNumber": "+1 (555) 123-4567",
+        "email": "sjohnson@email.com"
+      },
+      "enrollmentHistory": [
+        {
+          "grade": "Grade 10 Promotion",
+          "dateRange": "SEPT 2023 - PRESENT",
+          "status": "Promoted with honors. Enrolled in advanced mathematics and physics courses.",
+          "notes": "Advanced mathematics and physics courses."
+        }
+      ]
+    }
+  }
+}
