@@ -21,8 +21,6 @@ export class LoginComponent {
   public readonly loginRemember = signal(false);
   public readonly loginError = signal('');
 
-  public readonly firebaseLoading = signal(false);
-
   constructor(
     private router: Router,
     private http: HttpClient,
@@ -32,37 +30,6 @@ export class LoginComponent {
 
   public togglePasswordVisibility(): void {
     this.passwordVisible.update(v => !v);
-  }
-
-  public onGoogleLogin(forceMock = false): void {
-    this.firebaseLoading.set(true);
-    this.loginError.set('');
-
-    this.firebaseAuth.signInWithGoogle(forceMock)
-      .then(token => {
-        this.http.post<LoginResponse>('/api/v1/auth/firebase-login', { idToken: token }).subscribe({
-          next: (response) => {
-            this.auth.login(response.token);
-            localStorage.setItem('authUser', JSON.stringify(response.user ?? {}));
-            this.firebaseLoading.set(false);
-            this.loginSuccess.set(true);
-
-            setTimeout(() => {
-              const returnUrl = new URLSearchParams(window.location.search).get('returnUrl') || '/profile';
-              this.router.navigate([returnUrl]);
-            }, 900);
-          },
-          error: (error: HttpErrorResponse) => {
-            this.firebaseLoading.set(false);
-            const apiError = error.error as ApiErrorResponse | undefined;
-            this.loginError.set(apiError?.detail || 'OAuth sign in failed. Please ensure the email is registered.');
-          }
-        });
-      })
-      .catch(err => {
-        this.firebaseLoading.set(false);
-        this.loginError.set(err.message || 'Firebase OAuth popup was closed or failed.');
-      });
   }
 
   public onLogin(event: Event): void {
