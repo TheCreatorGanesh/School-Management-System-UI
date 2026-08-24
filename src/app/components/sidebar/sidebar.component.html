@@ -111,7 +111,7 @@
       <span class="material-symbols-outlined text-xl" [class.filled-icon]="rlaAccount.isActive">account_circle</span>
       <span class="font-medium" [class.hidden]="!isOpen() && !isMobile()">Account</span>
     </a>
-    <button type="button" (click)="logout()"
+    <a routerLink="/logout"
       [class.justify-center]="!isOpen() && !isMobile()"
       [class.px-3]="isOpen() || isMobile()"
       [class.px-2]="!isOpen() && !isMobile()"
@@ -120,6 +120,6 @@
       class="flex items-center text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-all cursor-pointer w-full text-left py-2">
       <span class="material-symbols-outlined text-xl">logout</span>
       <span class="font-medium" [class.hidden]="!isOpen() && !isMobile()">Logout</span>
-    </button>
+    </a>
   </div>
 </aside>

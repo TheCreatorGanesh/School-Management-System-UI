@@ -39,8 +39,6 @@ export class SidebarComponent {
   }
 
   public logout(): void {
-    this.auth.logout();
-    localStorage.removeItem('authUser');
-    this.router.navigate(['/login']);
+    this.router.navigate(['/logout']);
   }
 }
