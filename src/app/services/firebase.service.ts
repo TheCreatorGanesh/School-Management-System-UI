@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { initializeApp, getApp, getApps } from 'firebase/app';
-import { getAuth, signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword, Auth } from 'firebase/auth';
+import { getAuth, signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword, Auth, signOut } from 'firebase/auth';
 
 @Injectable({
   providedIn: 'root'
@@ -113,6 +113,16 @@ export class FirebaseService {
     } catch (error: any) {
       console.error('[FirebaseService] Password change error:', error);
       throw error;
+    }
+  }
+
+  async logout(): Promise<void> {
+    if (!this.isInitialized) return;
+    try {
+      await signOut(this.auth);
+      console.log('[FirebaseService] Signed out from Firebase.');
+    } catch (error) {
+      console.error('[FirebaseService] Firebase sign out error:', error);
     }
   }
 }
