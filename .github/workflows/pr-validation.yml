@@ -1,0 +1,103 @@
+name: PR Validation & Code Coverage
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+
+jobs:
+  validate-and-coverage:
+    name: Test & Code Coverage (>= 90%)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check code formatting
+        run: npm run format:check
+
+      - name: Build application
+        run: npm run build
+
+      - name: Run unit tests with code coverage
+        run: npm run test:coverage
+
+      - name: Check code coverage threshold (>= 90%)
+        id: check_coverage
+        run: |
+          SUMMARY_FILE="./coverage/school-management-system-ui/coverage-summary.json"
+          if [ ! -f "$SUMMARY_FILE" ]; then
+            echo "::error::Coverage summary file $SUMMARY_FILE was not found."
+            exit 1
+          fi
+
+          LINE_COVERAGE=$(jq -r '.total.lines.pct // 0' "$SUMMARY_FILE")
+          COVERED_LINES=$(jq -r '.total.lines.covered // 0' "$SUMMARY_FILE")
+          TOTAL_LINES=$(jq -r '.total.lines.total // 0' "$SUMMARY_FILE")
+          BRANCH_COVERAGE=$(jq -r '.total.branches.pct // 0' "$SUMMARY_FILE")
+          STATEMENT_COVERAGE=$(jq -r '.total.statements.pct // 0' "$SUMMARY_FILE")
+          FUNCTION_COVERAGE=$(jq -r '.total.functions.pct // 0' "$SUMMARY_FILE")
+          REQUIRED_THRESHOLD=90.0
+
+          echo "Line Coverage: ${LINE_COVERAGE}%"
+          echo "Covered Lines: ${COVERED_LINES} / ${TOTAL_LINES}"
+          echo "Branch Coverage: ${BRANCH_COVERAGE}%"
+          echo "Statement Coverage: ${STATEMENT_COVERAGE}%"
+          echo "Function Coverage: ${FUNCTION_COVERAGE}%"
+          echo "Required Minimum Threshold: ${REQUIRED_THRESHOLD}%"
+
+          # Evaluate if line coverage meets the 90% requirement
+          IS_PASSED=$(awk -v cov="$LINE_COVERAGE" -v req="$REQUIRED_THRESHOLD" 'BEGIN {print (cov >= req ? "true" : "false")}')
+
+          # Write summary to GitHub Step Summary
+          {
+            echo "## 📊 Pull Request Code Coverage Summary (UI)"
+            echo ""
+            if [ "$IS_PASSED" = "true" ]; then
+              echo "✅ **All tests passed and code coverage meets the 90% threshold requirement.**"
+            else
+              echo "❌ **Code coverage failed! Line coverage (${LINE_COVERAGE}%) is below the required 90% threshold.**"
+            fi
+            echo ""
+            echo "| Metric | Value | Required | Status |"
+            echo "| :--- | :--- | :--- | :--- |"
+            if [ "$IS_PASSED" = "true" ]; then
+              echo "| **Line Coverage** | \`${LINE_COVERAGE}%\` | \`>= ${REQUIRED_THRESHOLD}%\` | ✅ Passed |"
+            else
+              echo "| **Line Coverage** | \`${LINE_COVERAGE}%\` | \`>= ${REQUIRED_THRESHOLD}%\` | ❌ Failed |"
+            fi
+            echo "| **Covered Lines** | \`${COVERED_LINES} / ${TOTAL_LINES}\` | - | - |"
+            echo "| **Statement Coverage** | \`${STATEMENT_COVERAGE}%\` | - | - |"
+            echo "| **Branch Coverage** | \`${BRANCH_COVERAGE}%\` | - | - |"
+            echo "| **Function Coverage** | \`${FUNCTION_COVERAGE}%\` | - | - |"
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$IS_PASSED" != "true" ]; then
+            echo "::error::Line coverage of ${LINE_COVERAGE}% is below the required threshold of ${REQUIRED_THRESHOLD}%."
+            exit 1
+          fi
+
+      - name: Upload coverage HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-code-coverage-report
+          path: ./coverage/school-management-system-ui
+          retention-days: 14
