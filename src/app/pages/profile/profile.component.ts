@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
-import { FirebaseService } from '../../services/firebase.service';
 import { ProfileUpdateRequest, UserProfile } from '../../models/profile/profile.model';
 
 @Component({
@@ -44,8 +43,7 @@ export class ProfileComponent implements OnInit {
   constructor(
     private http: HttpClient,
     private router: Router,
-    private auth: AuthService,
-    private firebaseAuth: FirebaseService
+    private auth: AuthService
   ) { }
 
   public ngOnInit(): void {
@@ -215,48 +213,39 @@ export class ProfileComponent implements OnInit {
       return;
     }
 
-    const email = this.adminEmail();
-    this.firebaseAuth.changePassword(currentPwd, newPwd, email)
-      .then(() => {
-        // Call backend API to change password, update LastPasswordReset, and clear mustResetPassword
-        this.http.post<any>('/api/v1/auth/change-password', {
-          currentPassword: currentPwd,
-          newPassword: newPwd
-        }, {
-          headers: { Authorization: `Bearer ${token}` }
-        }).subscribe({
-          next: () => {
-            this.passwordChangeLoading.set(false);
-            this.showChangePasswordModal.set(false);
-            this.profileSuccess.set('Your password has been successfully updated.');
-            this.mustResetPassword.set(false);
-            
-            // Update authUser in localStorage
-            const userJson = localStorage.getItem('authUser');
-            if (userJson) {
-              try {
-                const user = JSON.parse(userJson);
-                user.mustResetPassword = false;
-                user.lastPasswordReset = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-                localStorage.setItem('authUser', JSON.stringify(user));
-              } catch (e) {
-                // ignore
-              }
-            }
-            
-            // Update the last password reset date in the UI
-            const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-            this.lastPasswordReset.set(today);
-          },
-          error: (error: HttpErrorResponse) => {
-            this.passwordChangeLoading.set(false);
-            this.passwordChangeError.set(error.error?.detail || 'Failed to update password on server.');
-          }
-        });
-      })
-      .catch((err: any) => {
+    this.http.post<any>('/api/v1/auth/change-password', {
+      currentPassword: currentPwd,
+      newPassword: newPwd
+    }, {
+      headers: { Authorization: `Bearer ${token}` }
+    }).subscribe({
+      next: () => {
         this.passwordChangeLoading.set(false);
-        this.passwordChangeError.set(err.message || 'Failed to change password. Please verify your credentials.');
-      });
+        this.showChangePasswordModal.set(false);
+        this.profileSuccess.set('Your password has been successfully updated.');
+        this.mustResetPassword.set(false);
+        
+        // Update authUser in localStorage
+        const userJson = localStorage.getItem('authUser');
+        if (userJson) {
+          try {
+            const user = JSON.parse(userJson);
+            user.mustResetPassword = false;
+            user.lastPasswordReset = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            localStorage.setItem('authUser', JSON.stringify(user));
+          } catch (e) {
+            // ignore
+          }
+        }
+        
+        // Update the last password reset date in the UI
+        const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        this.lastPasswordReset.set(today);
+      },
+      error: (error: HttpErrorResponse) => {
+        this.passwordChangeLoading.set(false);
+        this.passwordChangeError.set(error.error?.detail || 'Failed to update password on server.');
+      }
+    });
   }
 }
