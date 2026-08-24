@@ -1,0 +1,62 @@
+name: Periodic Library Update
+
+on:
+  schedule:
+    # Run every Monday at 04:00 UTC
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update-dependencies:
+    name: Update npm dependencies
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Update npm packages
+        run: npm update
+
+      - name: Check code formatting
+        run: npm run format:check
+
+      - name: Run unit tests
+        run: npm test -- --watch=false
+
+      - name: Build application
+        run: npm run build
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: 'chore(deps): periodic npm dependencies update'
+          title: 'chore(deps): periodic npm dependencies update'
+          body: |
+            Automated pull request triggered by the **Periodic Library Update** workflow.
+
+            ### Updates Performed:
+            - Executed `npm update` to bump dependencies within semantic version boundaries.
+
+            ### Verification Steps Passed:
+            - Formatting: `npm run format:check`
+            - Tests: `npm test -- --watch=false`
+            - Build: `npm run build`
+          branch: 'chore/update-npm-dependencies'
+          delete-branch: true
+          labels: |
+            dependencies
+            automated-pr
