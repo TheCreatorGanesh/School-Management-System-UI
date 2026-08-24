@@ -17,3 +17,22 @@ export interface ApiErrorResponse {
   detail: string;
   traceId: string;
 }
+
+export interface ForgotPasswordRequest {
+  emailOrStaffId: string;
+}
+
+export interface ForgotPasswordResponse {
+  message: string;
+}
+
+export interface ResetPasswordRequest {
+  token: string;
+  newPassword: string;
+  emailOrStaffId?: string;
+}
+
+export interface ResetPasswordResponse {
+  message: string;
+}
+

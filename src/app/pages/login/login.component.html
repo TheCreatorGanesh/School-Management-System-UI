@@ -13,7 +13,7 @@
     </div>
 
     <!-- Main Login Card -->
-    <div class="login-card bg-surface-container-lowest p-xl rounded-xl flex flex-col gap-lg">
+    <div class="login-card bg-surface-container-lowest p-xl rounded-xl flex flex-col gap-lg shadow-sm border border-slate-100">
       <header class="border-b border-outline-variant pb-md">
         <h2 class="font-headline-md text-headline-md text-on-surface">Staff Login</h2>
         <p class="font-label-sm text-label-sm text-secondary mt-xs uppercase tracking-wider">Secure Access Required</p>
@@ -37,8 +37,9 @@
           <div class="flex justify-between items-center">
             <label class="font-label-sm text-label-sm text-on-surface-variant font-semibold"
               for="password">Password</label>
-            <a class="font-label-sm text-label-sm text-primary hover:underline transition-all font-semibold"
-              href="javascript:void(0)">Forgot password?</a>
+            <a routerLink="/forgot-password" class="font-label-sm text-label-sm text-primary hover:underline transition-all font-semibold cursor-pointer">
+              Forgot password?
+            </a>
           </div>
           <div class="relative group">
             <span

@@ -9,10 +9,16 @@ import { ProfileComponent } from './pages/profile/profile.component';
 import { StudentDetailsComponent } from './pages/student-details/student-details.component';
 import { MainLayoutComponent } from './layout/main-layout.component';
 import { AuthGuard } from './guards/auth.guard';
+import { ResetPasswordComponent } from './pages/reset-password/reset-password.component';
+import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
+  { path: 'forgot-password', component: ForgotPasswordComponent },
+  { path: 'reset-password', component: ResetPasswordComponent },
   {
+
+
     path: '',
     component: MainLayoutComponent,
     canActivate: [AuthGuard],

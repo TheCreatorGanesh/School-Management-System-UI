@@ -93,7 +93,146 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
+  /auth/change-password:
+    post:
+      summary: Update staff account password
+      description: Updates the password of the currently authenticated staff member.
+      tags:
+        - Authentication
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - currentPassword
+                - newPassword
+              properties:
+                currentPassword:
+                  type: string
+                  format: password
+                  description: Current password.
+                  example: securePassword123
+                newPassword:
+                  type: string
+                  format: password
+                  minLength: 6
+                  description: New password.
+                  example: newSecurePassword123
+      responses:
+        '200':
+          description: Password successfully changed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Password changed successfully.
+        '400':
+          description: Invalid current password or invalid new password format
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /auth/forgot-password:
+    post:
+      summary: Initiate password reset
+      description: Requests a password reset link for the provided staff email or ID.
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - emailOrStaffId
+              properties:
+                emailOrStaffId:
+                  type: string
+                  description: Staff email address, username, or employee ID.
+                  example: e.rodriguez@academic.edu
+      responses:
+        '200':
+          description: Password reset request initiated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: If an account with that email or staff ID exists, a password reset link has been sent to the registered email address.
+        '400':
+          description: Invalid request payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /auth/reset-password:
+    post:
+      summary: Finalize password reset
+      description: Resets account password using a reset token.
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - token
+                - newPassword
+              properties:
+                token:
+                  type: string
+                  description: Password reset token or verification code.
+                  example: 4a7b9c1d...
+                newPassword:
+                  type: string
+                  format: password
+                  minLength: 6
+                  description: New account password.
+                  example: newSecurePassword123
+                emailOrStaffId:
+                  type: string
+                  description: Optional email or staff identifier.
+                  example: e.rodriguez@academic.edu
+      responses:
+        '200':
+          description: Password successfully reset
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Password has been successfully reset. You may now log in with your new password.
+        '400':
+          description: Invalid or expired reset token, or weak password
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
   /admissions/register:
+
     post:
       summary: Enroll a new student
       description: Creates a new student registration application for review.
