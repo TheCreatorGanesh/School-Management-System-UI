@@ -25,7 +25,7 @@ export class HeaderComponent implements OnInit {
     if (raw) {
       try {
         const user = JSON.parse(raw);
-        const name = user.adminName || user.name || user.username;
+        const name = user.name || user.adminName || user.username;
         if (name) {
           this.userName.set(name);
           const initials = name
@@ -38,8 +38,8 @@ export class HeaderComponent implements OnInit {
             this.userInitials.set(initials);
           }
         }
-        if (user.adminRole || user.role) {
-          this.userRole.set(user.adminRole || user.role);
+        if (user.role || user.adminRole) {
+          this.userRole.set(user.role || user.adminRole);
         }
       } catch {
         // Fallback defaults

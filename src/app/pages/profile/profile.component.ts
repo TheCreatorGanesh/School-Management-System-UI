@@ -13,11 +13,11 @@ import { ProfileUpdateRequest, UserProfile } from '../../models/profile/profile.
 })
 export class ProfileComponent implements OnInit {
   public readonly profileEditMode = signal(false);
-  public readonly adminName = signal('');
-  public readonly adminEmail = signal('');
-  public readonly adminRole = signal('');
-  public readonly adminPhone = signal('');
-  public readonly adminDept = signal('');
+  public readonly name = signal('');
+  public readonly email = signal('');
+  public readonly role = signal('');
+  public readonly phone = signal('');
+  public readonly dept = signal('');
   public readonly employeeId = signal('');
   public readonly username = signal('');
   public readonly lastPasswordReset = signal('');
@@ -75,11 +75,11 @@ export class ProfileComponent implements OnInit {
     }
 
     const payload: ProfileUpdateRequest = {
-      adminName: name || null,
-      adminEmail: email || null,
-      adminRole: role || null,
-      adminPhone: phone || null,
-      adminDept: dept || null,
+      name: name || null,
+      email: email || null,
+      role: role || null,
+      phone: phone || null,
+      dept: dept || null,
     };
 
     this.profileError.set('');
@@ -147,11 +147,11 @@ export class ProfileComponent implements OnInit {
   }
 
   private applyProfile(profile: UserProfile): void {
-    this.adminName.set(profile.adminName || '');
-    this.adminEmail.set(profile.adminEmail || '');
-    this.adminRole.set(profile.adminRole || '');
-    this.adminPhone.set(profile.adminPhone || '');
-    this.adminDept.set(profile.adminDept || '');
+    this.name.set(profile.name || profile.adminName || '');
+    this.email.set(profile.email || profile.adminEmail || '');
+    this.role.set(profile.role || profile.adminRole || '');
+    this.phone.set(profile.phone || profile.adminPhone || '');
+    this.dept.set(profile.dept || profile.adminDept || '');
     this.employeeId.set(profile.employeeId || '');
     this.username.set(profile.username || '');
     this.lastPasswordReset.set(profile.lastPasswordReset || '');

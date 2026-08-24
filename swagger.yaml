@@ -578,11 +578,11 @@ components:
       required:
         - employeeId
         - username
-        - adminName
-        - adminEmail
-        - adminRole
-        - adminPhone
-        - adminDept
+        - name
+        - email
+        - role
+        - phone
+        - dept
       properties:
         employeeId:
           type: string
@@ -592,24 +592,24 @@ components:
           type: string
           description: Portal login username.
           example: erodriguez_staff
-        adminName:
+        name:
           type: string
           description: Full display name.
           example: Dr. Elena Rodriguez
-        adminEmail:
+        email:
           type: string
           format: email
           description: Work email address.
           example: e.rodriguez@academic-high.edu
-        adminRole:
+        role:
           type: string
           description: Title and faculty role description.
           example: Senior Mathematics Faculty & Department Lead
-        adminPhone:
+        phone:
           type: string
           description: Phone extension code.
           example: "#1145"
-        adminDept:
+        dept:
           type: string
           description: Location / office assignment details.
           example: East Wing, Floor 3 Office E-308
@@ -631,20 +631,20 @@ components:
     ProfileUpdateRequest:
       type: object
       properties:
-        adminName:
+        name:
           type: string
           example: Dr. Elena Rodriguez
-        adminEmail:
+        email:
           type: string
           format: email
           example: e.rodriguez@academic-high.edu
-        adminRole:
+        role:
           type: string
           example: Senior Mathematics Faculty & Department Lead
-        adminPhone:
+        phone:
           type: string
           example: "#1145"
-        adminDept:
+        dept:
           type: string
           example: East Wing, Floor 3 Office E-308
 

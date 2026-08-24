@@ -24,8 +24,8 @@
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuCspaV3hfdOrYAPnzSRBzHk1zUqS2f2tFm3REMfdwq8SVTa5XD5528vd0wPFgWxZIIvtT4xbmz1UfmsWLpBd3NkuDP1kjCTsbysO26_v_rEdsn-2kXQNqVq-ShF-Yop7Uo0MlVAY4UVQInWJiCJrhgQ-ySk-8DCnhta2E90-SrALM4JZOkeIo-Zp96jXLI_wjiMXzRYSZ5q_LLPBubUp6HY_LOq84O4ssJYzWvmBiel1pF7OBUwz1-T5xZjyM7GmO9V9v1yfl5lPms" />
           </div>
           <div class="flex-1 pb-2">
-            <h1 class="font-display-lg text-display-lg text-primary leading-tight">{{ adminName() }}</h1>
-            <p class="font-body-lg text-body-lg text-secondary">{{ adminRole() }}</p>
+            <h1 class="font-display-lg text-display-lg text-primary leading-tight">{{ name() }}</h1>
+            <p class="font-body-lg text-body-lg text-secondary">{{ role() }}</p>
           </div>
           <div class="pb-2 flex gap-md shrink-0">
             <button (click)="toggleProfileEdit()"
@@ -53,25 +53,25 @@
             <label class="font-label-sm text-label-sm text-on-surface-variant font-medium">Faculty Name</label>
             <input #editName
               class="border border-slate-200 rounded-lg p-sm text-body-md bg-white focus:ring-1 focus:ring-primary outline-none"
-              type="text" [value]="adminName()" />
+              type="text" [value]="name()" />
           </div>
           <div class="flex flex-col gap-xs">
             <label class="font-label-sm text-label-sm text-on-surface-variant font-medium">Role / Title</label>
             <input #editRole
               class="border border-slate-200 rounded-lg p-sm text-body-md bg-white focus:ring-1 focus:ring-primary outline-none"
-              type="text" [value]="adminRole()" />
+              type="text" [value]="role()" />
           </div>
           <div class="flex flex-col gap-xs">
             <label class="font-label-sm text-label-sm text-on-surface-variant font-medium">Campus Location</label>
             <input #editDept
               class="border border-slate-200 rounded-lg p-sm text-body-md bg-white focus:ring-1 focus:ring-primary outline-none"
-              type="text" [value]="adminDept()" />
+              type="text" [value]="dept()" />
           </div>
           <div class="flex flex-col gap-xs">
             <label class="font-label-sm text-label-sm text-on-surface-variant font-medium">Extension Number</label>
             <input #editPhone
               class="border border-slate-200 rounded-lg p-sm text-body-md bg-white focus:ring-1 focus:ring-primary outline-none"
-              type="text" [value]="adminPhone()" />
+              type="text" [value]="phone()" />
           </div>
         </div>
 
@@ -79,7 +79,7 @@
           <label class="font-label-sm text-label-sm text-on-surface-variant font-medium">Official Email</label>
           <input #editEmail
             class="border border-slate-200 rounded-lg p-sm text-body-md bg-white focus:ring-1 focus:ring-primary outline-none"
-            type="email" [value]="adminEmail()" />
+            type="email" [value]="email()" />
         </div>
 
         <div class="flex justify-end gap-md mt-sm border-t border-slate-100 pt-md">
@@ -117,7 +117,7 @@
                 <label
                   class="block font-label-sm text-label-sm text-secondary uppercase tracking-wider font-bold">Official
                   Email</label>
-                <p class="font-body-md text-body-md text-on-surface font-semibold truncate">{{ adminEmail() }}</p>
+                <p class="font-body-md text-body-md text-on-surface font-semibold truncate">{{ email() }}</p>
               </div>
               <div class="space-y-xs">
                 <label
@@ -280,7 +280,7 @@
                   <label
                     class="block font-label-sm text-label-sm text-secondary uppercase tracking-tighter font-bold">Campus
                     Location</label>
-                  <p class="font-body-md text-body-md font-semibold mt-xs text-on-surface" [innerHTML]="adminDept()">
+                  <p class="font-body-md text-body-md font-semibold mt-xs text-on-surface" [innerHTML]="dept()">
                   </p>
                 </div>
               </div>
@@ -292,7 +292,7 @@
                   <label
                     class="block font-label-sm text-label-sm text-secondary uppercase tracking-tighter font-bold">Extension
                     Number</label>
-                  <p class="font-body-md text-body-md font-semibold mt-xs text-on-surface">{{ adminPhone() }}</p>
+                  <p class="font-body-md text-body-md font-semibold mt-xs text-on-surface">{{ phone() }}</p>
                 </div>
               </div>
               <div class="flex items-start gap-md">
