@@ -17,21 +17,21 @@ export class SidebarService {
   constructor() {
     if (typeof window !== 'undefined') {
       this.mediaQuery = window.matchMedia('(max-width: 767px)');
-      
+
       const handleMatch = (mql: MediaQueryList | MediaQueryListEvent) => {
         const mobile = mql.matches;
         this.isMobile.set(mobile);
         this.isPinned.set(false);
         this.isHovered.set(false);
       };
-      
+
       handleMatch(this.mediaQuery);
       this.mediaQuery.addEventListener('change', handleMatch);
     }
   }
 
   public toggle(): void {
-    this.isPinned.update(val => !val);
+    this.isPinned.update((val) => !val);
   }
 
   public close(): void {

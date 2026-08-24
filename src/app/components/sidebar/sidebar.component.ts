@@ -29,13 +29,13 @@ export class SidebarComponent {
   }
 
   constructor() {
-    this.router.events.pipe(
-      filter((event): event is NavigationEnd => event instanceof NavigationEnd)
-    ).subscribe(() => {
-      if (this.sidebarService.isMobile()) {
-        this.sidebarService.close();
-      }
-    });
+    this.router.events
+      .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
+      .subscribe(() => {
+        if (this.sidebarService.isMobile()) {
+          this.sidebarService.close();
+        }
+      });
   }
 
   public logout(): void {

@@ -22,10 +22,7 @@ import { SidebarService } from '../services/sidebar.service';
 
     <!-- Mobile Backdrop -->
     @if (isMobile() && isSidebarOpen()) {
-      <div
-        (click)="closeSidebar()"
-        class="fixed inset-0 bg-black/40 z-30 md:hidden"
-      ></div>
+      <div (click)="closeSidebar()" class="fixed inset-0 bg-black/40 z-30 md:hidden"></div>
     }
   `,
 })

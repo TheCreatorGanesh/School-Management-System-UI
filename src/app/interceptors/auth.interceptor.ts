@@ -6,7 +6,7 @@ import { Router } from '@angular/router';
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
-  constructor(private router: Router) { }
+  constructor(private router: Router) {}
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     const token = localStorage.getItem('sms_token') || localStorage.getItem('authToken');
@@ -25,10 +25,12 @@ export class AuthInterceptor implements HttpInterceptor {
         if (err && err.status === 401) {
           localStorage.removeItem('sms_token');
           localStorage.removeItem('authToken');
-          this.router.navigate(['/login'], { queryParams: { returnUrl: window.location.pathname } });
+          this.router.navigate(['/login'], {
+            queryParams: { returnUrl: window.location.pathname },
+          });
         }
         return throwError(() => err);
-      })
+      }),
     );
   }
 }

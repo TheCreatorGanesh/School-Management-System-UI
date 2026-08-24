@@ -9,7 +9,7 @@ import { Router, RouterLink } from '@angular/router';
   templateUrl: './landing.component.html',
 })
 export class LandingComponent {
-  constructor(private router: Router) { }
+  constructor(private router: Router) {}
 
   public logout(): void {
     localStorage.removeItem('authToken');

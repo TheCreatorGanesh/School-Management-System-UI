@@ -2,7 +2,11 @@ import { Component, computed, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
-import { TeacherRecord, TeacherRegistryResponse, TeacherStatus } from '../../models/teacher/teacher-registry.model';
+import {
+  TeacherRecord,
+  TeacherRegistryResponse,
+  TeacherStatus,
+} from '../../models/teacher/teacher-registry.model';
 
 @Component({
   selector: 'app-teacher-registry',
@@ -35,14 +39,17 @@ export class TeacherRegistryComponent implements OnInit {
 
   public readonly visibleRangeStart = computed(() => {
     if (this.totalTeachers() === 0) return 0;
-    return ((this.currentPage() - 1) * this.pageSize()) + 1;
+    return (this.currentPage() - 1) * this.pageSize() + 1;
   });
 
   public readonly visibleRangeEnd = computed(() => {
     return Math.min(this.currentPage() * this.pageSize(), this.totalTeachers());
   });
 
-  constructor(private http: HttpClient, private router: Router) { }
+  constructor(
+    private http: HttpClient,
+    private router: Router,
+  ) {}
 
   public ngOnInit(): void {
     this.loadTeachers();
@@ -111,27 +118,33 @@ export class TeacherRegistryComponent implements OnInit {
       ...(search ? { search } : {}),
     };
 
-    this.http.get<TeacherRegistryResponse>('/api/v1/faculty', {
-      headers: { Authorization: `Bearer ${token}` },
-      params,
-    }).subscribe({
-      next: (response) => {
-        this.teachers.set(response.teachers.map((teacher) => ({
-          ...teacher,
-          initials: this.initials(teacher.name),
-          avatarClass: this.avatarClass(teacher.status),
-        })));
-        this.totalTeachers.set(response.totalTeachers);
-        this.pageSize.set(response.pageSize || this.pageSize());
-        this.totalPages.set(response.totalPages || Math.max(1, Math.ceil(response.totalTeachers / this.pageSize())));
-        this.currentPage.set(response.page);
-        this.isLoading.set(false);
-      },
-      error: (error: HttpErrorResponse) => {
-        this.isLoading.set(false);
-        this.error.set(error.error?.detail || 'Unable to load teachers right now.');
-      },
-    });
+    this.http
+      .get<TeacherRegistryResponse>('/api/v1/faculty', {
+        headers: { Authorization: `Bearer ${token}` },
+        params,
+      })
+      .subscribe({
+        next: (response) => {
+          this.teachers.set(
+            response.teachers.map((teacher) => ({
+              ...teacher,
+              initials: this.initials(teacher.name),
+              avatarClass: this.avatarClass(teacher.status),
+            })),
+          );
+          this.totalTeachers.set(response.totalTeachers);
+          this.pageSize.set(response.pageSize || this.pageSize());
+          this.totalPages.set(
+            response.totalPages || Math.max(1, Math.ceil(response.totalTeachers / this.pageSize())),
+          );
+          this.currentPage.set(response.page);
+          this.isLoading.set(false);
+        },
+        error: (error: HttpErrorResponse) => {
+          this.isLoading.set(false);
+          this.error.set(error.error?.detail || 'Unable to load teachers right now.');
+        },
+      });
   }
 
   private initials(name: string): string {

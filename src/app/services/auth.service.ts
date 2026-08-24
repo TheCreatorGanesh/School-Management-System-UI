@@ -17,9 +17,10 @@ export class AuthService {
   logout() {
     const token = this.getToken();
     if (token) {
-      this.http.post('/api/v1/auth/logout', {}).pipe(
-        catchError(() => of(null))
-      ).subscribe();
+      this.http
+        .post('/api/v1/auth/logout', {})
+        .pipe(catchError(() => of(null)))
+        .subscribe();
     }
     localStorage.removeItem(this.smsKey);
     localStorage.removeItem(this.legacyKey);

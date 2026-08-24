@@ -12,6 +12,6 @@ export class App {
   public readonly helpOpen = signal(false);
 
   public toggleHelp(): void {
-    this.helpOpen.update(h => !h);
+    this.helpOpen.update((h) => !h);
   }
 }

@@ -30,12 +30,17 @@ export class RegistrationComponent {
   public readonly studentSuccess = signal(false);
   public readonly studentError = signal('');
 
-  constructor(private http: HttpClient, private router: Router) { }
+  constructor(
+    private http: HttpClient,
+    private router: Router,
+  ) {}
 
   public onStudentSubmit(event: Event): void {
     event.preventDefault();
     if (!this.studentName() || !this.parentName() || !this.parentEmail()) {
-      this.studentError.set('Please fill in the required fields (Legal Name, Guardian Name, and Guardian Email).');
+      this.studentError.set(
+        'Please fill in the required fields (Legal Name, Guardian Name, and Guardian Email).',
+      );
       return;
     }
 
@@ -62,21 +67,23 @@ export class RegistrationComponent {
       prevYear: this.prevYear() || null,
     };
 
-    this.http.post<StudentRegistrationResponse>('/api/admissions/register', payload, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    }).subscribe({
-      next: () => {
-        this.studentSubmitting.set(false);
-        this.studentSuccess.set(true);
-      },
-      error: (error: HttpErrorResponse) => {
-        this.studentSubmitting.set(false);
-        const apiError = error.error as ApiErrorResponse | undefined;
-        this.studentError.set(apiError?.detail || 'Registration could not be completed.');
-      }
-    });
+    this.http
+      .post<StudentRegistrationResponse>('/api/admissions/register', payload, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      })
+      .subscribe({
+        next: () => {
+          this.studentSubmitting.set(false);
+          this.studentSuccess.set(true);
+        },
+        error: (error: HttpErrorResponse) => {
+          this.studentSubmitting.set(false);
+          const apiError = error.error as ApiErrorResponse | undefined;
+          this.studentError.set(apiError?.detail || 'Registration could not be completed.');
+        },
+      });
   }
 
   public logout(): void {

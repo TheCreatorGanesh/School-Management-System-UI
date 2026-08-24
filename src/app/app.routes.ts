@@ -19,8 +19,6 @@ export const routes: Routes = [
   { path: 'forgot-password', component: ForgotPasswordComponent },
   { path: 'reset-password', component: ResetPasswordComponent },
   {
-
-
     path: '',
     component: MainLayoutComponent,
     canActivate: [AuthGuard],
@@ -32,8 +30,7 @@ export const routes: Routes = [
       { path: 'registration', component: RegistrationComponent },
       { path: 'onboarding', component: OnboardingComponent },
       { path: 'profile', component: ProfileComponent },
-    ]
+    ],
   },
-  { path: '**', redirectTo: '' }
+  { path: '**', redirectTo: '' },
 ];
-

@@ -23,11 +23,11 @@ export class LoginComponent {
   constructor(
     private router: Router,
     private http: HttpClient,
-    private auth: AuthService
-  ) { }
+    private auth: AuthService,
+  ) {}
 
   public togglePasswordVisibility(): void {
-    this.passwordVisible.update(v => !v);
+    this.passwordVisible.update((v) => !v);
   }
 
   public onLogin(event: Event): void {
@@ -40,31 +40,34 @@ export class LoginComponent {
     this.loginLoading.set(true);
     this.loginError.set('');
 
-    this.http.post<LoginResponse>('/api/v1/auth/login', {
-      staffId: this.loginStaffId(),
-      password: this.loginPassword(),
-      rememberMe: this.loginRemember()
-    }).subscribe({
-      next: (response) => {
-        this.auth.login(response.token);
-        localStorage.setItem('authUser', JSON.stringify(response.user ?? {}));
-        this.loginLoading.set(false);
-        this.loginSuccess.set(true);
+    this.http
+      .post<LoginResponse>('/api/v1/auth/login', {
+        staffId: this.loginStaffId(),
+        password: this.loginPassword(),
+        rememberMe: this.loginRemember(),
+      })
+      .subscribe({
+        next: (response) => {
+          this.auth.login(response.token);
+          localStorage.setItem('authUser', JSON.stringify(response.user ?? {}));
+          this.loginLoading.set(false);
+          this.loginSuccess.set(true);
 
-        setTimeout(() => {
-          if (response.user?.mustResetPassword) {
-            this.router.navigate(['/profile']);
-          } else {
-            const returnUrl = new URLSearchParams(window.location.search).get('returnUrl') || '/profile';
-            this.router.navigate([returnUrl]);
-          }
-        }, 900);
-      },
-      error: (error: HttpErrorResponse) => {
-        this.loginLoading.set(false);
-        const apiError = error.error as ApiErrorResponse | undefined;
-        this.loginError.set(apiError?.detail || 'Sign in failed. Check your credentials.');
-      }
-    });
+          setTimeout(() => {
+            if (response.user?.mustResetPassword) {
+              this.router.navigate(['/profile']);
+            } else {
+              const returnUrl =
+                new URLSearchParams(window.location.search).get('returnUrl') || '/profile';
+              this.router.navigate([returnUrl]);
+            }
+          }, 900);
+        },
+        error: (error: HttpErrorResponse) => {
+          this.loginLoading.set(false);
+          const apiError = error.error as ApiErrorResponse | undefined;
+          this.loginError.set(apiError?.detail || 'Sign in failed. Check your credentials.');
+        },
+      });
   }
 }

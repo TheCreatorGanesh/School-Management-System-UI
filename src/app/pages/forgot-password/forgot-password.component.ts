@@ -30,19 +30,26 @@ export class ForgotPasswordComponent {
     this.errorMessage.set('');
     this.successMessage.set('');
 
-    this.http.post<ForgotPasswordResponse>('/api/v1/auth/forgot-password', {
-      emailOrStaffId: identifier
-    }).subscribe({
-      next: (response) => {
-        this.isLoading.set(false);
-        this.successMessage.set(response.message || 'If an account with that email or staff ID exists, a password reset link has been sent to the registered email address.');
-      },
-      error: (error: HttpErrorResponse) => {
-        this.isLoading.set(false);
-        const apiError = error.error as ApiErrorResponse | undefined;
-        this.errorMessage.set(apiError?.detail || 'Failed to initiate password reset. Please try again.');
-      }
-    });
+    this.http
+      .post<ForgotPasswordResponse>('/api/v1/auth/forgot-password', {
+        emailOrStaffId: identifier,
+      })
+      .subscribe({
+        next: (response) => {
+          this.isLoading.set(false);
+          this.successMessage.set(
+            response.message ||
+              'If an account with that email or staff ID exists, a password reset link has been sent to the registered email address.',
+          );
+        },
+        error: (error: HttpErrorResponse) => {
+          this.isLoading.set(false);
+          const apiError = error.error as ApiErrorResponse | undefined;
+          this.errorMessage.set(
+            apiError?.detail || 'Failed to initiate password reset. Please try again.',
+          );
+        },
+      });
   }
 
   public resetForm(): void {

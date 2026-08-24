@@ -2,7 +2,11 @@ import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { ApiErrorResponse, ResetPasswordRequest, ResetPasswordResponse } from '../../models/auth/login.model';
+import {
+  ApiErrorResponse,
+  ResetPasswordRequest,
+  ResetPasswordResponse,
+} from '../../models/auth/login.model';
 
 @Component({
   selector: 'app-reset-password',
@@ -17,7 +21,7 @@ export class ResetPasswordComponent implements OnInit {
   public readonly confirmPassword = signal('');
   public readonly passwordVisible = signal(false);
   public readonly confirmPasswordVisible = signal(false);
-  
+
   public readonly isLoading = signal(false);
   public readonly errorMessage = signal('');
   public readonly successMessage = signal('');
@@ -26,15 +30,15 @@ export class ResetPasswordComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private http: HttpClient
+    private http: HttpClient,
   ) {}
 
   public ngOnInit(): void {
     // Read query params from email link: e.g. ?oobCode=... or ?token=... and optional ?email=...
-    this.route.queryParams.subscribe(params => {
+    this.route.queryParams.subscribe((params) => {
       const resetToken = params['oobCode'] || params['token'] || '';
       const email = params['email'] || params['emailOrStaffId'] || '';
-      
+
       this.token.set(resetToken);
       this.emailOrStaffId.set(email);
 
@@ -45,11 +49,11 @@ export class ResetPasswordComponent implements OnInit {
   }
 
   public togglePasswordVisibility(): void {
-    this.passwordVisible.update(v => !v);
+    this.passwordVisible.update((v) => !v);
   }
 
   public toggleConfirmPasswordVisibility(): void {
-    this.confirmPasswordVisible.update(v => !v);
+    this.confirmPasswordVisible.update((v) => !v);
   }
 
   public get hasMinLength(): boolean {
@@ -94,14 +98,14 @@ export class ResetPasswordComponent implements OnInit {
     const payload: ResetPasswordRequest = {
       token: resetToken,
       newPassword: newPwd,
-      emailOrStaffId: this.emailOrStaffId().trim() || undefined
+      emailOrStaffId: this.emailOrStaffId().trim() || undefined,
     };
 
     this.http.post<ResetPasswordResponse>('/api/v1/auth/reset-password', payload).subscribe({
       next: (response) => {
         this.isLoading.set(false);
         this.successMessage.set(response.message || 'Password successfully updated.');
-        
+
         setTimeout(() => {
           this.router.navigate(['/login']);
         }, 2000);
@@ -109,8 +113,10 @@ export class ResetPasswordComponent implements OnInit {
       error: (error: HttpErrorResponse) => {
         this.isLoading.set(false);
         const apiError = error.error as ApiErrorResponse | undefined;
-        this.errorMessage.set(apiError?.detail || 'Failed to reset password. The link may have expired.');
-      }
+        this.errorMessage.set(
+          apiError?.detail || 'Failed to reset password. The link may have expired.',
+        );
+      },
     });
   }
 }

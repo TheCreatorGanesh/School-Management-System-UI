@@ -18,7 +18,10 @@ export interface UploadedDoc {
   templateUrl: './onboarding.component.html',
 })
 export class OnboardingComponent {
-  constructor(private http: HttpClient, private router: Router) { }
+  constructor(
+    private http: HttpClient,
+    private router: Router,
+  ) {}
   // Teacher Onboarding Signals
   public readonly teacherName = signal('');
   public readonly teacherEmail = signal('');
@@ -33,15 +36,15 @@ export class OnboardingComponent {
   public readonly teacherPhoto = signal<File | null>(null);
   public readonly teacherPhotoUrl = signal<string | null>(null);
   public readonly teacherPhotoName = signal<string>('');
-  
+
   // Multi-document uploads
   public readonly uploadedDocs = signal<UploadedDoc[]>([
     {
       id: '1',
       fileName: 'transcript_sterling.pdf',
       description: 'Official Transcript',
-      isEditing: false
-    }
+      isEditing: false,
+    },
   ]);
 
   public readonly teacherSubmitting = signal(false);
@@ -83,16 +86,16 @@ export class OnboardingComponent {
     if (input.files && input.files[0]) {
       const file = input.files[0];
       const description = this.docDescription().trim() || 'Supporting Document';
-      
-      this.uploadedDocs.update(docs => [
+
+      this.uploadedDocs.update((docs) => [
         ...docs,
         {
           id: Date.now().toString(),
           fileName: file.name,
           description: description,
           file: file,
-          isEditing: false
-        }
+          isEditing: false,
+        },
       ]);
 
       // Reset the document inputs
@@ -102,31 +105,42 @@ export class OnboardingComponent {
   }
 
   public removeDoc(id: string): void {
-    this.uploadedDocs.update(docs => docs.filter(doc => doc.id !== id));
+    this.uploadedDocs.update((docs) => docs.filter((doc) => doc.id !== id));
   }
 
   public toggleEditDoc(id: string): void {
-    this.uploadedDocs.update(docs => docs.map(doc => {
-      if (doc.id === id) {
-        return { ...doc, isEditing: !doc.isEditing };
-      }
-      return doc;
-    }));
+    this.uploadedDocs.update((docs) =>
+      docs.map((doc) => {
+        if (doc.id === id) {
+          return { ...doc, isEditing: !doc.isEditing };
+        }
+        return doc;
+      }),
+    );
   }
 
   public updateDocDescription(id: string, newDesc: string): void {
-    this.uploadedDocs.update(docs => docs.map(doc => {
-      if (doc.id === id) {
-        return { ...doc, description: newDesc || 'Supporting Document', isEditing: false };
-      }
-      return doc;
-    }));
+    this.uploadedDocs.update((docs) =>
+      docs.map((doc) => {
+        if (doc.id === id) {
+          return { ...doc, description: newDesc || 'Supporting Document', isEditing: false };
+        }
+        return doc;
+      }),
+    );
   }
 
   public onTeacherSubmit(event: Event): void {
     event.preventDefault();
-    if (!this.teacherName().trim() || !this.teacherEmail().trim() || !this.teacherQualification().trim() || !this.teacherDept().trim()) {
-      this.teacherError.set('Please fill in all required fields (Full Name, Employee Email, Highest Qualification, and Faculty Department).');
+    if (
+      !this.teacherName().trim() ||
+      !this.teacherEmail().trim() ||
+      !this.teacherQualification().trim() ||
+      !this.teacherDept().trim()
+    ) {
+      this.teacherError.set(
+        'Please fill in all required fields (Full Name, Employee Email, Highest Qualification, and Faculty Department).',
+      );
       return;
     }
 
@@ -146,24 +160,26 @@ export class OnboardingComponent {
       teacherEmail: this.teacherEmail().trim(),
       contactNumber: this.teacherContact().trim() || null,
       professionalBio: this.teacherBio().trim() || null,
-      photoUrl: this.teacherPhotoUrl() || null
+      photoUrl: this.teacherPhotoUrl() || null,
     };
 
-    this.http.post<any>('/api/v1/faculty/onboard', payload, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    }).subscribe({
-      next: () => {
-        this.teacherSubmitting.set(false);
-        this.teacherSuccess.set(true);
-      },
-      error: (error: HttpErrorResponse) => {
-        this.teacherSubmitting.set(false);
-        const apiError = error.error as { detail?: string } | undefined;
-        this.teacherError.set(apiError?.detail || 'Teacher onboarding could not be completed.');
-      }
-    });
+    this.http
+      .post<any>('/api/v1/faculty/onboard', payload, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      })
+      .subscribe({
+        next: () => {
+          this.teacherSubmitting.set(false);
+          this.teacherSuccess.set(true);
+        },
+        error: (error: HttpErrorResponse) => {
+          this.teacherSubmitting.set(false);
+          const apiError = error.error as { detail?: string } | undefined;
+          this.teacherError.set(apiError?.detail || 'Teacher onboarding could not be completed.');
+        },
+      });
   }
 
   public resetTeacherForm(): void {
@@ -182,8 +198,8 @@ export class OnboardingComponent {
         id: '1',
         fileName: 'transcript_sterling.pdf',
         description: 'Official Transcript',
-        isEditing: false
-      }
+        isEditing: false,
+      },
     ]);
   }
 }
