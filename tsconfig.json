@@ -11,6 +11,9 @@
     "isolatedModules": true,
     "experimentalDecorators": true,
     "importHelpers": true,
+    "types": [
+      "node"
+    ],
     "target": "ES2022",
     "module": "preserve"
   },
