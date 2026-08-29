@@ -15,7 +15,7 @@ export class SidebarService {
   });
 
   constructor() {
-    if (typeof window !== 'undefined') {
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
       this.mediaQuery = window.matchMedia('(max-width: 767px)');
 
       const handleMatch = (mql: MediaQueryList | MediaQueryListEvent) => {
@@ -26,7 +26,11 @@ export class SidebarService {
       };
 
       handleMatch(this.mediaQuery);
-      this.mediaQuery.addEventListener('change', handleMatch);
+      if (typeof this.mediaQuery.addEventListener === 'function') {
+        this.mediaQuery.addEventListener('change', handleMatch);
+      } else if (typeof (this.mediaQuery as MediaQueryList & { addListener?: (listener: (ev: MediaQueryListEvent) => void) => void }).addListener === 'function') {
+        (this.mediaQuery as MediaQueryList & { addListener?: (listener: (ev: MediaQueryListEvent) => void) => void }).addListener?.(handleMatch as (ev: MediaQueryListEvent) => void);
+      }
     }
   }
 

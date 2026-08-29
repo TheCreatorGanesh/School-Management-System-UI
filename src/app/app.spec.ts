@@ -9,9 +9,14 @@ describe('App', () => {
     }).compileComponents();
   });
 
-  it('should create the app', () => {
+  it('should create the app and render the root shell', () => {
     const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;
+    fixture.detectChanges();
     expect(app).toBeTruthy();
+    expect(app.helpOpen()).toBe(false);
+    app.toggleHelp();
+    expect(app.helpOpen()).toBe(true);
   });
 });
+
