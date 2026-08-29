@@ -19,4 +19,3 @@ describe('App', () => {
     expect(app.helpOpen()).toBe(true);
   });
 });
-

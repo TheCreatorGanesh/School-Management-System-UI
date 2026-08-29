@@ -18,7 +18,7 @@ describe('AuthGuard', () => {
     router = TestBed.inject(Router);
   });
 
-  const makeState = (url: string): RouterStateSnapshot => ({ url } as RouterStateSnapshot);
+  const makeState = (url: string): RouterStateSnapshot => ({ url }) as RouterStateSnapshot;
 
   it('allows access when a valid token and user payload exist', () => {
     localStorage.setItem('sms_token', 'token-123');
@@ -62,7 +62,9 @@ describe('AuthGuard', () => {
     const result = guard.canActivate({} as ActivatedRouteSnapshot, makeState('/student-registry'));
 
     expect(result).toBe(false);
-    expect(navigateSpy).toHaveBeenCalledWith(['/login'], { queryParams: { returnUrl: '/student-registry' } });
+    expect(navigateSpy).toHaveBeenCalledWith(['/login'], {
+      queryParams: { returnUrl: '/student-registry' },
+    });
   });
 
   it('uses the legacy auth token when sms_token is missing', () => {

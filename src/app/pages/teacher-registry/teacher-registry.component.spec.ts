@@ -50,17 +50,19 @@ describe('TeacherRegistryComponent', () => {
     });
 
     request.flush({
-      teachers: [{
-        employeeId: 'T-1',
-        name: 'Prof. Jane Smith',
-        email: 'jane@example.com',
-        contact: '222-2222',
-        qualification: 'MBA',
-        department: 'Math',
-        status: 'Active',
-        photoUrl: null,
-        username: 'jane',
-      }],
+      teachers: [
+        {
+          employeeId: 'T-1',
+          name: 'Prof. Jane Smith',
+          email: 'jane@example.com',
+          contact: '222-2222',
+          qualification: 'MBA',
+          department: 'Math',
+          status: 'Active',
+          photoUrl: null,
+          username: 'jane',
+        },
+      ],
       totalTeachers: 1,
       page: 1,
       pageSize: 8,
@@ -105,19 +107,25 @@ describe('TeacherRegistryComponent', () => {
     localStorage.setItem('authToken', 'token-456');
     component.totalPages.set(4);
     component.setPage(2);
-    const pageRequest = httpTesting.expectOne((req) => req.url === '/api/v1/faculty' && req.params.get('page') === '2');
+    const pageRequest = httpTesting.expectOne(
+      (req) => req.url === '/api/v1/faculty' && req.params.get('page') === '2',
+    );
     pageRequest.flush({ teachers: [], totalTeachers: 0, page: 2, pageSize: 8, totalPages: 4 });
     expect(component.currentPage()).toBe(2);
 
     component.activeStatus.set('On Leave');
     const statusEvent = { target: { value: 'On Leave' } } as unknown as Event;
     component.setStatus(statusEvent);
-    const statusRequest = httpTesting.expectOne((req) => req.url === '/api/v1/faculty' && req.params.get('status') === 'On Leave');
+    const statusRequest = httpTesting.expectOne(
+      (req) => req.url === '/api/v1/faculty' && req.params.get('status') === 'On Leave',
+    );
     statusRequest.flush({ teachers: [], totalTeachers: 0, page: 1, pageSize: 8, totalPages: 1 });
 
     const departmentEvent = { target: { value: 'Math' } } as unknown as Event;
     component.setDepartment(departmentEvent);
-    const deptRequest = httpTesting.expectOne((req) => req.url === '/api/v1/faculty' && req.params.get('department') === 'Math');
+    const deptRequest = httpTesting.expectOne(
+      (req) => req.url === '/api/v1/faculty' && req.params.get('department') === 'Math',
+    );
     deptRequest.flush({ teachers: [], totalTeachers: 0, page: 1, pageSize: 8, totalPages: 1 });
 
     expect(component.statusClass('On Leave')).toContain('slate');
@@ -128,9 +136,16 @@ describe('TeacherRegistryComponent', () => {
     localStorage.setItem('authToken', 'token-456');
     fixture.detectChanges();
     const request = httpTesting.expectOne((req) => {
-      return req.url === '/api/v1/faculty' && req.params.get('page') === '1' && req.params.get('limit') === '8';
+      return (
+        req.url === '/api/v1/faculty' &&
+        req.params.get('page') === '1' &&
+        req.params.get('limit') === '8'
+      );
     });
-    request.flush({ detail: 'Faculty unavailable' }, { status: 503, statusText: 'Service Unavailable' });
+    request.flush(
+      { detail: 'Faculty unavailable' },
+      { status: 503, statusText: 'Service Unavailable' },
+    );
 
     expect(component.error()).toBe('Faculty unavailable');
     expect(component.isLoading()).toBe(false);

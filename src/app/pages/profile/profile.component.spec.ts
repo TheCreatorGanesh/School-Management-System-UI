@@ -125,7 +125,9 @@ describe('ProfileComponent', () => {
 
     component.changePassword();
 
-    expect(component.passwordChangeError()).toBe('New password cannot be the same as current password.');
+    expect(component.passwordChangeError()).toBe(
+      'New password cannot be the same as current password.',
+    );
 
     component.currentPassword.set('old-password');
     component.newPassword.set('new-password');

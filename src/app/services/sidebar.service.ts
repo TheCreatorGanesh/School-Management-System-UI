@@ -28,8 +28,18 @@ export class SidebarService {
       handleMatch(this.mediaQuery);
       if (typeof this.mediaQuery.addEventListener === 'function') {
         this.mediaQuery.addEventListener('change', handleMatch);
-      } else if (typeof (this.mediaQuery as MediaQueryList & { addListener?: (listener: (ev: MediaQueryListEvent) => void) => void }).addListener === 'function') {
-        (this.mediaQuery as MediaQueryList & { addListener?: (listener: (ev: MediaQueryListEvent) => void) => void }).addListener?.(handleMatch as (ev: MediaQueryListEvent) => void);
+      } else if (
+        typeof (
+          this.mediaQuery as MediaQueryList & {
+            addListener?: (listener: (ev: MediaQueryListEvent) => void) => void;
+          }
+        ).addListener === 'function'
+      ) {
+        (
+          this.mediaQuery as MediaQueryList & {
+            addListener?: (listener: (ev: MediaQueryListEvent) => void) => void;
+          }
+        ).addListener?.(handleMatch as (ev: MediaQueryListEvent) => void);
       }
     }
   }

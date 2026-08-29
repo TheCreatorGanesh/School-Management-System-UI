@@ -97,7 +97,9 @@ describe('StudentRegistryComponent', () => {
     component.totalPages.set(3);
     component.setPage(2);
 
-    const request = httpTesting.expectOne((req) => req.url === '/api/v1/students' && req.params.get('page') === '2');
+    const request = httpTesting.expectOne(
+      (req) => req.url === '/api/v1/students' && req.params.get('page') === '2',
+    );
     request.flush({ students: [], totalStudents: 0, page: 2, pageSize: 8, totalPages: 3 });
 
     expect(component.currentPage()).toBe(2);
@@ -110,7 +112,11 @@ describe('StudentRegistryComponent', () => {
     fixture.detectChanges();
 
     const request = httpTesting.expectOne((req) => {
-      return req.url === '/api/v1/students' && req.params.get('page') === '1' && req.params.get('limit') === '8';
+      return (
+        req.url === '/api/v1/students' &&
+        req.params.get('page') === '1' &&
+        req.params.get('limit') === '8'
+      );
     });
     request.flush({ detail: 'Server issue' }, { status: 500, statusText: 'Internal Server Error' });
 

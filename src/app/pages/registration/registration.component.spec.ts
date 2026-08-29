@@ -89,10 +89,7 @@ describe('RegistrationComponent', () => {
     component.onStudentSubmit(new Event('submit'));
 
     const request = httpTesting.expectOne('/api/admissions/register');
-    request.flush(
-      { detail: 'Email already registered' },
-      { status: 409, statusText: 'Conflict' },
-    );
+    request.flush({ detail: 'Email already registered' }, { status: 409, statusText: 'Conflict' });
 
     expect(component.studentError()).toBe('Email already registered');
     expect(component.studentSubmitting()).toBe(false);

@@ -16,7 +16,12 @@ describe('ResetPasswordComponent', () => {
       providers: [
         {
           provide: ActivatedRoute,
-          useValue: { queryParams: { subscribe: (cb: (params: any) => void) => cb({ token: 'reset-token', email: 'staff@example.com' }) } },
+          useValue: {
+            queryParams: {
+              subscribe: (cb: (params: any) => void) =>
+                cb({ token: 'reset-token', email: 'staff@example.com' }),
+            },
+          },
         },
       ],
     }).compileComponents();

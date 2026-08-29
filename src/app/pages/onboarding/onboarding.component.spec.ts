@@ -112,10 +112,7 @@ describe('OnboardingComponent', () => {
     component.onTeacherSubmit(new Event('submit'));
 
     const request = httpTesting.expectOne('/api/v1/faculty/onboard');
-    request.flush(
-      { detail: 'Email already registered' },
-      { status: 409, statusText: 'Conflict' },
-    );
+    request.flush({ detail: 'Email already registered' }, { status: 409, statusText: 'Conflict' });
 
     expect(component.teacherError()).toBe('Email already registered');
     expect(component.teacherSubmitting()).toBe(false);
