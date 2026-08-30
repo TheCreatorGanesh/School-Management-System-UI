@@ -4,6 +4,7 @@ import { routes } from './app.routes';
 import { LoginComponent } from './pages/login/login.component';
 import { LogoutComponent } from './pages/logout/logout.component';
 import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password.component';
+import { GuestGuard } from './guards/guest.guard';
 import { ResetPasswordComponent } from './pages/reset-password/reset-password.component';
 import { MainLayoutComponent } from './layout/main-layout.component';
 
@@ -25,6 +26,7 @@ describe('App routes', () => {
     const resetRoute = routes.find((route) => route.path === 'reset-password');
 
     expect(loginRoute?.component).toBe(LoginComponent);
+    expect(loginRoute?.canActivate).toContain(GuestGuard);
     expect(logoutRoute?.component).toBe(LogoutComponent);
     expect(forgotRoute?.component).toBe(ForgotPasswordComponent);
     expect(resetRoute?.component).toBe(ResetPasswordComponent);

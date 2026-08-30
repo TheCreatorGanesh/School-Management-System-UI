@@ -86,6 +86,34 @@ test.describe('Route Guard Protection', () => {
   });
 
   // ──────────────────────────────────────────────
+  // Authenticated user trying to access /login
+  // ──────────────────────────────────────────────
+
+  test('authenticated user is redirected away from /login to / @smoke', async ({ page }) => {
+    await seedAuth(page);
+    await page.goto('/login');
+    await expect(page).not.toHaveURL(/login/);
+  });
+
+  test('authenticated user navigating to /login with returnUrl is redirected to returnUrl', async ({
+    page,
+  }) => {
+    await seedAuth(page);
+    await page.goto('/login?returnUrl=/student-registry');
+    await page.waitForURL('**/student-registry');
+    await expect(page).toHaveURL(/student-registry/);
+  });
+
+  test('authenticated user with mustResetPassword navigating to /login is redirected to /profile', async ({
+    page,
+  }) => {
+    await seedAuth(page, MUST_RESET_USER);
+    await page.goto('/login');
+    await page.waitForURL('**/profile');
+    await expect(page).toHaveURL(/profile/);
+  });
+
+  // ──────────────────────────────────────────────
   // mustResetPassword enforcement
   // ──────────────────────────────────────────────
 
