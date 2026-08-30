@@ -54,6 +54,9 @@ describe('LoginComponent', () => {
 
     try {
       const navigateSpy = vi.spyOn(router, 'navigate');
+      const validJwt = `${btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' }))}.${btoa(
+        JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 3600, sub: 'EMP-001' }),
+      )}.signature`;
 
       component.loginStaffId.set('EMP-001');
       component.loginPassword.set('password123');
@@ -71,10 +74,10 @@ describe('LoginComponent', () => {
         rememberMe: true,
       });
 
-      request.flush({ token: 'jwt-token', user: { mustResetPassword: true } });
+      request.flush({ token: validJwt, user: { mustResetPassword: true } });
       vi.advanceTimersByTime(900);
 
-      expect(authService.getToken()).toBe('jwt-token');
+      expect(authService.getToken()).toBe(validJwt);
       expect(authService.isLoggedIn()).toBe(true);
       expect(component.loginSuccess()).toBe(true);
       expect(navigateSpy).toHaveBeenCalledWith(['/profile']);
@@ -88,6 +91,9 @@ describe('LoginComponent', () => {
 
     try {
       const navigateSpy = vi.spyOn(router, 'navigate');
+      const validJwtTwo = `${btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' }))}.${btoa(
+        JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 3600, sub: 'EMP-002' }),
+      )}.signature`;
       window.history.pushState({}, '', '/login?returnUrl=%2Fstudent-registry');
 
       component.loginStaffId.set('EMP-002');
@@ -97,7 +103,7 @@ describe('LoginComponent', () => {
 
       const request = httpTesting.expectOne('/api/v1/auth/login');
       request.flush({
-        token: 'jwt-token-two',
+        token: validJwtTwo,
         user: { mustResetPassword: false },
       });
 

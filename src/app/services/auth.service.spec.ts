@@ -5,6 +5,18 @@ import { of } from 'rxjs';
 import { AuthService } from './auth.service';
 import { SidebarService } from './sidebar.service';
 
+function createTestJwt(expOffsetSeconds = 3600, extraClaims = {}): string {
+  const header = btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
+  const payload = btoa(
+    JSON.stringify({
+      exp: Math.floor(Date.now() / 1000) + expOffsetSeconds,
+      sub: 'user123',
+      ...extraClaims,
+    }),
+  );
+  return `${header}.${payload}.mock-signature`;
+}
+
 describe('AuthService', () => {
   let service: AuthService;
   let http: HttpClient;
@@ -31,20 +43,50 @@ describe('AuthService', () => {
     sidebarService.setHovered(true);
     expect(sidebarService.isSidebarOpen()).toBe(true);
 
-    service.login('abc-token');
+    const token = createTestJwt(3600);
+    service.login(token);
 
-    expect(localStorage.getItem('sms_token')).toBe('abc-token');
-    expect(localStorage.getItem('authToken')).toBe('abc-token');
+    expect(localStorage.getItem('sms_token')).toBe(token);
+    expect(localStorage.getItem('authToken')).toBe(token);
     expect(sidebarService.isSidebarOpen()).toBe(false);
   });
 
-  it('returns true when either token key is present', () => {
-    localStorage.setItem('sms_token', 'token-1');
+  it('returns true for isLoggedIn when a valid non-expired token is present in either key', () => {
+    const validToken = createTestJwt(3600);
+    localStorage.setItem('sms_token', validToken);
     expect(service.isLoggedIn()).toBe(true);
 
     localStorage.removeItem('sms_token');
-    localStorage.setItem('authToken', 'token-2');
+    localStorage.setItem('authToken', validToken);
     expect(service.isLoggedIn()).toBe(true);
+  });
+
+  it('returns false for isLoggedIn when token is expired or malformed', () => {
+    const expiredToken = createTestJwt(-100);
+    localStorage.setItem('sms_token', expiredToken);
+    expect(service.isLoggedIn()).toBe(false);
+    expect(service.isTokenValid()).toBe(false);
+    expect(service.isTokenExpired()).toBe(true);
+
+    localStorage.setItem('sms_token', 'malformed.token');
+    expect(service.isLoggedIn()).toBe(false);
+  });
+
+  it('decodes token payload correctly', () => {
+    const token = createTestJwt(3600, { email: 'admin@school.com', role: 'Admin' });
+    localStorage.setItem('sms_token', token);
+    const payload = service.decodeToken();
+    expect(payload).toBeTruthy();
+    expect(payload?.email).toBe('admin@school.com');
+    expect(payload?.role).toBe('Admin');
+  });
+
+  it('returns null when decoding invalid or non-JWT tokens', () => {
+    localStorage.setItem('sms_token', 'not-a-jwt');
+    expect(service.decodeToken()).toBeNull();
+
+    localStorage.removeItem('sms_token');
+    expect(service.decodeToken()).toBeNull();
   });
 
   it('returns the current token from either storage key', () => {
@@ -62,8 +104,9 @@ describe('AuthService', () => {
     sidebarService.setHovered(true);
     expect(sidebarService.isSidebarOpen()).toBe(true);
 
-    localStorage.setItem('sms_token', 'token-1');
-    localStorage.setItem('authToken', 'token-1');
+    const token = createTestJwt(3600);
+    localStorage.setItem('sms_token', token);
+    localStorage.setItem('authToken', token);
     localStorage.setItem('authUser', JSON.stringify({ id: 1 }));
 
     const postSpy = vi.spyOn(http, 'post').mockReturnValue(of(null));
@@ -86,3 +129,4 @@ describe('AuthService', () => {
     expect(localStorage.getItem('sms_token')).toBeNull();
   });
 });
+

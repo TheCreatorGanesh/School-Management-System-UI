@@ -30,12 +30,13 @@ describe('App routes', () => {
     expect(resetRoute?.component).toBe(ResetPasswordComponent);
   });
 
-  it('defines a protected route wrapper with auth guard', () => {
+  it('defines a protected route wrapper with auth guard and child guard', () => {
     const protectedRoute = routes.find((route) => route.path === '');
 
     expect(protectedRoute).toBeTruthy();
     expect(protectedRoute?.component).toBe(MainLayoutComponent);
     expect(protectedRoute?.canActivate).toBeDefined();
+    expect(protectedRoute?.canActivateChild).toBeDefined();
   });
 
   it('redirects unknown paths back to home', () => {

@@ -33,7 +33,9 @@ test.describe('Authentication Flows', () => {
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify({
-          token: 'fake-jwt-token-12345',
+          token: `${btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' }))}.${btoa(
+            JSON.stringify({ exp: 2524608000, sub: 'test_staff_01' }),
+          )}.e2e-signature`,
           user: DEFAULT_USER,
         }),
       });
@@ -72,7 +74,9 @@ test.describe('Authentication Flows', () => {
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify({
-          token: 'fake-jwt-token-reset',
+          token: `${btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' }))}.${btoa(
+            JSON.stringify({ exp: 2524608000, sub: 'reset_staff_01' }),
+          )}.e2e-signature`,
           user: MUST_RESET_USER,
         }),
       });

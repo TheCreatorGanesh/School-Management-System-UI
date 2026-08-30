@@ -11,8 +11,10 @@ const TOKEN_KEY = 'sms_token';
 const LEGACY_TOKEN_KEY = 'authToken';
 const USER_KEY = 'authUser';
 
-/** A minimal fake JWT-shaped token for seeding localStorage. */
-const FAKE_TOKEN = 'e2e-test-token-abc123';
+/** A minimal fake JWT-shaped token for seeding localStorage with future expiry. */
+const FAKE_TOKEN = `${btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' }))}.${btoa(
+  JSON.stringify({ exp: 2524608000, sub: 'test_staff_01' }),
+)}.e2e-signature`;
 
 /** Default user profile without mustResetPassword. */
 export const DEFAULT_USER = {

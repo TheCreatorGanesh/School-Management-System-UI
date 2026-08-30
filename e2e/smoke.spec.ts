@@ -42,7 +42,12 @@ test.describe('Smoke Tests @smoke', () => {
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify({ token: 'smoke-test-token', user: DEFAULT_USER }),
+        body: JSON.stringify({
+          token: `${btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' }))}.${btoa(
+            JSON.stringify({ exp: 2524608000, sub: 'test_staff_01' }),
+          )}.smoke-signature`,
+          user: DEFAULT_USER,
+        }),
       });
     });
 
