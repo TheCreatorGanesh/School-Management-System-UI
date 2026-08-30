@@ -56,7 +56,10 @@ describe('AuthGuard', () => {
 
     const navigateSpy = vi.spyOn(router, 'navigate');
 
-    const result = guard.canActivateChild({} as ActivatedRouteSnapshot, makeState('/teacher-registry'));
+    const result = guard.canActivateChild(
+      {} as ActivatedRouteSnapshot,
+      makeState('/teacher-registry'),
+    );
 
     expect(result).toBe(true);
     expect(navigateSpy).not.toHaveBeenCalled();
@@ -139,4 +142,3 @@ describe('AuthGuard', () => {
     expect(navigateSpy).not.toHaveBeenCalled();
   });
 });
-

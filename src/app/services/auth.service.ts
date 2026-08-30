@@ -60,7 +60,7 @@ export class AuthService {
         atob(base64)
           .split('')
           .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-          .join('')
+          .join(''),
       );
       return JSON.parse(jsonPayload);
     } catch {
@@ -92,4 +92,3 @@ export class AuthService {
     return localStorage.getItem(this.smsKey) || localStorage.getItem(this.legacyKey);
   }
 }
-

@@ -129,4 +129,3 @@ describe('AuthService', () => {
     expect(localStorage.getItem('sms_token')).toBeNull();
   });
 });
-
