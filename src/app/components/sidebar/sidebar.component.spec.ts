@@ -37,4 +37,15 @@ describe('SidebarComponent', () => {
 
     expect(navigateSpy).toHaveBeenCalledWith(['/logout']);
   });
+
+  it('resets hover state on navigation end', async () => {
+    const router = TestBed.inject(Router);
+    sidebarService.setHovered(true);
+    expect(sidebarService.isHovered()).toBe(true);
+
+    await router.navigateByUrl('/');
+    fixture.detectChanges();
+
+    expect(sidebarService.isHovered()).toBe(false);
+  });
 });

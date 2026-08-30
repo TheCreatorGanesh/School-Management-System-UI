@@ -29,9 +29,11 @@ export class SidebarComponent {
   }
 
   constructor() {
+    this.sidebarService.setHovered(false);
     this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
       .subscribe(() => {
+        this.sidebarService.setHovered(false);
         if (this.sidebarService.isMobile()) {
           this.sidebarService.close();
         }

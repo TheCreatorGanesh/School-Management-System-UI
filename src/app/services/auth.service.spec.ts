@@ -3,6 +3,7 @@ import { HttpClient, provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
 import { of } from 'rxjs';
 import { AuthService } from './auth.service';
+import { SidebarService } from './sidebar.service';
 
 describe('AuthService', () => {
   let service: AuthService;
@@ -24,11 +25,17 @@ describe('AuthService', () => {
     httpTesting.verify();
   });
 
-  it('stores a token in both the new and legacy localStorage keys', () => {
+  it('stores a token in both the new and legacy localStorage keys and closes sidebar', () => {
+    const sidebarService = TestBed.inject(SidebarService);
+    sidebarService.toggle();
+    sidebarService.setHovered(true);
+    expect(sidebarService.isSidebarOpen()).toBe(true);
+
     service.login('abc-token');
 
     expect(localStorage.getItem('sms_token')).toBe('abc-token');
     expect(localStorage.getItem('authToken')).toBe('abc-token');
+    expect(sidebarService.isSidebarOpen()).toBe(false);
   });
 
   it('returns true when either token key is present', () => {
@@ -49,7 +56,12 @@ describe('AuthService', () => {
     expect(service.getToken()).toBe('legacy-token');
   });
 
-  it('clears all auth values on logout', () => {
+  it('clears all auth values and closes sidebar on logout', () => {
+    const sidebarService = TestBed.inject(SidebarService);
+    sidebarService.toggle();
+    sidebarService.setHovered(true);
+    expect(sidebarService.isSidebarOpen()).toBe(true);
+
     localStorage.setItem('sms_token', 'token-1');
     localStorage.setItem('authToken', 'token-1');
     localStorage.setItem('authUser', JSON.stringify({ id: 1 }));
@@ -62,6 +74,7 @@ describe('AuthService', () => {
     expect(localStorage.getItem('sms_token')).toBeNull();
     expect(localStorage.getItem('authToken')).toBeNull();
     expect(localStorage.getItem('authUser')).toBeNull();
+    expect(sidebarService.isSidebarOpen()).toBe(false);
   });
 
   it('does not call logout endpoint if no token exists', () => {

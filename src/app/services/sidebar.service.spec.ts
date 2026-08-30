@@ -29,8 +29,18 @@ describe('SidebarService', () => {
     service.setHovered(false);
     expect(service.isHovered()).toBe(false);
 
+    service.setHovered(true);
     service.close();
     expect(service.isPinned()).toBe(false);
+    expect(service.isHovered()).toBe(false);
+    expect(service.isSidebarOpen()).toBe(false);
+
+    service.toggle();
+    service.setHovered(true);
+    service.reset();
+    expect(service.isPinned()).toBe(false);
+    expect(service.isHovered()).toBe(false);
+    expect(service.isSidebarOpen()).toBe(false);
   });
 
   it('collapses pinned state when mobile mode is active', () => {

@@ -50,6 +50,11 @@ export class SidebarService {
 
   public close(): void {
     this.isPinned.set(false);
+    this.isHovered.set(false);
+  }
+
+  public reset(): void {
+    this.close();
   }
 
   public setHovered(hovered: boolean): void {
