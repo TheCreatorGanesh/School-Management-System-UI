@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "prestart": "npm run format:check",
-    "start": "ng serve --proxy-config proxy.conf.json",
+    "start": "ng serve --proxy-config proxy.conf.json --watch --live-reload",
     "prebuild": "npm run format:check",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",

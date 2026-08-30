@@ -9,6 +9,7 @@ COMPOSE_FILE="$API_DIR/docker/docker-compose.local.yml"
 COMPOSE_PROJECT="school-management-local"
 DB_CONTAINER="postgress-schooladmissions-local"
 ENV_FILE="$API_DIR/docker/.env"
+mode="${1:-all}"
 
 api_pid=""
 ui_pid=""
@@ -18,6 +19,11 @@ fail() {
   printf 'Error: %s\n' "$1" >&2
   exit 1
 }
+
+case "$mode" in
+  all|api) ;;
+  *) fail "Usage: $0 [all|api]" ;;
+esac
 
 cleanup() {
   trap - INT TERM EXIT
@@ -40,9 +46,12 @@ cleanup() {
 
 command -v podman >/dev/null 2>&1 || fail "podman is required."
 command -v dotnet >/dev/null 2>&1 || fail ".NET SDK (dotnet) is required."
-command -v npm >/dev/null 2>&1 || fail "npm is required."
 [[ -f "$COMPOSE_FILE" ]] || fail "Cannot find $COMPOSE_FILE."
-[[ -d "$UI_DIR/node_modules" ]] || fail "UI dependencies are missing. Run 'npm install' in $UI_DIR."
+
+if [[ "$mode" == all ]]; then
+  command -v npm >/dev/null 2>&1 || fail "npm is required."
+  [[ -d "$UI_DIR/node_modules" ]] || fail "UI dependencies are missing. Run 'npm install' in $UI_DIR."
+fi
 
 if [[ -f "$ENV_FILE" ]]; then
   set -a
@@ -91,16 +100,22 @@ printf 'Starting API on http://localhost:5005...\n'
 ) &
 api_pid=$!
 
-printf 'Starting UI on http://localhost:4200...\n'
-(
-  cd "$UI_DIR" || exit
-  npm start
-) &
-ui_pid=$!
-
-printf 'All services are running. Press Ctrl+C to stop the UI, API, and PostgreSQL.\n'
-while kill -0 "$api_pid" 2>/dev/null && kill -0 "$ui_pid" 2>/dev/null; do
-  sleep 1
-done
+if [[ "$mode" == all ]]; then
+  printf 'Starting UI on http://localhost:4200...\n'
+  (
+    cd "$UI_DIR" || exit
+    npm start
+  ) &
+  ui_pid=$!
+  printf 'All services are running. Press Ctrl+C to stop the UI, API, and PostgreSQL.\n'
+  while kill -0 "$api_pid" 2>/dev/null && kill -0 "$ui_pid" 2>/dev/null; do
+    sleep 1
+  done
+else
+  printf 'API and PostgreSQL are running. Press Ctrl+C to stop them.\n'
+  while kill -0 "$api_pid" 2>/dev/null; do
+    sleep 1
+  done
+fi
 
 exit 1
