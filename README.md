@@ -18,6 +18,16 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+### Start UI, API, and PostgreSQL together
+
+From this directory, run:
+
+```bash
+./start-local.sh
+```
+
+The script starts the Podman machine when needed, runs PostgreSQL from the API repository's local compose file, and starts the API and UI. Press `Ctrl+C` to stop all three services.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
