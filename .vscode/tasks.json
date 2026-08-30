@@ -3,6 +3,29 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "Stop UI, API, and PostgreSQL",
+      "type": "shell",
+      "command": "pkill -f 'SchoolAdmissions.API/bin/.*SchoolAdmissions.API' 2>/dev/null || true; pkill -f 'ng serve --proxy-config proxy.conf.json' 2>/dev/null || true; podman stop postgress-schooladmissions-local 2>/dev/null || true",
+      "problemMatcher": []
+    },
+    {
+      "label": "Start UI, API, and PostgreSQL",
+      "type": "shell",
+      "command": "${workspaceFolder}/start-local.sh",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "school-management-system",
+        "pattern": {
+          "regexp": "^$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^Starting PostgreSQL with Podman\\.\\.\\.$",
+          "endsPattern": "^All services are running\\. Press Ctrl\\+C to stop the UI, API, and PostgreSQL\\.$"
+        }
+      }
+    },
+    {
       "type": "npm",
       "script": "start",
       "isBackground": true,
