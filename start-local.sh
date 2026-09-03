@@ -95,7 +95,7 @@ printf 'Starting API on http://localhost:5005...\n'
   cd "$API_DIR/src/SchoolAdmissions.API" || exit
   ASPNETCORE_ENVIRONMENT=Development \
   ASPNETCORE_URLS=http://localhost:5005 \
-  ConnectionStrings__PostgreSQL="Host=localhost;Port=5432;Database=${POSTGRES_DB:-SchoolAdmissionDb};Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD:-postgres}" \
+  ConnectionStrings__PostgreSQL="Host=localhost;Port=5432;Database=${POSTGRES_DB:-SchoolManagement};Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD:-postgres}" \
   dotnet run --no-launch-profile
 ) &
 api_pid=$!
