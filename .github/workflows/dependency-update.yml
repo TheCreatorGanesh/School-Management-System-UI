@@ -41,7 +41,7 @@ jobs:
         run: npm run build
 
       - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           commit-message: 'chore(deps): periodic npm dependencies update'
           title: 'chore(deps): periodic npm dependencies update'
