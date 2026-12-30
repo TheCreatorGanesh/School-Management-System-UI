@@ -33,7 +33,7 @@ Add these under **GitHub Repository → Settings → Secrets and variables → A
 | :------------------------ | :------------------------------------------------------------- | :------------------------------------------------------------------- |
 | `COVERAGE_SUMMARY_FILE`   | `./coverage/school-management-system-ui/coverage-summary.json` | Path to JSON coverage summary                                        |
 | `COVERAGE_REPORT_DIR`     | `./coverage/school-management-system-ui`                       | Directory containing coverage reports                                |
-| `COVERAGE_THRESHOLD`      | `90.0`                                                         | Minimum required line coverage percentage                            |
+| `COVERAGE_THRESHOLD`      | `90`                                                           | Minimum required line coverage percentage                            |
 | `COVERAGE_ARTIFACT_NAME`  | `ui-code-coverage-report`                                      | Uploaded workflow artifact name                                      |
 | `ARTIFACT_RETENTION_DAYS` | `14`                                                           | Artifact retention period (days) for coverage and Playwright reports |
 
@@ -82,7 +82,7 @@ gh variable set RUNNER_OS --body "ubuntu-latest"
 gh variable set NODE_VERSION --body "22"
 gh variable set COVERAGE_SUMMARY_FILE --body "./coverage/school-management-system-ui/coverage-summary.json"
 gh variable set COVERAGE_REPORT_DIR --body "./coverage/school-management-system-ui"
-gh variable set COVERAGE_THRESHOLD --body "90.0"
+gh variable set COVERAGE_THRESHOLD --body "90"
 gh variable set COVERAGE_ARTIFACT_NAME --body "ui-code-coverage-report"
 gh variable set ARTIFACT_RETENTION_DAYS --body "14"
 gh variable set NPM_AUDIT_LEVEL --body "high"
