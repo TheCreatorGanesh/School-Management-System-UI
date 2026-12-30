@@ -6,6 +6,12 @@ on:
     - cron: '0 4 * * 1'
   workflow_dispatch:
 
+env:
+  NODE_VERSION: ${{ vars.NODE_VERSION }}
+  DEPENDENCY_UPDATE_BRANCH: ${{ vars.DEPENDENCY_UPDATE_BRANCH }}
+  DEPENDENCY_UPDATE_COMMIT_MESSAGE: ${{ vars.DEPENDENCY_UPDATE_COMMIT_MESSAGE }}
+  DEPENDENCY_UPDATE_TITLE: ${{ vars.DEPENDENCY_UPDATE_TITLE }}
+
 permissions:
   contents: write
   pull-requests: write
@@ -13,7 +19,7 @@ permissions:
 jobs:
   update-dependencies:
     name: Update npm dependencies
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER_OS }}
 
     steps:
       - name: Checkout repository
@@ -22,7 +28,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
 
       - name: Install dependencies
@@ -43,8 +49,8 @@ jobs:
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v7
         with:
-          commit-message: 'chore(deps): periodic npm dependencies update'
-          title: 'chore(deps): periodic npm dependencies update'
+          commit-message: ${{ env.DEPENDENCY_UPDATE_COMMIT_MESSAGE }}
+          title: ${{ env.DEPENDENCY_UPDATE_TITLE }}
           body: |
             Automated pull request triggered by the **Periodic Library Update** workflow.
 
@@ -55,7 +61,7 @@ jobs:
             - Formatting: `npm run format:check`
             - Tests: `npm test -- --watch=false`
             - Build: `npm run build`
-          branch: 'chore/update-npm-dependencies'
+          branch: ${{ env.DEPENDENCY_UPDATE_BRANCH }}
           delete-branch: true
           labels: |
             dependencies
