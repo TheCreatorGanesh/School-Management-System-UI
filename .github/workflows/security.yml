@@ -15,6 +15,12 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+env:
+  NODE_VERSION: ${{ vars.NODE_VERSION }}
+  NPM_AUDIT_LEVEL: ${{ vars.NPM_AUDIT_LEVEL }}
+  CODEQL_LANGUAGES: ${{ vars.CODEQL_LANGUAGES }}
+  CODEQL_CATEGORY: ${{ vars.CODEQL_CATEGORY }}
+
 permissions:
   contents: read
   security-events: write
@@ -22,7 +28,7 @@ permissions:
 jobs:
   secret-scan:
     name: Secret Scanning (Gitleaks)
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER_OS }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -36,7 +42,7 @@ jobs:
 
   npm-vulnerability-audit:
     name: npm Dependency Audit
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER_OS }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -44,7 +50,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: ${{ env.NODE_VERSION }}
 
       - name: Generate lockfile for audit
         run: npm install --package-lock-only --ignore-scripts
@@ -52,18 +58,18 @@ jobs:
       - name: Check for Known Vulnerabilities (CVEs)
         run: |
           echo "### 🛡️ npm Dependency Vulnerability Check" >> "$GITHUB_STEP_SUMMARY"
-          if npm audit --audit-level=high; then
-            echo "✅ No high or critical npm vulnerabilities found."
-            echo "✅ **All packages verified**: No high or critical CVE vulnerabilities found." >> "$GITHUB_STEP_SUMMARY"
+          if npm audit --audit-level="${NPM_AUDIT_LEVEL}"; then
+            echo "✅ No ${NPM_AUDIT_LEVEL} or higher npm vulnerabilities found."
+            echo "✅ **All packages verified**: No ${NPM_AUDIT_LEVEL} or higher CVE vulnerabilities found." >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "❌ High or critical npm vulnerabilities detected!"
-            echo "❌ High or critical npm vulnerabilities detected. Run \`npm audit\` for details." >> "$GITHUB_STEP_SUMMARY"
+            echo "❌ ${NPM_AUDIT_LEVEL} or higher npm vulnerabilities detected!"
+            echo "❌ ${NPM_AUDIT_LEVEL} or higher npm vulnerabilities detected. Run \`npm audit\` for details." >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
 
   codeql-analysis:
     name: CodeQL SAST Analysis
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER_OS }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -71,9 +77,9 @@ jobs:
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v3
         with:
-          languages: javascript-typescript
+          languages: ${{ env.CODEQL_LANGUAGES }}
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v3
         with:
-          category: '/language:javascript-typescript'
+          category: ${{ env.CODEQL_CATEGORY }}
