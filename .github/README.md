@@ -6,13 +6,13 @@ All GitHub Actions workflows in `.github/workflows/` are **100% configuration-dr
 
 ## 📋 Workflows Overview
 
-| Workflow | File | Triggers | Purpose |
-| :--- | :--- | :--- | :--- |
-| **PR Validation & Code Coverage** | `pr-validation.yml` | PR to `main`, manual | Checks formatting, builds app, runs unit tests with coverage, enforces minimum threshold, and uploads coverage report |
-| **Security & Compliance** | `security.yml` | PR to `main`, push to `main`, weekly cron, manual | Runs Gitleaks secret scanning, `npm audit` CVE check, and CodeQL SAST analysis |
-| **E2E Tests (Playwright)** | `e2e.yml` | PR to `main`, manual | Installs Playwright browsers, runs E2E smoke tests, and uploads Playwright reports and results |
-| **Periodic Library Update** | `dependency-update.yml` | Weekly cron, manual | Upgrades npm dependencies via `npm update`, verifies formatting/tests/build, and opens an automated PR |
-| **Release Drafter** | `release-drafter.yml` | PR, push to `main`, manual | Auto-labels PRs and maintains a Draft GitHub Release with categorized changelog notes |
+| Workflow                          | File                    | Triggers                                          | Purpose                                                                                                               |
+| :-------------------------------- | :---------------------- | :------------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------- |
+| **PR Validation & Code Coverage** | `pr-validation.yml`     | PR to `main`, manual                              | Checks formatting, builds app, runs unit tests with coverage, enforces minimum threshold, and uploads coverage report |
+| **Security & Compliance**         | `security.yml`          | PR to `main`, push to `main`, weekly cron, manual | Runs Gitleaks secret scanning, `npm audit` CVE check, and CodeQL SAST analysis                                        |
+| **E2E Tests (Playwright)**        | `e2e.yml`               | PR to `main`, manual                              | Installs Playwright browsers, runs E2E smoke tests, and uploads Playwright reports and results                        |
+| **Periodic Library Update**       | `dependency-update.yml` | Weekly cron, manual                               | Upgrades npm dependencies via `npm update`, verifies formatting/tests/build, and opens an automated PR                |
+| **Release Drafter**               | `release-drafter.yml`   | PR, push to `main`, manual                        | Auto-labels PRs and maintains a Draft GitHub Release with categorized changelog notes                                 |
 
 ---
 
@@ -22,53 +22,53 @@ Add these under **GitHub Repository → Settings → Secrets and variables → A
 
 ### 1. Shared (Node.js & Runner)
 
-| Variable | Value | Used By |
-| :--- | :--- | :--- |
-| `RUNNER_OS` | `ubuntu-latest` | All workflows |
-| `NODE_VERSION` | `22` | All workflows |
+| Variable       | Value           | Used By       |
+| :------------- | :-------------- | :------------ |
+| `RUNNER_OS`    | `ubuntu-latest` | All workflows |
+| `NODE_VERSION` | `22`            | All workflows |
 
 ### 2. PR Validation & Coverage (`pr-validation.yml`)
 
-| Variable | Value | Description |
-| :--- | :--- | :--- |
-| `COVERAGE_SUMMARY_FILE` | `./coverage/school-management-system-ui/coverage-summary.json` | Path to JSON coverage summary |
-| `COVERAGE_REPORT_DIR` | `./coverage/school-management-system-ui` | Directory containing coverage reports |
-| `COVERAGE_THRESHOLD` | `90.0` | Minimum required line coverage percentage |
-| `COVERAGE_ARTIFACT_NAME` | `ui-code-coverage-report` | Uploaded workflow artifact name |
-| `ARTIFACT_RETENTION_DAYS` | `14` | Artifact retention period (days) for coverage and Playwright reports |
+| Variable                  | Value                                                          | Description                                                          |
+| :------------------------ | :------------------------------------------------------------- | :------------------------------------------------------------------- |
+| `COVERAGE_SUMMARY_FILE`   | `./coverage/school-management-system-ui/coverage-summary.json` | Path to JSON coverage summary                                        |
+| `COVERAGE_REPORT_DIR`     | `./coverage/school-management-system-ui`                       | Directory containing coverage reports                                |
+| `COVERAGE_THRESHOLD`      | `90.0`                                                         | Minimum required line coverage percentage                            |
+| `COVERAGE_ARTIFACT_NAME`  | `ui-code-coverage-report`                                      | Uploaded workflow artifact name                                      |
+| `ARTIFACT_RETENTION_DAYS` | `14`                                                           | Artifact retention period (days) for coverage and Playwright reports |
 
 ### 3. Security & Compliance (`security.yml`)
 
-| Variable | Value | Description |
-| :--- | :--- | :--- |
-| `NPM_AUDIT_LEVEL` | `high` | Minimum severity level for `npm audit` failure (`low`, `moderate`, `high`, `critical`) |
-| `CODEQL_LANGUAGES` | `javascript-typescript` | CodeQL target language(s) |
-| `CODEQL_CATEGORY` | `/language:javascript-typescript` | CodeQL SARIF analysis category |
+| Variable           | Value                             | Description                                                                            |
+| :----------------- | :-------------------------------- | :------------------------------------------------------------------------------------- |
+| `NPM_AUDIT_LEVEL`  | `high`                            | Minimum severity level for `npm audit` failure (`low`, `moderate`, `high`, `critical`) |
+| `CODEQL_LANGUAGES` | `javascript-typescript`           | CodeQL target language(s)                                                              |
+| `CODEQL_CATEGORY`  | `/language:javascript-typescript` | CodeQL SARIF analysis category                                                         |
 
 ### 4. E2E Tests (`e2e.yml`)
 
-| Variable | Value | Description |
-| :--- | :--- | :--- |
-| `E2E_TIMEOUT_MINUTES` | `15` | Job timeout in minutes |
-| `PLAYWRIGHT_BROWSERS` | `chromium` | Playwright browser(s) to install |
-| `PLAYWRIGHT_REPORT_DIR` | `playwright-report/` | Playwright HTML report directory |
-| `PLAYWRIGHT_REPORT_ARTIFACT_NAME` | `playwright-report` | Uploaded Playwright report artifact name |
-| `PLAYWRIGHT_RESULTS_DIR` | `test-results/` | Playwright test results directory |
-| `PLAYWRIGHT_RESULTS_ARTIFACT_NAME` | `playwright-test-results` | Uploaded test results artifact name |
-| `PLAYWRIGHT_RESULTS_RETENTION_DAYS` | `7` | Retention period (days) for Playwright test results |
+| Variable                            | Value                     | Description                                         |
+| :---------------------------------- | :------------------------ | :-------------------------------------------------- |
+| `E2E_TIMEOUT_MINUTES`               | `15`                      | Job timeout in minutes                              |
+| `PLAYWRIGHT_BROWSERS`               | `chromium`                | Playwright browser(s) to install                    |
+| `PLAYWRIGHT_REPORT_DIR`             | `playwright-report/`      | Playwright HTML report directory                    |
+| `PLAYWRIGHT_REPORT_ARTIFACT_NAME`   | `playwright-report`       | Uploaded Playwright report artifact name            |
+| `PLAYWRIGHT_RESULTS_DIR`            | `test-results/`           | Playwright test results directory                   |
+| `PLAYWRIGHT_RESULTS_ARTIFACT_NAME`  | `playwright-test-results` | Uploaded test results artifact name                 |
+| `PLAYWRIGHT_RESULTS_RETENTION_DAYS` | `7`                       | Retention period (days) for Playwright test results |
 
 ### 5. Periodic Library Update (`dependency-update.yml`)
 
-| Variable | Value | Description |
-| :--- | :--- | :--- |
-| `DEPENDENCY_UPDATE_BRANCH` | `chore/update-npm-dependencies` | Branch name for automated dependency update PRs |
+| Variable                           | Value                                           | Description                                        |
+| :--------------------------------- | :---------------------------------------------- | :------------------------------------------------- |
+| `DEPENDENCY_UPDATE_BRANCH`         | `chore/update-npm-dependencies`                 | Branch name for automated dependency update PRs    |
 | `DEPENDENCY_UPDATE_COMMIT_MESSAGE` | `chore(deps): periodic npm dependencies update` | Commit message for automated dependency update PRs |
-| `DEPENDENCY_UPDATE_TITLE` | `chore(deps): periodic npm dependencies update` | PR title for automated dependency update PRs |
+| `DEPENDENCY_UPDATE_TITLE`          | `chore(deps): periodic npm dependencies update` | PR title for automated dependency update PRs       |
 
 ### 6. Release Drafter (`release-drafter.yml`)
 
-| Variable | Value | Description |
-| :--- | :--- | :--- |
+| Variable                 | Value                 | Description                       |
+| :----------------------- | :-------------------- | :-------------------------------- |
 | `RELEASE_DRAFTER_CONFIG` | `release-drafter.yml` | Config filename inside `.github/` |
 
 ---

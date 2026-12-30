@@ -20,7 +20,20 @@ jobs:
     name: Update Draft Release
     runs-on: ${{ vars.RUNNER_OS }}
     steps:
+      - name: Check if Release Drafter config exists on default branch
+        id: check_config
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh api "repos/${{ github.repository }}/contents/.github/${{ env.RELEASE_DRAFTER_CONFIG }}?ref=${{ github.event.repository.default_branch }}" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::.github/${{ env.RELEASE_DRAFTER_CONFIG }} not yet on ${{ github.event.repository.default_branch }}; skipping until merged."
+          fi
+
       - uses: release-drafter/release-drafter@v6
+        if: steps.check_config.outputs.exists == 'true'
         with:
           config-name: ${{ env.RELEASE_DRAFTER_CONFIG }}
         env:
