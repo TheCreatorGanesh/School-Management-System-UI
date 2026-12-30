@@ -4,84 +4,129 @@
     <!-- Header / Logo Area -->
     <div class="flex flex-col items-center gap-sm mb-base text-center">
       <div
-        class="w-16 h-16 rounded-xl bg-primary-container flex items-center justify-center mb-sm shadow-sm overflow-hidden">
-        <img class="w-12 h-12 object-contain" alt="St. Academic Crest"
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0_EsgYN-Nrl2gYBEgOwJ17-RP-fNeex492FT7t4cRIov8ADJEvGVWRh4SGrsaaoH5eg_K2izPAtRA0HA3pRREHFLNP3hu3PNcdTDWRa2ktLO2TMTtljck34-OW8WyP7X131jHzRUEJqZqORtZQqJRD02DU_ofwt0R4zv_v-fQLAkUl-RyYMa3I5VOoujlUMWwu2Pf9Vv6R22pI6d05vR4izP2pz0gpLquRr--lEyRARPnypRKG56AyZXYNVkD3rZdDvIMtioVJGE" />
+        class="w-16 h-16 rounded-xl bg-primary-container flex items-center justify-center mb-sm shadow-sm overflow-hidden"
+      >
+        <img
+          class="w-12 h-12 object-contain"
+          alt="St. Academic Crest"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0_EsgYN-Nrl2gYBEgOwJ17-RP-fNeex492FT7t4cRIov8ADJEvGVWRh4SGrsaaoH5eg_K2izPAtRA0HA3pRREHFLNP3hu3PNcdTDWRa2ktLO2TMTtljck34-OW8WyP7X131jHzRUEJqZqORtZQqJRD02DU_ofwt0R4zv_v-fQLAkUl-RyYMa3I5VOoujlUMWwu2Pf9Vv6R22pI6d05vR4izP2pz0gpLquRr--lEyRARPnypRKG56AyZXYNVkD3rZdDvIMtioVJGE"
+        />
       </div>
       <h1 class="font-display-lg text-display-lg text-primary tracking-tight">EduAdmin</h1>
       <p class="font-body-md text-body-md text-secondary">Academic Management Portal</p>
     </div>
 
     <!-- Main Login Card -->
-    <div class="login-card bg-surface-container-lowest p-xl rounded-xl flex flex-col gap-lg">
+    <div
+      class="login-card bg-surface-container-lowest p-xl rounded-xl flex flex-col gap-lg shadow-sm border border-slate-100"
+    >
       <header class="border-b border-outline-variant pb-md">
         <h2 class="font-headline-md text-headline-md text-on-surface">Staff Login</h2>
-        <p class="font-label-sm text-label-sm text-secondary mt-xs uppercase tracking-wider">Secure Access Required</p>
+        <p class="font-label-sm text-label-sm text-secondary mt-xs uppercase tracking-wider">
+          Secure Access Required
+        </p>
       </header>
       <form (submit)="onLogin($event)" class="flex flex-col gap-md">
         <!-- Staff ID Field -->
         <div class="flex flex-col gap-xs">
-          <label class="font-label-sm text-label-sm text-on-surface-variant font-semibold" for="staff-id">Staff
-            ID</label>
+          <label
+            class="font-label-sm text-label-sm text-on-surface-variant font-semibold"
+            for="staff-id"
+            >Staff ID</label
+          >
           <div class="relative group">
             <span
-              class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">badge</span>
+              class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors"
+              >badge</span
+            >
             <input
               class="w-full pl-10 pr-md py-md bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none"
-              id="staff-id" type="text" placeholder="Enter your ID" [value]="loginStaffId()"
-              (input)="loginStaffId.set($any($event.target).value)" />
+              id="staff-id"
+              type="text"
+              placeholder="Enter your ID"
+              [value]="loginStaffId()"
+              (input)="loginStaffId.set($any($event.target).value)"
+            />
           </div>
         </div>
         <!-- Password Field -->
         <div class="flex flex-col gap-xs">
           <div class="flex justify-between items-center">
-            <label class="font-label-sm text-label-sm text-on-surface-variant font-semibold"
-              for="password">Password</label>
-            <a class="font-label-sm text-label-sm text-primary hover:underline transition-all font-semibold"
-              href="javascript:void(0)">Forgot password?</a>
+            <label
+              class="font-label-sm text-label-sm text-on-surface-variant font-semibold"
+              for="password"
+              >Password</label
+            >
+            <a
+              routerLink="/forgot-password"
+              class="font-label-sm text-label-sm text-primary hover:underline transition-all font-semibold cursor-pointer"
+            >
+              Forgot password?
+            </a>
           </div>
           <div class="relative group">
             <span
-              class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">lock</span>
+              class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors"
+              >lock</span
+            >
             <input
               class="w-full pl-10 pr-md py-md bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none"
-              id="password" [type]="passwordVisible() ? 'text' : 'password'" placeholder="••••••••"
-              [value]="loginPassword()" (input)="loginPassword.set($any($event.target).value)" />
+              id="password"
+              [type]="passwordVisible() ? 'text' : 'password'"
+              placeholder="••••••••"
+              [value]="loginPassword()"
+              (input)="loginPassword.set($any($event.target).value)"
+            />
             <button
               class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface-variant cursor-pointer transition-colors"
-              (click)="togglePasswordVisibility()" type="button">
-              <span class="material-symbols-outlined">{{ passwordVisible() ? 'visibility_off' : 'visibility' }}</span>
+              (click)="togglePasswordVisibility()"
+              type="button"
+            >
+              <span class="material-symbols-outlined">{{
+                passwordVisible() ? 'visibility_off' : 'visibility'
+              }}</span>
             </button>
           </div>
         </div>
         <!-- Options -->
         <div class="flex items-center gap-sm py-xs">
-          <input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer"
-            id="remember" type="checkbox" [checked]="loginRemember()"
-            (change)="loginRemember.set($any($event.target).checked)" />
-          <label class="font-body-md text-body-md text-on-surface-variant cursor-pointer select-none font-medium"
-            for="remember">Remember this device for 30 days</label>
+          <input
+            class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer"
+            id="remember"
+            type="checkbox"
+            [checked]="loginRemember()"
+            (change)="loginRemember.set($any($event.target).checked)"
+          />
+          <label
+            class="font-body-md text-body-md text-on-surface-variant cursor-pointer select-none font-medium"
+            for="remember"
+            >Remember this device for 30 days</label
+          >
         </div>
         @if (loginError()) {
-        <div class="rounded-lg border border-red-200 bg-red-50 px-md py-sm text-sm text-red-700">
-          {{ loginError() }}
-        </div>
+          <div class="rounded-lg border border-red-200 bg-red-50 px-md py-sm text-sm text-red-700">
+            {{ loginError() }}
+          </div>
         }
         <!-- CTA -->
         <button
           class="w-full bg-[#1e3a8a] text-on-primary py-md rounded-lg font-headline-md text-body-lg font-bold hover:brightness-110 active:scale-[0.98] transition-all shadow-sm flex items-center justify-center gap-sm cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
-          type="submit" [disabled]="loginLoading() || loginSuccess()">
+          type="submit"
+          [disabled]="loginLoading() || loginSuccess()"
+        >
           @if (loginLoading()) {
-          <span class="material-symbols-outlined animate-spin">progress_activity</span> Authenticating...
+            <span class="material-symbols-outlined animate-spin">progress_activity</span>
+            Authenticating...
           } @else if (loginSuccess()) {
-          <span class="material-symbols-outlined">check_circle</span> Success
+            <span class="material-symbols-outlined">check_circle</span> Success
           } @else {
-          Login
-          <span class="material-symbols-outlined">login</span>
+            Login
+            <span class="material-symbols-outlined">login</span>
           }
         </button>
         <p class="text-center font-label-sm text-outline text-[10px] leading-tight italic mt-xs">
-          💡 Developer Hint: Hold <kbd class="px-1 py-0.5 bg-[#e2e8f0] border border-[#cbd5e1] rounded font-mono font-bold text-[9px] text-[#475569]">Shift</kbd> while clicking Login to bypass Firebase and simulate.
+          💡 Developer Hint: Running in offline developer simulation mode (bypasses real
+          authentication).
         </p>
       </form>
     </div>
@@ -90,12 +135,14 @@
     <footer class="flex flex-col items-center gap-md">
       <div class="flex gap-md">
         <button
-          class="flex items-center gap-xs font-label-sm text-label-sm text-secondary hover:text-primary transition-colors cursor-pointer font-semibold">
+          class="flex items-center gap-xs font-label-sm text-label-sm text-secondary hover:text-primary transition-colors cursor-pointer font-semibold"
+        >
           <span class="material-symbols-outlined text-[18px]">help</span> Help Center
         </button>
         <div class="w-[1px] h-4 bg-outline-variant"></div>
         <button
-          class="flex items-center gap-xs font-label-sm text-label-sm text-secondary hover:text-primary transition-colors cursor-pointer font-semibold">
+          class="flex items-center gap-xs font-label-sm text-label-sm text-secondary hover:text-primary transition-colors cursor-pointer font-semibold"
+        >
           <span class="material-symbols-outlined text-[18px]">g_translate</span> Language
         </button>
       </div>

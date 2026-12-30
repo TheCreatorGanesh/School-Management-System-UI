@@ -11,11 +11,17 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(
-      keys
-        .filter((key) => key.startsWith('eduadmin-pwa-') && key !== APP_CACHE && key !== API_CACHE)
-        .map((key) => caches.delete(key))
-    ))
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter(
+              (key) => key.startsWith('eduadmin-pwa-') && key !== APP_CACHE && key !== API_CACHE,
+            )
+            .map((key) => caches.delete(key)),
+        ),
+      ),
   );
   self.clients.claim();
 });
@@ -61,10 +67,13 @@ async function offlineApiResponse(request, url, cacheKey) {
   const fallback = await staticApiResponse(request, url);
   if (fallback) return fallback;
 
-  return new Response(JSON.stringify({ detail: 'Offline data is not available for this request.' }), {
-    status: 503,
-    headers: { 'Content-Type': 'application/json' },
-  });
+  return new Response(
+    JSON.stringify({ detail: 'Offline data is not available for this request.' }),
+    {
+      status: 503,
+      headers: { 'Content-Type': 'application/json' },
+    },
+  );
 }
 
 async function apiCacheKey(request) {
@@ -89,20 +98,24 @@ async function staticApiResponse(request, url) {
   // Check the dedicated app cache first. This also makes a cache-version upgrade
   // deterministic instead of depending on a cross-cache lookup.
   const appCache = await caches.open(APP_CACHE);
-  const fallbackCatalog = await appCache.match(FALLBACK_CATALOG) || await caches.match(FALLBACK_CATALOG);
+  const fallbackCatalog =
+    (await appCache.match(FALLBACK_CATALOG)) || (await caches.match(FALLBACK_CATALOG));
   if (!fallbackCatalog) return undefined;
 
   const catalog = await fallbackCatalog.json();
   const route = apiRoute(url.pathname);
   const key = `${request.method} ${route}`;
-  const entry = catalog[key] || (request.method === 'GET' && /^\/students\/[^/]+$/.test(route)
-    ? catalog['GET /students/{studentId}']
-    : undefined);
+  const entry =
+    catalog[key] ||
+    (request.method === 'GET' && /^\/students\/[^/]+$/.test(route)
+      ? catalog['GET /students/{studentId}']
+      : undefined);
   if (!entry) return undefined;
 
-  const body = route === '/students' && request.method === 'GET'
-    ? paginatedStudents(entry.body, url)
-    : entry.body;
+  const body =
+    route === '/students' && request.method === 'GET'
+      ? paginatedStudents(entry.body, url)
+      : entry.body;
   return new Response(JSON.stringify(body), {
     status: entry.status,
     headers: { 'Content-Type': 'application/json' },
@@ -116,9 +129,12 @@ function apiRoute(pathname) {
 function paginatedStudents(data, url) {
   const status = url.searchParams.get('status');
   const search = url.searchParams.get('search')?.toLowerCase();
-  const matchingStudents = data.students.filter((student) =>
-    (!status || student.status === status) &&
-    (!search || student.name.toLowerCase().includes(search) || student.studentId.toLowerCase().includes(search))
+  const matchingStudents = data.students.filter(
+    (student) =>
+      (!status || student.status === status) &&
+      (!search ||
+        student.name.toLowerCase().includes(search) ||
+        student.studentId.toLowerCase().includes(search)),
   );
   const pageSize = Number(url.searchParams.get('limit')) || data.pageSize;
   const page = Math.max(1, Number(url.searchParams.get('page')) || 1);

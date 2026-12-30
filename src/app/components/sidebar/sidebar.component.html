@@ -10,19 +10,26 @@
 >
   <nav class="flex-1 px-4 py-4 space-y-1">
     <!-- Dashboard -->
-    <a routerLink="/" routerLinkActive="bg-brand-blue text-primary font-semibold"
-      [routerLinkActiveOptions]="{ exact: true }" #rlaDashboard="routerLinkActive"
+    <a
+      routerLink="/"
+      routerLinkActive="bg-brand-blue text-primary font-semibold"
+      [routerLinkActiveOptions]="{ exact: true }"
+      #rlaDashboard="routerLinkActive"
       [class.justify-center]="!isOpen() && !isMobile()"
       [class.px-3]="isOpen() || isMobile()"
       [class.px-2]="!isOpen() && !isMobile()"
       [class.gap-3]="isOpen() || isMobile()"
       [class.gap-0]="!isOpen() && !isMobile()"
-      class="flex items-center text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-all cursor-pointer py-2">
-      <span class="material-symbols-outlined text-xl" [class.filled-icon]="rlaDashboard.isActive">grid_view</span>
+      class="flex items-center text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-all cursor-pointer py-2"
+    >
+      <span class="material-symbols-outlined text-xl" [class.filled-icon]="rlaDashboard.isActive"
+        >grid_view</span
+      >
       <span class="font-medium" [class.hidden]="!isOpen() && !isMobile()">Dashboard</span>
     </a>
     <!-- Student Registry -->
-    <a routerLink="/student-registry"
+    <a
+      routerLink="/student-registry"
       routerLinkActive="bg-brand-blue text-primary font-semibold"
       #rlaRegistry="routerLinkActive"
       [class.justify-center]="!isOpen() && !isMobile()"
@@ -30,12 +37,35 @@
       [class.px-2]="!isOpen() && !isMobile()"
       [class.gap-3]="isOpen() || isMobile()"
       [class.gap-0]="!isOpen() && !isMobile()"
-      class="flex items-center text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-all cursor-pointer py-2">
-      <span class="material-symbols-outlined text-xl" [class.filled-icon]="rlaRegistry.isActive">person_search</span>
+      class="flex items-center text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-all cursor-pointer py-2"
+    >
+      <span class="material-symbols-outlined text-xl" [class.filled-icon]="rlaRegistry.isActive"
+        >person_search</span
+      >
       <span class="font-medium" [class.hidden]="!isOpen() && !isMobile()">Student Registry</span>
     </a>
+    <!-- Teacher Registry -->
+    <a
+      routerLink="/teacher-registry"
+      routerLinkActive="bg-brand-blue text-primary font-semibold"
+      #rlaTeacherRegistry="routerLinkActive"
+      [class.justify-center]="!isOpen() && !isMobile()"
+      [class.px-3]="isOpen() || isMobile()"
+      [class.px-2]="!isOpen() && !isMobile()"
+      [class.gap-3]="isOpen() || isMobile()"
+      [class.gap-0]="!isOpen() && !isMobile()"
+      class="flex items-center text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-all cursor-pointer py-2"
+    >
+      <span
+        class="material-symbols-outlined text-xl"
+        [class.filled-icon]="rlaTeacherRegistry.isActive"
+        >school</span
+      >
+      <span class="font-medium" [class.hidden]="!isOpen() && !isMobile()">Teacher Registry</span>
+    </a>
     <!-- Student Registration -->
-    <a routerLink="/registration"
+    <a
+      routerLink="/registration"
       routerLinkActive="bg-brand-blue text-primary font-semibold"
       #rlaReg="routerLinkActive"
       [class.justify-center]="!isOpen() && !isMobile()"
@@ -43,12 +73,18 @@
       [class.px-2]="!isOpen() && !isMobile()"
       [class.gap-3]="isOpen() || isMobile()"
       [class.gap-0]="!isOpen() && !isMobile()"
-      class="flex items-center text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-all cursor-pointer py-2">
-      <span class="material-symbols-outlined text-xl" [class.filled-icon]="rlaReg.isActive">person_add</span>
-      <span class="font-medium" [class.hidden]="!isOpen() && !isMobile()">Student Registration</span>
+      class="flex items-center text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-all cursor-pointer py-2"
+    >
+      <span class="material-symbols-outlined text-xl" [class.filled-icon]="rlaReg.isActive"
+        >person_add</span
+      >
+      <span class="font-medium" [class.hidden]="!isOpen() && !isMobile()"
+        >Student Registration</span
+      >
     </a>
     <!-- Teacher Onboarding -->
-    <a routerLink="/onboarding"
+    <a
+      routerLink="/onboarding"
       routerLinkActive="bg-brand-blue text-primary font-semibold"
       #rlaOnboarding="routerLinkActive"
       [class.justify-center]="!isOpen() && !isMobile()"
@@ -56,18 +92,23 @@
       [class.px-2]="!isOpen() && !isMobile()"
       [class.gap-3]="isOpen() || isMobile()"
       [class.gap-0]="!isOpen() && !isMobile()"
-      class="flex items-center text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-all cursor-pointer py-2">
-      <span class="material-symbols-outlined text-xl" [class.filled-icon]="rlaOnboarding.isActive">assignment_ind</span>
+      class="flex items-center text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-all cursor-pointer py-2"
+    >
+      <span class="material-symbols-outlined text-xl" [class.filled-icon]="rlaOnboarding.isActive"
+        >assignment_ind</span
+      >
       <span class="font-medium" [class.hidden]="!isOpen() && !isMobile()">Teacher Onboarding</span>
     </a>
     <!-- Department -->
-    <a href="javascript:void(0)"
+    <a
+      href="javascript:void(0)"
       [class.justify-center]="!isOpen() && !isMobile()"
       [class.px-3]="isOpen() || isMobile()"
       [class.px-2]="!isOpen() && !isMobile()"
       [class.gap-3]="isOpen() || isMobile()"
       [class.gap-0]="!isOpen() && !isMobile()"
-      class="flex items-center text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-all cursor-pointer py-2">
+      class="flex items-center text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-all cursor-pointer py-2"
+    >
       <span class="material-symbols-outlined text-xl">corporate_fare</span>
       <span class="font-medium" [class.hidden]="!isOpen() && !isMobile()">Department</span>
     </a>
@@ -86,7 +127,8 @@
       <span class="material-symbols-outlined text-xl">assessment</span>
       <span [class.hidden]="!isOpen() && !isMobile()">Quick Report</span>
     </button>
-    <a routerLink="/profile"
+    <a
+      routerLink="/profile"
       routerLinkActive="bg-brand-blue text-primary font-semibold"
       #rlaAccount="routerLinkActive"
       [class.justify-center]="!isOpen() && !isMobile()"
@@ -94,19 +136,24 @@
       [class.px-2]="!isOpen() && !isMobile()"
       [class.gap-3]="isOpen() || isMobile()"
       [class.gap-0]="!isOpen() && !isMobile()"
-      class="flex items-center text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-all cursor-pointer py-2">
-      <span class="material-symbols-outlined text-xl" [class.filled-icon]="rlaAccount.isActive">account_circle</span>
+      class="flex items-center text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-all cursor-pointer py-2"
+    >
+      <span class="material-symbols-outlined text-xl" [class.filled-icon]="rlaAccount.isActive"
+        >account_circle</span
+      >
       <span class="font-medium" [class.hidden]="!isOpen() && !isMobile()">Account</span>
     </a>
-    <button type="button" (click)="logout()"
+    <a
+      routerLink="/logout"
       [class.justify-center]="!isOpen() && !isMobile()"
       [class.px-3]="isOpen() || isMobile()"
       [class.px-2]="!isOpen() && !isMobile()"
       [class.gap-3]="isOpen() || isMobile()"
       [class.gap-0]="!isOpen() && !isMobile()"
-      class="flex items-center text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-all cursor-pointer w-full text-left py-2">
+      class="flex items-center text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-all cursor-pointer w-full text-left py-2"
+    >
       <span class="material-symbols-outlined text-xl">logout</span>
       <span class="font-medium" [class.hidden]="!isOpen() && !isMobile()">Logout</span>
-    </button>
+    </a>
   </div>
 </aside>

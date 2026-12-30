@@ -41,6 +41,8 @@ __screenshots__/
 
 # System files
 .DS_Store
+.AppleDouble
+.LSOverride
 Thumbs.db
 
 # Environments & Local Configuration
@@ -52,5 +54,11 @@ Thumbs.db
 *.log
 
 package-lock.json
-.DS_Store
-.DS_Store
+.temp/*
+!.temp/README.md
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache

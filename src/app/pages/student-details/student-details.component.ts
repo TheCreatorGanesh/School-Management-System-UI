@@ -2,7 +2,11 @@ import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { StudentDetails, StudentDetailsStatus, SubjectPerformance } from '../../models/student/student-details.model';
+import {
+  StudentDetails,
+  StudentDetailsStatus,
+  SubjectPerformance,
+} from '../../models/student/student-details.model';
 
 @Component({
   selector: 'app-student-details',
@@ -19,7 +23,7 @@ export class StudentDetailsComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private http: HttpClient,
-    private router: Router
+    private router: Router,
   ) {}
 
   public ngOnInit(): void {
@@ -48,18 +52,20 @@ export class StudentDetailsComponent implements OnInit {
     this.isLoading.set(true);
     this.error.set('');
 
-    this.http.get<StudentDetails>(`/api/v1/students/${id}`, {
-      headers: { Authorization: `Bearer ${token}` }
-    }).subscribe({
-      next: (response) => {
-        this.student.set(response);
-        this.isLoading.set(false);
-      },
-      error: (error: HttpErrorResponse) => {
-        this.isLoading.set(false);
-        this.error.set(error.error?.detail || 'Unable to load student details right now.');
-      }
-    });
+    this.http
+      .get<StudentDetails>(`/api/v1/students/${id}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      .subscribe({
+        next: (response) => {
+          this.student.set(response);
+          this.isLoading.set(false);
+        },
+        error: (error: HttpErrorResponse) => {
+          this.isLoading.set(false);
+          this.error.set(error.error?.detail || 'Unable to load student details right now.');
+        },
+      });
   }
 
   public getStatusClass(status: StudentDetailsStatus): string {
@@ -105,8 +111,8 @@ export class StudentDetailsComponent implements OnInit {
 
   public calculateGPA(subjectPerformance: SubjectPerformance[]): string {
     if (!subjectPerformance || subjectPerformance.length === 0) return '0.00';
-    
-    const gpaValues: number[] = subjectPerformance.map(subject => {
+
+    const gpaValues: number[] = subjectPerformance.map((subject) => {
       const p = subject.percentage;
       if (p >= 95) return 4.0;
       if (p >= 90) return 3.7;

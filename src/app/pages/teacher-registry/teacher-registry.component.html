@@ -1,0 +1,212 @@
+<!-- Main Content Canvas -->
+<main class="page-shell flex-1">
+  <div class="page-content text-left flex flex-col gap-xl">
+    <!-- Header Area -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <h1 class="font-bold text-display-lg text-primary tracking-tight">Teacher Registry</h1>
+        <p class="font-body-lg text-secondary">
+          Manage onboarded teaching staff, qualifications, and statuses.
+        </p>
+      </div>
+      <a
+        routerLink="/onboarding"
+        class="bg-primary hover:opacity-90 text-on-primary px-6 py-2 rounded font-bold text-sm shadow-sm flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-[0.98]"
+      >
+        <span class="material-symbols-outlined text-[18px]">add</span>
+        Add Teacher
+      </a>
+    </div>
+
+    <!-- Controls (Filter/Search) -->
+    <div
+      class="bg-white border border-outline-variant rounded-xl p-4 flex flex-col sm:flex-row gap-4 justify-between items-center shadow-sm"
+    >
+      <div class="relative w-full sm:w-72">
+        <span
+          class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]"
+          >search</span
+        >
+        <input
+          (input)="onSearch($event)"
+          [value]="searchQuery()"
+          class="w-full pl-10 pr-4 py-2 bg-white border border-outline-variant rounded focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md text-slate-800 placeholder:text-slate-400"
+          placeholder="Search by name, email, or subject..."
+          type="text"
+        />
+      </div>
+      <div class="flex gap-2 w-full sm:w-auto overflow-x-auto pb-2 sm:pb-0">
+        <select
+          (change)="setDepartment($event)"
+          [value]="activeDepartment()"
+          class="bg-white border border-outline-variant rounded py-2 pl-4 pr-10 font-body-md text-body-md text-slate-700 focus:border-primary focus:ring-1 focus:ring-primary min-w-[140px]"
+        >
+          <option value="">All Departments</option>
+          <option value="Mathematics">Mathematics</option>
+          <option value="Science">Science</option>
+          <option value="Humanities">Humanities</option>
+        </select>
+        <select
+          (change)="setStatus($event)"
+          [value]="activeStatus()"
+          class="bg-white border border-outline-variant rounded py-2 pl-4 pr-10 font-body-md text-body-md text-slate-700 focus:border-primary focus:ring-1 focus:ring-primary min-w-[120px]"
+        >
+          <option value="">Status</option>
+          <option value="Active">Active</option>
+          <option value="Onboarding">Onboarding</option>
+          <option value="On Leave">On Leave</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div
+      *ngIf="isLoading()"
+      class="bg-white border border-outline-variant rounded-xl p-12 text-center shadow-sm flex flex-col items-center justify-center gap-md"
+    >
+      <div
+        class="w-10 h-10 border-4 border-slate-200 border-t-primary rounded-full animate-spin"
+      ></div>
+      <p class="text-slate-500 font-medium">Loading teacher records...</p>
+    </div>
+
+    <!-- Error State -->
+    <div
+      *ngIf="error()"
+      class="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 shadow-sm flex items-center gap-sm"
+    >
+      <span class="material-symbols-outlined text-red-600">error</span>
+      <p class="font-medium">{{ error() }}</p>
+    </div>
+
+    <!-- Data Table -->
+    <div
+      *ngIf="!isLoading() && !error()"
+      class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm"
+    >
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[800px]">
+          <thead>
+            <tr class="bg-slate-50 border-b border-outline-variant">
+              <th
+                class="px-4 py-3 font-semibold text-xs text-slate-500 uppercase tracking-wider w-12"
+              ></th>
+              <th class="px-4 py-3 font-semibold text-xs text-slate-500 uppercase tracking-wider">
+                Name
+              </th>
+              <th class="px-4 py-3 font-semibold text-xs text-slate-500 uppercase tracking-wider">
+                Email
+              </th>
+              <th class="px-4 py-3 font-semibold text-xs text-slate-500 uppercase tracking-wider">
+                Contact
+              </th>
+              <th class="px-4 py-3 font-semibold text-xs text-slate-500 uppercase tracking-wider">
+                Qualification
+              </th>
+              <th class="px-4 py-3 font-semibold text-xs text-slate-500 uppercase tracking-wider">
+                Status
+              </th>
+              <th
+                class="px-4 py-3 font-semibold text-xs text-slate-500 uppercase tracking-wider text-right"
+              >
+                Actions
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 font-body-md text-body-md text-slate-800">
+            <!-- Table Rows -->
+            <tr *ngFor="let teacher of teachers()" class="hover:bg-slate-50/50 transition-colors">
+              <td class="px-4 py-3">
+                <img
+                  *ngIf="teacher.photoUrl"
+                  [src]="teacher.photoUrl"
+                  alt="Teacher Avatar"
+                  class="w-8 h-8 rounded-full object-cover border border-slate-100"
+                />
+                <div
+                  *ngIf="!teacher.photoUrl"
+                  class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs"
+                  [ngClass]="teacher.avatarClass"
+                >
+                  {{ teacher.initials }}
+                </div>
+              </td>
+              <td class="px-4 py-3 font-semibold text-slate-900">{{ teacher.name }}</td>
+              <td class="px-4 py-3 text-slate-500">{{ teacher.email }}</td>
+              <td class="px-4 py-3 font-tabular-nums text-slate-600">{{ teacher.contact }}</td>
+              <td class="px-4 py-3 text-slate-600">{{ teacher.qualification }}</td>
+              <td class="px-4 py-3">
+                <span [ngClass]="statusClass(teacher.status)">{{ teacher.status }}</span>
+              </td>
+              <td class="px-4 py-3 text-right">
+                <div class="flex justify-end gap-2">
+                  <button
+                    class="text-slate-400 hover:text-primary transition-colors p-1"
+                    title="View Details"
+                  >
+                    <span class="material-symbols-outlined text-[20px]">visibility</span>
+                  </button>
+                  <button
+                    class="text-slate-400 hover:text-primary transition-colors p-1"
+                    title="Edit"
+                  >
+                    <span class="material-symbols-outlined text-[20px]">edit</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <!-- Empty State -->
+            <tr *ngIf="teachers().length === 0">
+              <td colspan="7" class="px-4 py-12 text-center text-slate-400">
+                <span class="material-symbols-outlined text-[48px] block mb-sm"
+                  >supervisor_account</span
+                >
+                No teachers found matching the active filters.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination Footer -->
+      <div
+        class="px-4 py-3 border-t border-slate-100 bg-white flex flex-col sm:flex-row gap-2 items-center justify-between"
+      >
+        <span class="text-body-md text-slate-500">
+          Showing {{ visibleRangeStart() }} to {{ visibleRangeEnd() }} of
+          {{ totalTeachers() }} entries
+        </span>
+        <div class="flex gap-1">
+          <button
+            (click)="setPage(currentPage() - 1)"
+            [disabled]="currentPage() === 1"
+            class="px-3 py-1 border border-outline-variant rounded text-slate-500 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed text-sm font-medium transition-all"
+          >
+            Prev
+          </button>
+          <button
+            *ngFor="let page of pageNumbers()"
+            (click)="setPage(page)"
+            [class.border-primary]="page === currentPage()"
+            [class.bg-brand-blue]="page === currentPage()"
+            [class.text-primary]="page === currentPage()"
+            [class.font-semibold]="page === currentPage()"
+            [class.border-outline-variant]="page !== currentPage()"
+            [class.text-slate-600]="page !== currentPage()"
+            [class.hover:bg-slate-50]="page !== currentPage()"
+            class="px-3 py-1 border rounded text-sm transition-all"
+          >
+            {{ page }}
+          </button>
+          <button
+            (click)="setPage(currentPage() + 1)"
+            [disabled]="currentPage() === totalPages()"
+            class="px-3 py-1 border border-outline-variant rounded text-slate-500 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed text-sm font-medium transition-all"
+          >
+            Next
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

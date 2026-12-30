@@ -3,6 +3,52 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "SMS : Start API and PostgreSQL",
+      "type": "shell",
+      "command": "${workspaceFolder}/start-local.sh api",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "school-management-system",
+        "pattern": {
+          "regexp": "^$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^Starting PostgreSQL with Podman\\.\\.\\.$",
+          "endsPattern": "^API and PostgreSQL are running\\. Press Ctrl\\+C to stop them\\.$"
+        }
+      }
+    },
+    {
+      "label": "SMS : Stop API and PostgreSQL",
+      "type": "shell",
+      "command": "${workspaceFolder}/stop-local.sh api",
+      "problemMatcher": []
+    },
+    {
+      "label": "SMS : Stop UI, API, and PostgreSQL",
+      "type": "shell",
+      "command": "${workspaceFolder}/stop-local.sh",
+      "problemMatcher": []
+    },
+    {
+      "label": "SMS : Start UI, API, and PostgreSQL",
+      "type": "shell",
+      "command": "${workspaceFolder}/start-local.sh",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "school-management-system",
+        "pattern": {
+          "regexp": "^$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^Starting PostgreSQL with Podman\\.\\.\\.$",
+          "endsPattern": "^All services are running\\. Press Ctrl\\+C to stop the UI, API, and PostgreSQL\\.$"
+        }
+      }
+    },
+    {
       "type": "npm",
       "script": "start",
       "isBackground": true,

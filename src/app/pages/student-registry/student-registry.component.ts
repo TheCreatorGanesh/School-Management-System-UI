@@ -2,7 +2,12 @@ import { Component, computed, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
-import { FilterTab, StudentRecord, StudentRegistryResponse, StudentStatus } from '../../models/student/student-registry.model';
+import {
+  FilterTab,
+  StudentRecord,
+  StudentRegistryResponse,
+  StudentStatus,
+} from '../../models/student/student-registry.model';
 
 @Component({
   selector: 'app-student-registry',
@@ -34,14 +39,17 @@ export class StudentRegistryComponent implements OnInit {
   });
 
   public readonly visibleRangeStart = computed(() => {
-    return ((this.currentPage() - 1) * this.pageSize()) + 1;
+    return (this.currentPage() - 1) * this.pageSize() + 1;
   });
 
   public readonly visibleRangeEnd = computed(() => {
     return Math.min(this.currentPage() * this.pageSize(), this.totalStudents());
   });
 
-  constructor(private http: HttpClient, private router: Router) { }
+  constructor(
+    private http: HttpClient,
+    private router: Router,
+  ) {}
 
   public ngOnInit(): void {
     this.loadStudents();
@@ -81,7 +89,10 @@ export class StudentRegistryComponent implements OnInit {
     }
   }
 
-  private loadStudents(page: number = this.currentPage(), filter: FilterTab = this.activeFilter()): void {
+  private loadStudents(
+    page: number = this.currentPage(),
+    filter: FilterTab = this.activeFilter(),
+  ): void {
     const token = localStorage.getItem('authToken');
     if (!token) {
       this.error.set('Please log in to view the registry.');
@@ -98,31 +109,37 @@ export class StudentRegistryComponent implements OnInit {
       ...(status ? { status } : {}),
     };
 
-    this.http.get<StudentRegistryResponse>('/api/v1/students', {
-      headers: { Authorization: `Bearer ${token}` },
-      params,
-    }).subscribe({
-      next: (response) => {
-        this.students.set(response.students.map((student) => ({
-          initials: this.initials(student.name),
-          name: student.name,
-          studentId: student.studentId,
-          gradeClass: student.gradeClass,
-          enrollmentDate: student.enrollmentDate,
-          status: student.status,
-          avatarClass: this.avatarClass(student.status),
-        })));
-        this.totalStudents.set(response.totalStudents);
-        this.pageSize.set(response.pageSize || this.pageSize());
-        this.totalPages.set(response.totalPages || Math.max(1, Math.ceil(response.totalStudents / this.pageSize())));
-        this.currentPage.set(response.page);
-        this.isLoading.set(false);
-      },
-      error: (error: HttpErrorResponse) => {
-        this.isLoading.set(false);
-        this.error.set(error.error?.detail || 'Unable to load students right now.');
-      },
-    });
+    this.http
+      .get<StudentRegistryResponse>('/api/v1/students', {
+        headers: { Authorization: `Bearer ${token}` },
+        params,
+      })
+      .subscribe({
+        next: (response) => {
+          this.students.set(
+            response.students.map((student) => ({
+              initials: this.initials(student.name),
+              name: student.name,
+              studentId: student.studentId,
+              gradeClass: student.gradeClass,
+              enrollmentDate: student.enrollmentDate,
+              status: student.status,
+              avatarClass: this.avatarClass(student.status),
+            })),
+          );
+          this.totalStudents.set(response.totalStudents);
+          this.pageSize.set(response.pageSize || this.pageSize());
+          this.totalPages.set(
+            response.totalPages || Math.max(1, Math.ceil(response.totalStudents / this.pageSize())),
+          );
+          this.currentPage.set(response.page);
+          this.isLoading.set(false);
+        },
+        error: (error: HttpErrorResponse) => {
+          this.isLoading.set(false);
+          this.error.set(error.error?.detail || 'Unable to load students right now.');
+        },
+      });
   }
 
   private initials(name: string): string {
