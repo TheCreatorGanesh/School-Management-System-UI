@@ -12,6 +12,7 @@ All GitHub Actions workflows in `.github/workflows/` are **100% configuration-dr
 | **Security & Compliance** | `security.yml` | PR to `main`, push to `main`, weekly cron, manual | Runs Gitleaks secret scanning, `npm audit` CVE check, and CodeQL SAST analysis |
 | **E2E Tests (Playwright)** | `e2e.yml` | PR to `main`, manual | Installs Playwright browsers, runs E2E smoke tests, and uploads Playwright reports and results |
 | **Periodic Library Update** | `dependency-update.yml` | Weekly cron, manual | Upgrades npm dependencies via `npm update`, verifies formatting/tests/build, and opens an automated PR |
+| **Release Drafter** | `release-drafter.yml` | PR, push to `main`, manual | Auto-labels PRs and maintains a Draft GitHub Release with categorized changelog notes |
 
 ---
 
@@ -64,11 +65,17 @@ Add these under **GitHub Repository → Settings → Secrets and variables → A
 | `DEPENDENCY_UPDATE_COMMIT_MESSAGE` | `chore(deps): periodic npm dependencies update` | Commit message for automated dependency update PRs |
 | `DEPENDENCY_UPDATE_TITLE` | `chore(deps): periodic npm dependencies update` | PR title for automated dependency update PRs |
 
+### 6. Release Drafter (`release-drafter.yml`)
+
+| Variable | Value | Description |
+| :--- | :--- | :--- |
+| `RELEASE_DRAFTER_CONFIG` | `release-drafter.yml` | Config filename inside `.github/` |
+
 ---
 
 ## 🚀 Quick CLI Setup
 
-To provision all 20 Repository Variables via GitHub CLI (`gh`):
+To provision all 21 Repository Variables via GitHub CLI (`gh`):
 
 ```bash
 gh variable set RUNNER_OS --body "ubuntu-latest"
@@ -91,4 +98,5 @@ gh variable set PLAYWRIGHT_RESULTS_RETENTION_DAYS --body "7"
 gh variable set DEPENDENCY_UPDATE_BRANCH --body "chore/update-npm-dependencies"
 gh variable set DEPENDENCY_UPDATE_COMMIT_MESSAGE --body "chore(deps): periodic npm dependencies update"
 gh variable set DEPENDENCY_UPDATE_TITLE --body "chore(deps): periodic npm dependencies update"
+gh variable set RELEASE_DRAFTER_CONFIG --body "release-drafter.yml"
 ```
