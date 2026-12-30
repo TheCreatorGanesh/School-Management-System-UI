@@ -15,27 +15,46 @@ export class SidebarService {
   });
 
   constructor() {
-    if (typeof window !== 'undefined') {
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
       this.mediaQuery = window.matchMedia('(max-width: 767px)');
-      
+
       const handleMatch = (mql: MediaQueryList | MediaQueryListEvent) => {
         const mobile = mql.matches;
         this.isMobile.set(mobile);
         this.isPinned.set(false);
         this.isHovered.set(false);
       };
-      
+
       handleMatch(this.mediaQuery);
-      this.mediaQuery.addEventListener('change', handleMatch);
+      if (typeof this.mediaQuery.addEventListener === 'function') {
+        this.mediaQuery.addEventListener('change', handleMatch);
+      } else if (
+        typeof (
+          this.mediaQuery as MediaQueryList & {
+            addListener?: (listener: (ev: MediaQueryListEvent) => void) => void;
+          }
+        ).addListener === 'function'
+      ) {
+        (
+          this.mediaQuery as MediaQueryList & {
+            addListener?: (listener: (ev: MediaQueryListEvent) => void) => void;
+          }
+        ).addListener?.(handleMatch as (ev: MediaQueryListEvent) => void);
+      }
     }
   }
 
   public toggle(): void {
-    this.isPinned.update(val => !val);
+    this.isPinned.update((val) => !val);
   }
 
   public close(): void {
     this.isPinned.set(false);
+    this.isHovered.set(false);
+  }
+
+  public reset(): void {
+    this.close();
   }
 
   public setHovered(hovered: boolean): void {
