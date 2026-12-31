@@ -14,7 +14,8 @@
     "format:check": "prettier --check .",
     "e2e": "playwright test",
     "e2e:smoke": "playwright test --grep @smoke",
-    "e2e:ui": "playwright test --ui"
+    "e2e:ui": "playwright test --ui",
+    "prepare": "husky"
   },
   "private": true,
   "packageManager": "npm@11.13.0",
@@ -37,6 +38,7 @@
     "@types/node": "^26.4.0",
     "@vitest/browser-playwright": "^4.1.11",
     "@vitest/coverage-v8": "^4.1.11",
+    "husky": "^9.1.7",
     "jsdom": "^28.0.0",
     "postcss": "^8.5.3",
     "prettier": "^3.8.1",

@@ -1,0 +1,9 @@
+[extend]
+# Uses default Gitleaks rule configuration
+useDefault = true
+
+[allowlist]
+description = "Allowlist historical mock/test commit"
+commits = [
+  "90e71687fa899c829b8be8a39081db3d2a246513"
+]
